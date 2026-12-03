@@ -89,6 +89,9 @@
         "waterDamage": {
             "[engineGroup]:":["engine_intake"],
         },
+        "radiator": {
+            "[engineGroup]:":["radiator"],
+        },
         "engineBlock": {
             "[engineGroup]:":["engine_block"],
         },
@@ -418,6 +421,9 @@
         "waterDamage": {
             "[engineGroup]:":["engine_intake"],
         },
+        "radiator": {
+            "[engineGroup]:":["radiator"],
+        },
         "engineBlock": {
             "[engineGroup]:":["engine_block"],
         },
@@ -742,6 +748,9 @@
         "torqueReactionNodes:": ["e1l", "e2l", "e4r"],
         "waterDamage": {
             "[engineGroup]:":["engine_intake"],
+        },
+        "radiator": {
+            "[engineGroup]:":["radiator"],
         },
         "engineBlock": {
             "[engineGroup]:":["engine_block"],
@@ -1068,6 +1077,9 @@
         "waterDamage": {
             "[engineGroup]:":["engine_intake"],
         },
+        "radiator": {
+            "[engineGroup]:":["radiator"],
+        },
         "engineBlock": {
             "[engineGroup]:":["engine_block"],
         },
@@ -1315,6 +1327,9 @@
         "waterDamage": {
             "[engineGroup]:":["engine_intake"],
         },
+        "radiator": {
+            "[engineGroup]:":["radiator"],
+        },
         "engineBlock": {
             "[engineGroup]:":["engine_block"],
         },
@@ -1495,7 +1510,7 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_enginemounts"},
-        {"nodeWeight":1.6},
+        {"nodeWeight":3},
         ["em1r", -0.47, -0.27, 0.66],
         ["em1l", 0.46, -0.2, 0.62],
         {"group":""},
@@ -1520,7 +1535,7 @@
         ["em1l", "fr1l"],
         {"breakGroup":""},
         //tacos elasticos (rigidez y amortiguacion segun su estado)
-        {"beamSpring":"$=451000*(0.4+0.6*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDamp":"$=4500*(0.45+0.55*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDeform":14000, "beamStrength":36000},
+        {"beamSpring":"$=451000*(0.4+0.6*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDamp":"$=700*(0.45+0.55*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDeform":14000, "beamStrength":36000},
         ["e3r", "em1r", {"name":"engine", "dampCutoffHz":500}],
         ["e4r", "em1r", {"dampCutoffHz":500}],
         ["e1r", "em1r", {"dampCutoffHz":500}],
@@ -1530,7 +1545,7 @@
         ["tra1", "em1l", {"dampCutoffHz":500}],
         ["e4l", "em1l", {"dampCutoffHz":500}],
         //bieleta antipar trasera al subchasis
-        {"beamSpring":"$=351000*(0.4+0.6*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDamp":"$=3500*(0.45+0.55*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDeform":16000, "beamStrength":40000},
+        {"beamSpring":"$=351000*(0.4+0.6*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDamp":"$=600*(0.45+0.55*clamp(1 - $cond_km/320000 - $cond_age*0.018 + $adj_mounts/100, 0.02, 1))", "beamDeform":16000, "beamStrength":40000},
         ["e2l", "fsf2", {"dampCutoffHz":500}],
         ["e2r", "fsf2", {"dampCutoffHz":500}],
         ["e1r", "fsf1", {"dampCutoffHz":500}],

@@ -320,19 +320,25 @@ def taillight(side):
     part = Part("matrix_taillight_%s" % side, "matrix_taillight_%s" % side,
                 "Piloto trasero %s" % ("izquierdo" if side == "L" else "derecho"), value=90)
     nt = NodeTable(part, {"group": grp, "selfCollision": True, "nodeMaterial": "|NM_PLASTIC"})
-    nt.props(nodeWeight=0.4)
+    nt.props(nodeWeight=0.3)
     a = G.point(2.98, 5.85, s)
     b = G.point(3.12, 4.85, s)
     c = np.array(b)
     c[0] -= s * 0.12
-    for n, pp in (("tl1", a), ("tl2", b), ("tl3", c)):
+    # cuarto nodo (esquina superior interior): sin el, los tres nodos vistos desde arriba
+    # quedan casi alineados y BeamNG no puede anclar la malla (VY node not found)
+    d = np.array(a)
+    d[0] -= s * 0.12
+    for n, pp in (("tl1", a), ("tl2", b), ("tl3", c), ("tl4", d)):
         nt.node(n + lo, pp)
     nt.end()
     L = (lambda n: n if side == "L" else mirror_name(n))
-    names = ["tl1" + lo, "tl2" + lo, "tl3" + lo]
+    names = ["tl1" + lo, "tl2" + lo, "tl3" + lo, "tl4" + lo]
     bt = BeamTable(part)
     bt.props(beamSpring=401000, beamDamp=40, beamDeform=5000, beamStrength="FLT_MAX")
-    bt.chain(names + [names[0]])
+    bt.chain([names[0], names[1], names[2], names[3], names[0]])
+    bt.beam(names[0], names[2])
+    bt.beam(names[1], names[3])
     bt.props(beamSpring=301000, beamDamp=30, beamDeform=3500, beamStrength=4500, breakGroup="taillight_%s" % side)
     bt.beam(names[0], L("pd2ll"))
     bt.beam(names[0], L("rf5ll"))
@@ -340,6 +346,8 @@ def taillight(side):
     bt.beam(names[1], L("pd1ll"))
     bt.beam(names[2], L("pe1ll"))
     bt.beam(names[2], L("pd2ll"))
+    bt.beam(names[3], L("pd2ll"))
+    bt.beam(names[3], L("rf5ll"))
     bt.props(breakGroup="")
     glass_beams(bt, [(names[0], names[1])], "taillightglass_%s_break" % side, strength=3000)
     bt.end()

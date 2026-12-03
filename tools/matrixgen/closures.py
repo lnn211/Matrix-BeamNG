@@ -48,8 +48,11 @@ def door_part(pos_code, side):
     cols = [y0, ym, y1]
     rows = [0.33, 0.66, 0.985]
     nt = NodeTable(part, {"group": grp, "selfCollision": True, "nodeMaterial": "|NM_METAL", "frictionCoef": 0.5})
-    nnodes = 9 + 9 + 3 + 2
-    nt.props(nodeWeight=round(base["mass"] / nnodes, 3))
+    # las bisagras (acero) pesan mas: ademas son los nodos con mas vigas y deben ser
+    # suficientemente pesados para la integracion a 2000 Hz; el total de la puerta no cambia
+    hinge_w = 1.6
+    nnodes = 9 + 9 + 3
+    nt.props(nodeWeight=round((base["mass"] - 2 * hinge_w) / nnodes, 3))
     names = {}
     nt.comment("piel exterior")
     for r, z in enumerate(rows):
@@ -89,14 +92,14 @@ def door_part(pos_code, side):
         p = G.side_point_z(hy, z, s)
         p[0] -= s * 0.05
         n = "d%sh%d" % (low, k)
-        nt.node(n, p)
+        nt.node(n, p, nodeWeight=hinge_w)
         hinges.append(n)
     nt.end()
 
     # ------------------------------------------------------------- vigas
     bt = BeamTable(part)
     bt.comment("estructura de la puerta")
-    bt.props(beamSpring=1001000, beamDamp=80, beamDeform=24000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
+    bt.props(beamSpring=901000, beamDamp=70, beamDeform=24000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
     for r in range(3):
         bt.chain([names[(r, c)] for c in range(3)])
         bt.chain([names[("i", r, c)] for c in range(3)])
@@ -135,14 +138,14 @@ def door_part(pos_code, side):
     bt.beam(top[1], names[(2, 0)])
     bt.beam(top[1], names[(2, 2)])
     bt.comment("bisagras: union rigida a la puerta")
-    bt.props(beamSpring=1501000, beamDamp=100, beamDeform=40000, beamStrength="FLT_MAX")
+    bt.props(beamSpring=901000, beamDamp=80, beamDeform=40000, beamStrength="FLT_MAX")
     for h, r in zip(hinges, (0, 1)):
         for n in (names[(r, 0)], names[(r + 1, 0)], names[("i", r, 0)], names[("i", r + 1, 0)], names[(r, 1)]):
             bt.beam(h, n)
     bt.beam(hinges[0], hinges[1])
     bt.comment("bisagras: anclaje al monocasco (se rompen con impactos muy fuertes)")
     hb = base["hinge"]
-    bt.props(beamSpring=2001000, beamDamp=120, beamDeform=60000, beamStrength=95000,
+    bt.props(beamSpring=1501000, beamDamp=100, beamDeform=60000, beamStrength=95000,
              breakGroup="door_%s_hinge" % code)
     for h, bodyn in zip(hinges, hb):
         for b in bodyn:

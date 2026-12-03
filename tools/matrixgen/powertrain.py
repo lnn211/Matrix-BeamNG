@@ -141,6 +141,7 @@ def engine_part(key):
     me["sustainedAfterFireCoef"] = 0 if diesel else 0.2
     me["torqueReactionNodes:"] = ["e1l", "e2l", "e4r"]
     me["waterDamage"] = {"[engineGroup]:": ["engine_intake"]}
+    me["radiator"] = {"[engineGroup]:": ["radiator"]}
     me["engineBlock"] = {"[engineGroup]:": ["engine_block"]}
     me["breakTriggerBeam"] = "engine"
     me["uiName"] = "Motor %s" % e["code"]
@@ -228,7 +229,8 @@ def enginemounts_part():
     hm = C.h("mounts")
     part = Part("matrix_enginemounts", "matrix_enginemounts", "Soportes de motor hidraulicos (serie)", value=180)
     nt = NodeTable(part, {"group": "matrix_enginemounts", "selfCollision": False})
-    nt.props(nodeWeight=1.6)
+    # soporte metalico + taco: ~3 kg (un nodo mas ligero se vuelve inestable con la amortiguacion del taco)
+    nt.props(nodeWeight=3.0)
     nt.node("em1r", P(-0.47, -0.27, 0.66))
     nt.node("em1l", P(0.46, -0.20, 0.62))
     nt.end()
@@ -241,7 +243,7 @@ def enginemounts_part():
         bt.beam("em1l", n)
     bt.props(breakGroup="")
     bt.comment("tacos elasticos (rigidez y amortiguacion segun su estado)")
-    bt.props(beamSpring=E("451000*(0.4+0.6*%s)" % hm), beamDamp=E("4500*(0.45+0.55*%s)" % hm),
+    bt.props(beamSpring=E("451000*(0.4+0.6*%s)" % hm), beamDamp=E("700*(0.45+0.55*%s)" % hm),
              beamDeform=14000, beamStrength=36000)
     bt.beam("e3r", "em1r", name="engine", dampCutoffHz=500)
     bt.beam("e4r", "em1r", dampCutoffHz=500)
@@ -252,7 +254,7 @@ def enginemounts_part():
     bt.beam("tra1", "em1l", dampCutoffHz=500)
     bt.beam("e4l", "em1l", dampCutoffHz=500)
     bt.comment("bieleta antipar trasera al subchasis")
-    bt.props(beamSpring=E("351000*(0.4+0.6*%s)" % hm), beamDamp=E("3500*(0.45+0.55*%s)" % hm),
+    bt.props(beamSpring=E("351000*(0.4+0.6*%s)" % hm), beamDamp=E("600*(0.45+0.55*%s)" % hm),
              beamDeform=16000, beamStrength=40000)
     bt.beam("e2l", "fsf2", dampCutoffHz=500)
     bt.beam("e2r", "fsf2", dampCutoffHz=500)
@@ -484,10 +486,16 @@ def exhaust_parts():
             ("matrix_exhaust_broken", "Escape con fuga / silencioso roto", 6.0, 0.05, 20, "any")):
         p = Part(name, "matrix_exhaust", title, value=val)
         nt = NodeTable(p, {"group": "matrix_exhaust", "nodeMaterial": "|NM_METAL", "selfCollision": False})
-        nt.props(nodeWeight=1.6)
+        # cada estacion: nodo del tubo (1,0 kg) + nodo auxiliar 6 cm por encima y hacia el centro
+        # (0,6 kg): la misma masa total, pero el escape deja de ser una linea de nodos
+        nt.props(nodeWeight=1.0)
         for n, pos in pts[:-1]:
             nt.node(n, pos)
-        nt.props(nodeWeight=0.8)
+        nt.props(nodeWeight=0.6, collision=False)
+        for n, pos in pts[:-1]:
+            nt.node(n + "b", pos + P(-0.04 if pos[0] > 0 else 0.04, 0.0, 0.06))
+        nt.node(pts[-1][0] + "b", pts[-1][1] + P(-0.04, -0.02, 0.07), nodeWeight=0.3)
+        nt.props(nodeWeight=0.5, collision=True)
         nt.node(pts[-1][0], pts[-1][1], afterFireAudioCoef=0.1 if fuel != "diesel" else 0.0,
                 afterFireVisualCoef=0.1 if fuel != "diesel" else 0.0,
                 exhaustAudioMufflingCoef=E("%.2f*(0.4+0.6*%s)" % (muff, hx)),
@@ -498,6 +506,19 @@ def exhaust_parts():
         chain = ["e5"] + [n for n, _ in pts]
         for a, b in zip(chain[:-1], chain[1:]):
             bt.beam(a, b, isExhaust="mainEngine")
+        bt.comment("escalera del tubo (nodos auxiliares)")
+        aux = [n + "b" for n, _ in pts[:-1]]
+        main = [n for n, _ in pts[:-1]]
+        for k in range(len(aux)):
+            bt.beam(main[k], aux[k])
+            if k + 1 < len(aux):
+                bt.beam(aux[k], aux[k + 1])
+                bt.beam(main[k], aux[k + 1])
+                bt.beam(aux[k], main[k + 1])
+        bt.beam(aux[-1], pts[-1][0])
+        tip = pts[-1][0]
+        for n in (tip, aux[-1], main[-1]):
+            bt.beam(tip + "b", n)
         bt.comment("colgadores de goma")
         bt.props(beamSpring=101000, beamDamp=80, beamDeform=3000, beamStrength=E("6000*(0.3+0.7*%s)" % hx),
                  breakGroup="exhaust_hangers")
@@ -517,6 +538,17 @@ def exhaust_parts():
 
 
 # --------------------------------------------------------------------------- transmisiones
+def wheel_axles():
+    """Palieres del tren motriz: salidas 1 y 2 del diferencial a las ruedas delanteras.
+    Se rompen con las vigas fisicas axle_FL / axle_FR (semiejes)."""
+    return [
+        ["shaft", "wheelaxleFL", "differential_F", 1,
+         {"connectedWheel": "FL", "breakTriggerBeam": "axle_FL", "uiName": "Palier delantero izquierdo", "friction": 0.5}],
+        ["shaft", "wheelaxleFR", "differential_F", 2,
+         {"connectedWheel": "FR", "breakTriggerBeam": "axle_FR", "uiName": "Palier delantero derecho", "friction": 0.5}],
+    ]
+
+
 def _gear_vars(g, final):
     rows = [["$gear_R", "range", ":1", "Transmision", g["reverse"], 0.5, 5, "Marcha atras", "Relacion de marcha atras", {"stepDis": 0.001}]]
     for i, r in enumerate(g["ratios"]):
@@ -578,6 +610,7 @@ def manual_transmission(name, gkey, title, final, clutch_mass, flywheel_inertia,
     pt.append(["differential", "differential_F", "torsionReactorF", 1,
                {"diffType": "open", "gearRatio": 1, "friction": E("4*(1+0.5*(1-%s))" % hg), "uiName": "Diferencial delantero",
                 "defaultVirtualInertia": 0.1}])
+    pt.extend(wheel_axles())
     gb = p.dict("gearbox")
     gb["uiName"] = "Caja de cambios %s" % g["name"].split()[2]
     gb["gearRatios"] = ["$=-$gear_R", 0] + ["$gear_%d" % (i + 1) for i in range(len(g["ratios"]))]
@@ -602,8 +635,8 @@ def manual_transmission(name, gkey, title, final, clutch_mass, flywheel_inertia,
     _trans_nodes(p, 40.0 if gkey == "m5cf2" else 36.0, False)
     p.table("flexbodies", FLEX).extend([
         ["matrix_gearbox_manual", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ])
     pr = p.table("props", PROPS)
     pr.append(["clutch", "matrix_pedal_clutch", REF_PEDALS[0], REF_PEDALS[1], REF_PEDALS[2], {"x": 0, "y": 0, "z": 0},
@@ -624,6 +657,7 @@ def automatic_transmission(name, gkey, title, final, val, slot, lockup_rpm):
     pt.append(["torsionReactor", "torsionReactorF", "gearbox", 1, {"gearRatio": "$finaldrive_F"}])
     pt.append(["differential", "differential_F", "torsionReactorF", 1,
                {"diffType": "open", "gearRatio": 1, "friction": 4, "uiName": "Diferencial delantero", "defaultVirtualInertia": 0.1}])
+    pt.extend(wheel_axles())
     gb = p.dict("gearbox")
     gb["uiName"] = "Caja automatica %s" % gkey.upper()
     gb["gearRatios"] = ["$=-$gear_R", 0] + ["$gear_%d" % (i + 1) for i in range(len(g["ratios"]))]
@@ -654,8 +688,8 @@ def automatic_transmission(name, gkey, title, final, val, slot, lockup_rpm):
     _trans_nodes(p, {"a4af3": 57.0, "f4a42": 63.0}[gkey], True)
     p.table("flexbodies", FLEX).extend([
         ["matrix_gearbox_auto", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ])
     pr = p.table("props", PROPS)
     pr.append(["nop", "matrix_shifter_auto", REF_CONSOLE[0], REF_CONSOLE[1], REF_CONSOLE[2], {"x": 0, "y": 0, "z": 0},

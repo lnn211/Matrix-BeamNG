@@ -158,4 +158,13 @@ que falten.
 - grupos de flexbody sin nodos, mallas que no existen en los `.dae`;
 - materiales no definidos (mallas, deformGroup, materialOverride, glowMap);
 - variables no definidas y expresiones `$=` que no den números finitos;
-- masa total, centro de gravedad y reparto por ejes.
+- masa total, centro de gravedad y reparto por ejes;
+- **tren motriz** (`check_powertrain`): cada salida del diferencial con su palier y su
+  rueda, y los grupos de nodos (`engineGroup`) que exige la termodinámica del motor;
+- **anclaje de flexbodies** (`flexcheck.py`): reproduce la búsqueda de nodos de
+  BeamNG (nodo de referencia, eje X y eje Y) para cada vértice de cada malla, con los
+  nodos de ruedas aproximados. El umbral de ángulo está calibrado con el log real de
+  BeamNG 0.40.3 (rechazó mallas con ≤ 22,9°, aceptó todas las de ≥ 35,8°; se exige 35°);
+- **estabilidad numérica** (`stability.py`): para cada nodo, rigidez y amortiguación
+  direccionales de todas sus vigas, hydros, slidenodes y barras frente a su masa con
+  el paso de 2000 Hz. Error por encima de 2 (diverge), aviso por encima de 1,5.

@@ -129,22 +129,25 @@ def suspension_front():
         M = (lambda n: n if sd == 1 else mirror_name(n))
         Pm = (lambda p: p if sd == 1 else mirror_pos(p))
         nt.props(group=g)
-        nt.node(M("fh1l"), Pm(FRONT["fh1l"]), nodeWeight=2.2)
+        # ~15 kg por rueda entre mangueta, buje, pinza y cuerpo del amortiguador, repartidos
+        # sin nodos demasiado ligeros (estabilidad a 2000 Hz)
+        nt.node(M("fh1l"), Pm(FRONT["fh1l"]), nodeWeight=2.0)
         nt.node(M("fh2l"), Pm(FRONT["fh2l"]), nodeWeight=2.6)
-        nt.node(M("fh3l"), Pm(FRONT["fh3l"]), nodeWeight=1.4)
-        nt.node(M("fh4l"), Pm(FRONT["fh4l"]), nodeWeight=2.6)
-        nt.node(M("fs2l"), Pm(FRONT["fs2l"]), nodeWeight=0.9, collision=False)
+        nt.node(M("fh3l"), Pm(FRONT["fh3l"]), nodeWeight=1.8)
+        nt.node(M("fh4l"), Pm(FRONT["fh4l"]), nodeWeight=2.3)
+        nt.node(M("fs2l"), Pm(FRONT["fs2l"]), nodeWeight=1.8, collision=False)
         nt.props(group=[g, "wheelhub_F" + tag.upper()])
-        nt.node(M("fw1l"), Pm(FRONT["fw1l"]), nodeWeight=2.6)
-        nt.node(M("fw1ll"), Pm(FRONT["fw1ll"]), nodeWeight=2.2)
+        nt.node(M("fw1l"), Pm(FRONT["fw1l"]), nodeWeight=2.4)
+        nt.node(M("fw1ll"), Pm(FRONT["fw1ll"]), nodeWeight=2.0)
         nt.props(group="matrix_strut_F" + tag.upper())
-        nt.node(M("fs1l"), Pm(FRONT["fs1l"]), nodeWeight=1.3, collision=False)
+        # copela: rodamiento, taco y asiento superior del muelle (~3 kg)
+        nt.node(M("fs1l"), Pm(FRONT["fs1l"]), nodeWeight=3.0, collision=False)
     nt.end()
 
     hb = C.h("bushing")
     bt = BeamTable(part)
     bt.comment("mangueta rigida (incluye cuerpo del amortiguador)")
-    bt.props(beamSpring=3001000, beamDamp=150, beamDeform="FLT_MAX", beamStrength="FLT_MAX")
+    bt.props(beamSpring=2001000, beamDamp=120, beamDeform="FLT_MAX", beamStrength="FLT_MAX")
     hub = ["fh1l", "fh2l", "fh3l", "fh4l", "fw1l", "fw1ll", "fs2l"]
     for sd in (1, -1):
         hs = hub if sd == 1 else [mirror_name(n) for n in hub]
@@ -198,8 +201,8 @@ def suspension_front():
     rails["strut_FL"] = {"links:": ["fh2l", "fs2l"], "broken:": [], "looped": False, "capped": True}
     rails["strut_FR"] = {"links:": ["fh2r", "fs2r"], "broken:": [], "looped": False, "capped": True}
     sl = part.table("slidenodes", ["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"])
-    sl.append(["fs1l", "strut_FL", True, True, 0.0, 9001000, "FLT_MAX", 350000])
-    sl.append(["fs1r", "strut_FR", True, True, 0.0, 9001000, "FLT_MAX", 350000])
+    sl.append(["fs1l", "strut_FL", True, True, 0.0, 3001000, "FLT_MAX", 350000])
+    sl.append(["fs1r", "strut_FR", True, True, 0.0, 3001000, "FLT_MAX", 350000])
 
     tt = TriTable(part, group="matrix_suspension_F", drag=0)
     tt.props(triangleType="NONCOLLIDABLE")
@@ -229,7 +232,7 @@ def steering_parts():
         part = Part(name, "matrix_steering", title, value=val)
         hy = part.table("hydros", ["id1:", "id2:"])
         hy.append({"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamLongBound": 1, "beamShortBound": 1})
-        hy.append({"beamSpring": E("6001000*(0.45+0.55*%s)" % hs), "beamDamp": 120, "beamDeform": 60000, "beamStrength": 160000})
+        hy.append({"beamSpring": E("4001000*(0.45+0.55*%s)" % hs), "beamDamp": 100, "beamDeform": 60000, "beamStrength": 160000})
         lock = spec.STEERING["turns_lock_to_lock"] * 360.0 / 2.0
         rate = 1.6 if assist else 1.1
         hy.append(["fh3l", "fx1l", {"factor": round(fac, 4), "steeringWheelLock": round(lock, 1), "inRate": rate,
@@ -272,8 +275,8 @@ def spring_parts_front(load_f_diesel, load_f_petrol):
         bt.props(beamPrecompressionTime="")
         bt.end()
         part.table("flexbodies", ["mesh", "[group]:", "nonFlexMaterials"]).extend([
-            ["matrix_spring_FL", ["matrix_hub_FL", "matrix_strut_FL"], []],
-            ["matrix_spring_FR", ["matrix_hub_FR", "matrix_strut_FR"], []],
+            ["matrix_spring_FL", ["matrix_hub_FL", "matrix_strut_FL", "matrix_body"], []],
+            ["matrix_spring_FR", ["matrix_hub_FR", "matrix_strut_FR", "matrix_body"], []],
         ])
         out.append(part)
     return out
@@ -308,14 +311,14 @@ def shock_parts(axle, bump, rebound, bump_fast, reb_fast, travel_bump, travel_re
         bt.beam(a, b, name="shock_%sL" % axle, **row)
         bt.beam(mirror_name(a), mirror_name(b), name="shock_%sR" % axle, **row)
         bt.comment("tope de compresion (goma progresiva) y limitador de extension")
-        bt.props(beamDamp=0, beamLimitSpring=E("85000*%s" % mult), beamLimitDamp=3500, beamDeform=60000, beamStrength=200000)
+        bt.props(beamDamp=0, beamLimitSpring=E("85000*%s" % mult), beamLimitDamp=1500, beamDeform=60000, beamStrength=200000)
         for x, y in ((a, b), (mirror_name(a), mirror_name(b))):
             bt.beam(x, y, shortBoundRange=travel_bump, longBoundRange=travel_reb, boundZone=0.012,
                     beamLimitDampRebound=1500, dampCutoffHz=250)
         bt.props(beamType="|NORMAL", beamLongBound=1, beamShortBound=1, beamLimitSpring="", beamLimitDamp="")
         bt.end()
-        side_meshes = [["matrix_strutrod_%sL" % axle, ["matrix_strut_%sL" % axle, "matrix_hub_%sL" % axle], []],
-                       ["matrix_strutrod_%sR" % axle, ["matrix_strut_%sR" % axle, "matrix_hub_%sR" % axle], []]]
+        side_meshes = [["matrix_strutrod_%sL" % axle, ["matrix_strut_%sL" % axle, "matrix_body"], []],
+                       ["matrix_strutrod_%sR" % axle, ["matrix_strut_%sR" % axle, "matrix_body"], []]]
         part.table("flexbodies", ["mesh", "[group]:", "nonFlexMaterials"]).extend(side_meshes)
         out.append(part)
     return out
@@ -470,31 +473,31 @@ def suspension_rear():
     nt.node("rx2", P(0, YR + 0.12, 0.225))
     nt.props(nodeWeight=1.6)
     nt.sym("rt1l", REAR["rt1l"])
-    nt.props(nodeWeight=0.7, group="matrix_swaybar_R")
+    nt.props(nodeWeight=1.0, group="matrix_swaybar_R")
     nt.sym("rb1l", REAR["rb1l"])
     for sd, tag in ((1, "l"), (-1, "r")):
         g = "matrix_hub_R" + tag.upper()
         M = (lambda n: n if sd == 1 else mirror_name(n))
         Pm = (lambda p: p if sd == 1 else mirror_pos(p))
         nt.props(group=g)
-        nt.node(M("rh1l"), Pm(REAR["rh1l"]), nodeWeight=1.8)
+        nt.node(M("rh1l"), Pm(REAR["rh1l"]), nodeWeight=1.6)
         nt.node(M("rh2l"), Pm(REAR["rh2l"]), nodeWeight=2.0)
-        nt.node(M("rh3l"), Pm(REAR["rh3l"]), nodeWeight=1.2)
-        nt.node(M("rh4l"), Pm(REAR["rh4l"]), nodeWeight=1.9)
-        nt.node(M("rh5l"), Pm(REAR["rh5l"]), nodeWeight=1.0)
-        nt.node(M("rh6l"), Pm(REAR["rh6l"]), nodeWeight=1.0)
-        nt.node(M("rq2l"), Pm(REAR["rq2l"]), nodeWeight=0.7, collision=False)
+        nt.node(M("rh3l"), Pm(REAR["rh3l"]), nodeWeight=1.5)
+        nt.node(M("rh4l"), Pm(REAR["rh4l"]), nodeWeight=1.6)
+        nt.node(M("rh5l"), Pm(REAR["rh5l"]), nodeWeight=1.5)
+        nt.node(M("rh6l"), Pm(REAR["rh6l"]), nodeWeight=1.5)
+        nt.node(M("rq2l"), Pm(REAR["rq2l"]), nodeWeight=1.5, collision=False)
         nt.props(group=[g, "wheelhub_R" + tag.upper()])
-        nt.node(M("rw1l"), Pm(REAR["rw1l"]), nodeWeight=2.2)
-        nt.node(M("rw1ll"), Pm(REAR["rw1ll"]), nodeWeight=1.8)
+        nt.node(M("rw1l"), Pm(REAR["rw1l"]), nodeWeight=2.0)
+        nt.node(M("rw1ll"), Pm(REAR["rw1ll"]), nodeWeight=1.6)
         nt.props(group="matrix_strut_R" + tag.upper())
-        nt.node(M("rq1l"), Pm(REAR["rq1l"]), nodeWeight=1.0, collision=False)
+        nt.node(M("rq1l"), Pm(REAR["rq1l"]), nodeWeight=2.5, collision=False)
     nt.end()
 
     hb = C.h("bushing")
     bt = BeamTable(part)
     bt.comment("mangueta trasera rigida")
-    bt.props(beamSpring=3001000, beamDamp=150, beamDeform="FLT_MAX", beamStrength="FLT_MAX")
+    bt.props(beamSpring=1501000, beamDamp=100, beamDeform="FLT_MAX", beamStrength="FLT_MAX")
     hub = ["rh1l", "rh2l", "rh3l", "rh4l", "rh5l", "rh6l", "rw1l", "rw1ll", "rq2l"]
     for sd in (1, -1):
         hs = hub if sd == 1 else [mirror_name(n) for n in hub]
@@ -543,8 +546,8 @@ def suspension_rear():
     rails["strut_RL"] = {"links:": ["rh2l", "rq2l"], "broken:": [], "looped": False, "capped": True}
     rails["strut_RR"] = {"links:": ["rh2r", "rq2r"], "broken:": [], "looped": False, "capped": True}
     sl = part.table("slidenodes", ["id:", "railName", "attached", "fixToRail", "tolerance", "spring", "strength", "capStrength"])
-    sl.append(["rq1l", "strut_RL", True, True, 0.0, 8001000, "FLT_MAX", 300000])
-    sl.append(["rq1r", "strut_RR", True, True, 0.0, 8001000, "FLT_MAX", 300000])
+    sl.append(["rq1l", "strut_RL", True, True, 0.0, 3001000, "FLT_MAX", 300000])
+    sl.append(["rq1r", "strut_RR", True, True, 0.0, 3001000, "FLT_MAX", 300000])
     part.table("flexbodies", ["mesh", "[group]:", "nonFlexMaterials"]).extend([
         ["matrix_subframe_R", ["matrix_subframe_R"], []],
         ["matrix_links_RL", ["matrix_subframe_R", "matrix_hub_RL"], []],
@@ -582,8 +585,8 @@ def spring_parts_rear(load_r_diesel, load_r_petrol):
         bt.props(beamPrecompressionTime="")
         bt.end()
         part.table("flexbodies", ["mesh", "[group]:", "nonFlexMaterials"]).extend([
-            ["matrix_spring_RL", ["matrix_hub_RL", "matrix_strut_RL"], []],
-            ["matrix_spring_RR", ["matrix_hub_RR", "matrix_strut_RR"], []],
+            ["matrix_spring_RL", ["matrix_hub_RL", "matrix_strut_RL", "matrix_body"], []],
+            ["matrix_spring_RR", ["matrix_hub_RR", "matrix_strut_RR", "matrix_body"], []],
         ])
         out.append(part)
     return out

@@ -26,6 +26,8 @@
         ["manualGearbox", "gearbox", "clutch", 1],
         ["torsionReactor", "torsionReactorF", "gearbox", 1, {"gearRatio":"$finaldrive_F"}],
         ["differential", "differential_F", "torsionReactorF", 1, {"diffType":"open", "gearRatio":1, "friction":"$=4*(1+0.5*(1-clamp(1 - ($cond_km*(1.35-0.7*($cond_maint/100)))/360000 - $cond_age*0.003 + $adj_gearbox/100, 0.02, 1)))", "uiName":"Diferencial delantero", "defaultVirtualInertia":0.1}],
+        ["shaft", "wheelaxleFL", "differential_F", 1, {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "uiName":"Palier delantero izquierdo", "friction":0.5}],
+        ["shaft", "wheelaxleFR", "differential_F", 2, {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "uiName":"Palier delantero derecho", "friction":0.5}],
     ],
     "gearbox": {
         "uiName": "Caja de cambios M5CF2",
@@ -117,8 +119,8 @@
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
         ["matrix_gearbox_manual", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
@@ -149,6 +151,8 @@
         ["manualGearbox", "gearbox", "clutch", 1],
         ["torsionReactor", "torsionReactorF", "gearbox", 1, {"gearRatio":"$finaldrive_F"}],
         ["differential", "differential_F", "torsionReactorF", 1, {"diffType":"open", "gearRatio":1, "friction":"$=4*(1+0.5*(1-clamp(1 - ($cond_km*(1.35-0.7*($cond_maint/100)))/360000 - $cond_age*0.003 + $adj_gearbox/100, 0.02, 1)))", "uiName":"Diferencial delantero", "defaultVirtualInertia":0.1}],
+        ["shaft", "wheelaxleFL", "differential_F", 1, {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "uiName":"Palier delantero izquierdo", "friction":0.5}],
+        ["shaft", "wheelaxleFR", "differential_F", 2, {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "uiName":"Palier delantero derecho", "friction":0.5}],
     ],
     "gearbox": {
         "uiName": "Caja de cambios M5BF2",
@@ -240,8 +244,8 @@
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
         ["matrix_gearbox_manual", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
@@ -272,6 +276,8 @@
         ["manualGearbox", "gearbox", "clutch", 1],
         ["torsionReactor", "torsionReactorF", "gearbox", 1, {"gearRatio":"$finaldrive_F"}],
         ["differential", "differential_F", "torsionReactorF", 1, {"diffType":"open", "gearRatio":1, "friction":"$=4*(1+0.5*(1-clamp(1 - ($cond_km*(1.35-0.7*($cond_maint/100)))/360000 - $cond_age*0.003 + $adj_gearbox/100, 0.02, 1)))", "uiName":"Diferencial delantero", "defaultVirtualInertia":0.1}],
+        ["shaft", "wheelaxleFL", "differential_F", 1, {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "uiName":"Palier delantero izquierdo", "friction":0.5}],
+        ["shaft", "wheelaxleFR", "differential_F", 2, {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "uiName":"Palier delantero derecho", "friction":0.5}],
     ],
     "gearbox": {
         "uiName": "Caja de cambios M5BF2",
@@ -363,8 +369,8 @@
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
         ["matrix_gearbox_manual", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
@@ -394,6 +400,8 @@
         ["automaticGearbox", "gearbox", "torqueConverter", 1],
         ["torsionReactor", "torsionReactorF", "gearbox", 1, {"gearRatio":"$finaldrive_F"}],
         ["differential", "differential_F", "torsionReactorF", 1, {"diffType":"open", "gearRatio":1, "friction":4, "uiName":"Diferencial delantero", "defaultVirtualInertia":0.1}],
+        ["shaft", "wheelaxleFL", "differential_F", 1, {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "uiName":"Palier delantero izquierdo", "friction":0.5}],
+        ["shaft", "wheelaxleFR", "differential_F", 2, {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "uiName":"Palier delantero derecho", "friction":0.5}],
     ],
     "gearbox": {
         "uiName": "Caja automatica A4AF3",
@@ -491,8 +499,8 @@
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
         ["matrix_gearbox_auto", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
@@ -521,6 +529,8 @@
         ["automaticGearbox", "gearbox", "torqueConverter", 1],
         ["torsionReactor", "torsionReactorF", "gearbox", 1, {"gearRatio":"$finaldrive_F"}],
         ["differential", "differential_F", "torsionReactorF", 1, {"diffType":"open", "gearRatio":1, "friction":4, "uiName":"Diferencial delantero", "defaultVirtualInertia":0.1}],
+        ["shaft", "wheelaxleFL", "differential_F", 1, {"connectedWheel":"FL", "breakTriggerBeam":"axle_FL", "uiName":"Palier delantero izquierdo", "friction":0.5}],
+        ["shaft", "wheelaxleFR", "differential_F", 2, {"connectedWheel":"FR", "breakTriggerBeam":"axle_FR", "uiName":"Palier delantero derecho", "friction":0.5}],
     ],
     "gearbox": {
         "uiName": "Caja automatica F4A42",
@@ -618,8 +628,8 @@
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
         ["matrix_gearbox_auto", ["matrix_transmission", "matrix_engine"], []],
-        ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
-        ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
+        ["matrix_halfshaft_FL", ["matrix_transmission", "matrix_engine", "wheelhub_FL"], []],
+        ["matrix_halfshaft_FR", ["matrix_transmission", "matrix_engine", "wheelhub_FR"], []],
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],

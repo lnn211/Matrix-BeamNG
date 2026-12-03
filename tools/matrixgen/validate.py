@@ -389,3 +389,50 @@ def check_materials(parts, vehicle_dir, rep):
                 rep.warn("%s: glowMap %s no aparece en ninguna malla" % (pn, key))
     for m in sorted(dae_mats - names - glow_keys):
         rep.err("material de malla sin definir en materials.json: %s" % m)
+
+
+def check_powertrain(parts, order, rep, tag):
+    """Arbol del tren motriz: salidas del diferencial conectadas, ruedas existentes,
+    grupos de nodos que pide la termodinamica del motor."""
+    devices = []
+    for n in order:
+        for r in table_rows(parts[n].get("powertrain") or []):
+            devices.append(r)
+    names = {d.get("name") for d in devices}
+    wheels = set()
+    for n in order:
+        sec = parts[n].get("pressureWheels")
+        if sec:
+            for r in sec[1:]:
+                if isinstance(r, list) and r:
+                    wheels.add(r[0])
+    children = defaultdict(set)
+    for d in devices:
+        if d.get("inputName") not in (None, "dummy") and d.get("inputName") not in names:
+            rep.err("%s: dispositivo %s conectado a %s inexistente" % (tag, d.get("name"), d.get("inputName")))
+        children[d.get("inputName")].add(int(d.get("inputIndex") or 0))
+        if d.get("type") == "shaft" and d.get("connectedWheel") and d["connectedWheel"] not in wheels:
+            rep.err("%s: palier %s conectado a la rueda inexistente %s" % (tag, d.get("name"), d["connectedWheel"]))
+    for d in devices:
+        if d.get("type") == "differential":
+            for out in (1, 2):
+                if out not in children[d.get("name")]:
+                    rep.err("%s: la salida %d del diferencial %s no tiene palier (BeamNG pondria un eje ficticio)" % (
+                        tag, out, d.get("name")))
+    me = {}
+    for n in order:
+        me.update(parts[n].get("mainEngine") or {})
+    if me.get("thermalsEnabled"):
+        groups = defaultdict(int)
+        for n in order:
+            for r in table_rows(parts[n].get("nodes") or []):
+                eg = r.get("engineGroup") or []
+                for g in (eg if isinstance(eg, list) else [eg]):
+                    if g:
+                        groups[g] += 1
+        for key in ("radiator", "engineBlock"):
+            ref = (me.get(key) or {}).get("[engineGroup]:")
+            if not ref:
+                rep.err("%s: mainEngine sin grupo '%s' (BeamNG desactiva la termodinamica)" % (tag, key))
+            elif not any(groups[g] for g in ref):
+                rep.err("%s: ningun nodo con engineGroup %s para mainEngine.%s" % (tag, ref, key))

@@ -20,6 +20,10 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from matrixgen import vehicle, validate, spec, configs  # noqa: E402
 from matrixgen import bodymesh, mechmesh, intmesh, materials, dae, exterior  # noqa: E402
+from matrixgen import flexcheck, stability  # noqa: E402
+
+# indices de estabilidad (ver stability.py): >2 diverge seguro; se exige margen
+STAB_ERR, STAB_WARN = 2.0, 1.5
 
 DAE_FILES = [("hyundai_matrix_body.dae", bodymesh), ("hyundai_matrix_mechanical.dae", mechmesh),
              ("hyundai_matrix_interior.dae", intmesh)]
@@ -151,14 +155,30 @@ def main():
         d["__file"] = pc
         cfgs.append(d)
     stats_by_config = {}
+    worst_nodes = {}
     for c in cfgs:
         stats, order, variables = validate.validate_config(parts, c, rep, mesh_names)
+        tag = os.path.basename(c["__file"])
+        validate.check_powertrain(parts, order, rep, tag)
+        flexcheck.check(parts, order, variables, validate.resolve, rep, tag)
+        _, nodes = validate.check_assembly(parts, order, variables, validate.Report(), tag)
+        for e in stability.analyze(parts, order, variables, nodes, validate.resolve, rep):
+            rest = max(e["stiff"], e["damp"])
+            lim = max(e["stiff_lim"], e["damp_lim"])
+            if rest > STAB_WARN or lim > STAB_ERR:
+                k = e["node"]
+                if k not in worst_nodes or rest > worst_nodes[k][1]:
+                    worst_nodes[k] = (tag, rest, lim, e)
         stats_by_config[os.path.splitext(os.path.basename(c["__file"]))[0]] = stats
         print("%-40s piezas=%3d nodos=%4d vigas=%5d tri=%4d masa=%7.1f kg (ruedas %5.1f, combustible %4.1f L) "
               "eje del.=%4.1f %%  cdg=(%.3f, %.3f, %.3f)" % (
                   os.path.basename(c["__file"]), stats["parts"], stats["nodes"], stats["beams"], stats["triangles"],
                   stats["mass_total"], stats["mass_wheels"], stats["fuel_l"], stats["front_share"] * 100, *stats["cog"]))
     configs.write_all(VDIR, stats_by_config)
+    for k, (tag, rest, lim, e) in sorted(worst_nodes.items(), key=lambda t: -t[1][1]):
+        msg = "%s: nodo %s (%s, %.2f kg) estabilidad w*dt=%.2f c*dt/m=%.2f (con topes %.2f/%.2f)" % (
+            tag, k, e["part"], e["mass"], e["stiff"], e["damp"], e["stiff_lim"], e["damp_lim"])
+        (rep.err if rest > STAB_ERR else rep.warn)(msg)
     for w in rep.warnings[:60]:
         print("AVISO:", w)
     if len(rep.warnings) > 60:

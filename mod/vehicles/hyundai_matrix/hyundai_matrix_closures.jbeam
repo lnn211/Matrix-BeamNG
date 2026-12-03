@@ -24,7 +24,7 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_door_FL"},
-        {"nodeWeight":1.043},
+        {"nodeWeight":0.99},
         //piel exterior
         ["dfl00", 0.8408, 0.445, 0.33],
         ["dfl01", 0.8468, 0.945, 0.33],
@@ -50,8 +50,8 @@
         ["dflw1", 0.7031, 1.08, 1.4792],
         ["dflw2", 0.6963, 1.425, 1.5124],
         //bisagras (en el eje de giro)
-        ["dflh0", 0.8196, 0.42, 0.5],
-        ["dflh1", 0.8144, 0.42, 0.86],
+        ["dflh0", 0.8196, 0.42, 0.5, {"nodeWeight":1.6}],
+        ["dflh1", 0.8144, 0.42, 0.86, {"nodeWeight":1.6}],
         {"group":""},
         {"engineGroup":""},
         {"selfCollision":false},
@@ -61,7 +61,7 @@
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
         //estructura de la puerta
-        {"beamSpring":1001000, "beamDamp":80, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
+        {"beamSpring":901000, "beamDamp":70, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
         ["dfl00", "dfl01"],
         ["dfl01", "dfl02"],
         ["dfli00", "dfli01"],
@@ -153,7 +153,7 @@
         ["dflw1", "dfl20"],
         ["dflw1", "dfl22"],
         //bisagras: union rigida a la puerta
-        {"beamSpring":1501000, "beamDamp":100, "beamDeform":40000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":901000, "beamDamp":80, "beamDeform":40000, "beamStrength":"FLT_MAX"},
         ["dflh0", "dfl00"],
         ["dflh0", "dfl10"],
         ["dflh0", "dfli00"],
@@ -166,7 +166,7 @@
         ["dflh1", "dfl11"],
         ["dflh0", "dflh1"],
         //bisagras: anclaje al monocasco (se rompen con impactos muy fuertes)
-        {"beamSpring":2001000, "beamDamp":120, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_FL_hinge"},
+        {"beamSpring":1501000, "beamDamp":100, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_FL_hinge"},
         ["dflh0", "pa1ll"],
         ["dflh0", "sl0ll"],
         ["dflh0", "fl0ll"],
@@ -236,7 +236,7 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_door_FR"},
-        {"nodeWeight":1.043},
+        {"nodeWeight":0.99},
         //piel exterior
         ["dfr00", -0.8408, 0.445, 0.33],
         ["dfr01", -0.8468, 0.945, 0.33],
@@ -262,8 +262,8 @@
         ["dfrw1", -0.7031, 1.08, 1.4792],
         ["dfrw2", -0.6963, 1.425, 1.5124],
         //bisagras (en el eje de giro)
-        ["dfrh0", -0.8196, 0.42, 0.5],
-        ["dfrh1", -0.8144, 0.42, 0.86],
+        ["dfrh0", -0.8196, 0.42, 0.5, {"nodeWeight":1.6}],
+        ["dfrh1", -0.8144, 0.42, 0.86, {"nodeWeight":1.6}],
         {"group":""},
         {"engineGroup":""},
         {"selfCollision":false},
@@ -273,7 +273,7 @@
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
         //estructura de la puerta
-        {"beamSpring":1001000, "beamDamp":80, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
+        {"beamSpring":901000, "beamDamp":70, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
         ["dfr00", "dfr01"],
         ["dfr01", "dfr02"],
         ["dfri00", "dfri01"],
@@ -365,7 +365,7 @@
         ["dfrw1", "dfr20"],
         ["dfrw1", "dfr22"],
         //bisagras: union rigida a la puerta
-        {"beamSpring":1501000, "beamDamp":100, "beamDeform":40000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":901000, "beamDamp":80, "beamDeform":40000, "beamStrength":"FLT_MAX"},
         ["dfrh0", "dfr00"],
         ["dfrh0", "dfr10"],
         ["dfrh0", "dfri00"],
@@ -378,7 +378,7 @@
         ["dfrh1", "dfr11"],
         ["dfrh0", "dfrh1"],
         //bisagras: anclaje al monocasco (se rompen con impactos muy fuertes)
-        {"beamSpring":2001000, "beamDamp":120, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_FR_hinge"},
+        {"beamSpring":1501000, "beamDamp":100, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_FR_hinge"},
         ["dfrh0", "pa1rr"],
         ["dfrh0", "sl0rr"],
         ["dfrh0", "fl0rr"],
@@ -447,7 +447,7 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_door_RL"},
-        {"nodeWeight":0.87},
+        {"nodeWeight":0.8},
         //piel exterior
         ["drl00", 0.8468, 1.535, 0.33],
         ["drl01", 0.8468, 1.96, 0.33],
@@ -473,8 +473,8 @@
         ["drlw1", 0.6961, 1.96, 1.5308],
         ["drlw2", 0.6963, 2.355, 1.5288],
         //bisagras (en el eje de giro)
-        ["drlh0", 0.8224, 1.51, 0.5],
-        ["drlh1", 0.8187, 1.51, 0.86],
+        ["drlh0", 0.8224, 1.51, 0.5, {"nodeWeight":1.6}],
+        ["drlh1", 0.8187, 1.51, 0.86, {"nodeWeight":1.6}],
         {"group":""},
         {"engineGroup":""},
         {"selfCollision":false},
@@ -484,7 +484,7 @@
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
         //estructura de la puerta
-        {"beamSpring":1001000, "beamDamp":80, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
+        {"beamSpring":901000, "beamDamp":70, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
         ["drl00", "drl01"],
         ["drl01", "drl02"],
         ["drli00", "drli01"],
@@ -576,7 +576,7 @@
         ["drlw1", "drl20"],
         ["drlw1", "drl22"],
         //bisagras: union rigida a la puerta
-        {"beamSpring":1501000, "beamDamp":100, "beamDeform":40000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":901000, "beamDamp":80, "beamDeform":40000, "beamStrength":"FLT_MAX"},
         ["drlh0", "drl00"],
         ["drlh0", "drl10"],
         ["drlh0", "drli00"],
@@ -589,7 +589,7 @@
         ["drlh1", "drl11"],
         ["drlh0", "drlh1"],
         //bisagras: anclaje al monocasco (se rompen con impactos muy fuertes)
-        {"beamSpring":2001000, "beamDamp":120, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_RL_hinge"},
+        {"beamSpring":1501000, "beamDamp":100, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_RL_hinge"},
         ["drlh0", "pb1ll"],
         ["drlh0", "sl2ll"],
         ["drlh0", "fl2ll"],
@@ -658,7 +658,7 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_door_RR"},
-        {"nodeWeight":0.87},
+        {"nodeWeight":0.8},
         //piel exterior
         ["drr00", -0.8468, 1.535, 0.33],
         ["drr01", -0.8468, 1.96, 0.33],
@@ -684,8 +684,8 @@
         ["drrw1", -0.6961, 1.96, 1.5308],
         ["drrw2", -0.6963, 2.355, 1.5288],
         //bisagras (en el eje de giro)
-        ["drrh0", -0.8224, 1.51, 0.5],
-        ["drrh1", -0.8187, 1.51, 0.86],
+        ["drrh0", -0.8224, 1.51, 0.5, {"nodeWeight":1.6}],
+        ["drrh1", -0.8187, 1.51, 0.86, {"nodeWeight":1.6}],
         {"group":""},
         {"engineGroup":""},
         {"selfCollision":false},
@@ -695,7 +695,7 @@
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
         //estructura de la puerta
-        {"beamSpring":1001000, "beamDamp":80, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
+        {"beamSpring":901000, "beamDamp":70, "beamDeform":24000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.2},
         ["drr00", "drr01"],
         ["drr01", "drr02"],
         ["drri00", "drri01"],
@@ -787,7 +787,7 @@
         ["drrw1", "drr20"],
         ["drrw1", "drr22"],
         //bisagras: union rigida a la puerta
-        {"beamSpring":1501000, "beamDamp":100, "beamDeform":40000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":901000, "beamDamp":80, "beamDeform":40000, "beamStrength":"FLT_MAX"},
         ["drrh0", "drr00"],
         ["drrh0", "drr10"],
         ["drrh0", "drri00"],
@@ -800,7 +800,7 @@
         ["drrh1", "drr11"],
         ["drrh0", "drrh1"],
         //bisagras: anclaje al monocasco (se rompen con impactos muy fuertes)
-        {"beamSpring":2001000, "beamDamp":120, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_RR_hinge"},
+        {"beamSpring":1501000, "beamDamp":100, "beamDeform":60000, "beamStrength":95000, "breakGroup":"door_RR_hinge"},
         ["drrh0", "pb1rr"],
         ["drrh0", "sl2rr"],
         ["drrh0", "fl2rr"],

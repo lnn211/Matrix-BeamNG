@@ -123,11 +123,12 @@ docs/                             documentación técnica e imágenes
 
 ## Limitaciones conocidas
 
-- **No probado dentro del juego.** Se ha desarrollado y validado fuera de BeamNG (no
-  hay BeamNG en el entorno de desarrollo). El validador reproduce el ensamblado y las
-  comprobaciones estáticas, pero el comportamiento dinámico (estabilidad de la
-  estructura a alta velocidad, sensación de suspensión y neumáticos, calibración de
-  las agujas, sonido) debe ajustarse probando en el juego.
+- **Pruebas en el juego.** Se desarrolla fuera de BeamNG. La primera prueba en
+  BeamNG 0.40.3 mostró inestabilidad al aparecer (nodos ligeros con amortiguación o
+  rigidez excesivas), palieres sin conectar, termodinámica desactivada y 12 mallas mal
+  ancladas. Todo está corregido y el validador comprueba ahora esos cuatro puntos sin el
+  juego, pero el comportamiento dinámico (sensación de suspensión y neumáticos,
+  calibración de agujas, sonido) sigue necesitando pruebas en el juego.
 - **Modelo 3D proxy**: sin texturas ni detalle de modelado a mano (ver arriba).
 - Datos no publicados por Hyundai se han **estimado** y están marcados como tales en
   `spec.py` y en [docs/DATOS_TECNICOS.md](docs/DATOS_TECNICOS.md) (p. ej. relaciones
