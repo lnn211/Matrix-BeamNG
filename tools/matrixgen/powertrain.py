@@ -520,7 +520,7 @@ def exhaust_parts():
         for n in (tip, aux[-1], main[-1]):
             bt.beam(tip + "b", n)
         bt.comment("colgadores de goma")
-        bt.props(beamSpring=101000, beamDamp=80, beamDeform=3000, beamStrength=E("6000*(0.3+0.7*%s)" % hx),
+        bt.props(beamSpring=101000, beamDamp=80, beamDeform=3000, beamStrength=E("6000*(0.6+0.4*%s)" % hx),
                  breakGroup="exhaust_hangers")
         for n, b in (("ex2", "fl0"), ("ex2", "fl0l"), ("ex3", "fl1"), ("ex3", "fl1l"), ("ex4", "fl3"), ("ex4", "fl3l"),
                      ("ex5", "rx2"), ("ex6", "fl5l"), ("ex6", "rr2l"), ("ex7", "rr3l"), ("ex7", "fl6l"), ("ex8", "rr3l")):

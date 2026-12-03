@@ -25,9 +25,12 @@ def glass_flex(mesh, groups, dgroup, sound=True):
 
 
 def glass_beams(bt, pairs, dgroup, strength=2400):
-    bt.comment("vigas de cristal (rotura por deformacion)")
-    bt.props(beamSpring=201000, beamDamp=20, beamDeform=1800, beamStrength=strength, deformGroup=dgroup,
-             deformationTriggerRatio=0.015, disableMeshBreaking=True)
+    """Vigas que rompen el cristal. Deben ignorar la flexion normal de la carroceria (asentamiento al
+    aparecer, baches, torsion) y romper solo con una deformacion de choque: ~3 cm elasticos antes
+    de deformar y un 2 % de deformacion plastica para activar la rotura."""
+    bt.comment("vigas de cristal (rotura por deformacion de choque)")
+    bt.props(beamSpring=101000, beamDamp=10, beamDeform=3000, beamStrength=max(2 * 3000, strength * 2),
+             deformGroup=dgroup, deformationTriggerRatio=0.02, disableMeshBreaking=True)
     for a, b in pairs:
         bt.beam(a, b)
     bt.props(deformGroup="", deformationTriggerRatio="", disableMeshBreaking=False)
@@ -303,11 +306,16 @@ def headlight(side):
               "lightCastShadows": True, "flareName": "vehicleHeadLightFlare",
               "cookieName": "art/special/BNG_light_cookie_headlight.dds", "texSize": 256, "shadowSoftness": 0.5})
     ref, ix, iy = names[0], names[1], names[2]
-    p.append(["lowbeam", "SPOTLIGHT", ref, ix, iy, {"x": 90, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
+    # orientacion en coordenadas del coche (no del triangulo de nodos, que es simetrico y cambia de
+    # quiralidad entre lados): el haz sale por el eje +Y del prop; z=180 lo gira hacia delante y
+    # x negativo lo inclina hacia el suelo. Ver docs/MODELADO_3D.md
+    p.append(["lowbeam", "SPOTLIGHT", ref, ix, iy, {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
               0, 0, 0, 1, {"baseTranslationGlobal": {"x": float(s * 0.62), "y": -0.62, "z": 0.80},
+                           "baseRotationGlobal": {"x": -1.5, "y": 0, "z": 180},
                            "lightRange": 55, "lightIntensityCd": 1100, "lightOuterAngle": 95, "flareScale": 0.06, "deformGroup": dg}])
-    p.append(["highbeam", "SPOTLIGHT", ref, ix, iy, {"x": 90, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
+    p.append(["highbeam", "SPOTLIGHT", ref, ix, iy, {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
               0, 0, 0, 1, {"baseTranslationGlobal": {"x": float(s * 0.62), "y": -0.62, "z": 0.80},
+                           "baseRotationGlobal": {"x": 0, "y": 0, "z": 180},
                            "lightRange": 110, "lightIntensityCd": 3200, "lightOuterAngle": 60, "flareScale": 0.09, "deformGroup": dg}])
     p.append({"lightCastShadows": False, "cookieName": "", "texSize": 128})
     return part
@@ -362,9 +370,10 @@ def taillight(side):
     for func, col, rng, cd in (("brakelights", {"r": 255, "g": 20, "b": 10, "a": 255}, 8, 300),
                                ("reverse", {"r": 255, "g": 255, "b": 240, "a": 255}, 9, 260),
                                ("signal_%s" % ("L" if side == "L" else "R"), {"r": 255, "g": 120, "b": 0, "a": 255}, 6, 200)):
-        p.append([func, "SPOTLIGHT", names[0], names[1], names[2], {"x": -90, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
+        p.append([func, "SPOTLIGHT", names[0], names[1], names[2], {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
                   {"x": 0, "y": 0, "z": 0}, 0, 0, 0, 1,
-                  {"baseTranslationGlobal": {"x": float(s * 0.74), "y": 3.13, "z": 0.92}, "lightRange": rng,
+                  {"baseTranslationGlobal": {"x": float(s * 0.74), "y": 3.13, "z": 0.92},
+                   "baseRotationGlobal": {"x": -8, "y": 0, "z": 0}, "lightRange": rng,
                    "lightIntensityCd": cd, "lightColor": col, "flareScale": 0.03, "deformGroup": dg}])
     return part
 

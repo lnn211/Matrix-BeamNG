@@ -338,7 +338,7 @@
         ["ex8b", "ex7b"],
         ["ex8b", "ex7"],
         //colgadores de goma
-        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.3+0.7*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
+        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.6+0.4*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
         ["ex2", "fl0"],
         ["ex2", "fl0l"],
         ["ex3", "fl1"],
@@ -445,7 +445,7 @@
         ["ex8b", "ex7b"],
         ["ex8b", "ex7"],
         //colgadores de goma
-        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.3+0.7*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
+        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.6+0.4*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
         ["ex2", "fl0"],
         ["ex2", "fl0l"],
         ["ex3", "fl1"],
@@ -552,7 +552,7 @@
         ["ex8b", "ex7b"],
         ["ex8b", "ex7"],
         //colgadores de goma
-        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.3+0.7*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
+        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.6+0.4*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
         ["ex2", "fl0"],
         ["ex2", "fl0l"],
         ["ex3", "fl1"],
@@ -668,7 +668,7 @@
         ["ex8b", "ex7b"],
         ["ex8b", "ex7"],
         //colgadores de goma
-        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.3+0.7*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
+        {"beamSpring":101000, "beamDamp":80, "beamDeform":3000, "beamStrength":"$=6000*(0.6+0.4*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "breakGroup":"exhaust_hangers"},
         ["ex2", "fl0"],
         ["ex2", "fl0l"],
         ["ex3", "fl1"],

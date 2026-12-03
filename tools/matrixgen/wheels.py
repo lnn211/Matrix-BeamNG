@@ -118,7 +118,7 @@ def tire_part(size_key, ttype, axle):
          "Nuevo = %.1f mm. Minimo legal 1,6 mm. Afecta sobre todo a mojado, nieve y tierra." % tread_new,
          {"stepDis": 0.1, "subCategory": sub}],
         ["$tireage_%s" % A, "range", "anos", cat, 0, 0, 20, "Antiguedad del neumatico",
-         "Con los anos la goma se endurece (cristaliza): menos agarre, mas chirrido y flancos agrietados.",
+         "Con los anos la goma se endurece (cristaliza): menos agarre y mas chirrido.",
          {"stepDis": 0.5, "subCategory": sub}],
     ])
     T = "clamp(($tiretread_%s-1.0)/%.2f, 0, 1)" % (A, tread_new - 1.0)
@@ -131,7 +131,7 @@ def tire_part(size_key, ttype, axle):
     pw.append({"hasTire": True})
     pw.append({"enableTireReinfBeams": False})
     pw.append({"enableTireLbeams": True})
-    pw.append({"enableTireSideReinfBeams": True})
+    pw.append({"enableTireSideReinfBeams": False})
     pw.append({"enableTreadReinfBeams": True})
     pw.append({"enableTirePeripheryReinfBeams": True})
     pw.append({"radius": round(radius, 4)})
@@ -166,8 +166,10 @@ def tire_part(size_key, ttype, axle):
     pw.append({"fullLoadCoef": fl})
     pw.append({"softnessCoef": "$=%.3f*(1-0.8*%s)" % (soft, H)})
     pw.append({"stribeckExponent": 1.75})
-    pw.append({"wheelSideBeamDeform": "$=11000*(1-0.5*%s)" % H, "wheelSideBeamStrength": "$=15500*(1-0.55*%s)" % H})
-    pw.append({"wheelTreadBeamDeform": 10000, "wheelTreadBeamStrength": "$=13000*(0.65+0.35*%s)" % T})
+    # resistencia estructural fija (ejemplo oficial de BeamNG): con valores mas bajos un neumatico
+    # viejo o gastado revienta solo al aparecer. La edad y el dibujo actuan sobre agarre y tacto.
+    pw.append({"wheelSideBeamDeform": 11000, "wheelSideBeamStrength": 15000})
+    pw.append({"wheelTreadBeamDeform": 10000, "wheelTreadBeamStrength": 13000})
     pw.append({"wheelPeripheryBeamDeform": 40000, "wheelPeripheryBeamStrength": 40000})
     fb = part.table("flexbodies", FLEX)
     mesh = "matrix_tire_%s_mesh" % size_key

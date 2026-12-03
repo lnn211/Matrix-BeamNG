@@ -492,8 +492,8 @@
         ["hl4l", "fu0l"],
         ["hl3l", "ap0l"],
         {"breakGroup":""},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3500, "deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":7000, "deformGroup":"headlightglass_L_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["hl1l", "hl3l"],
         ["hl2l", "hl3l"],
         {"deformGroup":"", "deformationTriggerRatio":"", "disableMeshBreaking":false},
@@ -510,8 +510,8 @@
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
         {"lightInnerAngle":0, "lightOuterAngle":110, "lightColor":{"r":255, "g":245, "b":210, "a":255}, "lightCastShadows":true, "flareName":"vehicleHeadLightFlare", "cookieName":"art/special/BNG_light_cookie_headlight.dds", "texSize":256, "shadowSoftness":0.5},
-        ["lowbeam", "SPOTLIGHT", "hl1l", "hl2l", "hl3l", {"x":90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.62, "y":-0.62, "z":0.8}, "lightRange":55, "lightIntensityCd":1100, "lightOuterAngle":95, "flareScale":0.06, "deformGroup":"headlightglass_L_break"}],
-        ["highbeam", "SPOTLIGHT", "hl1l", "hl2l", "hl3l", {"x":90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.62, "y":-0.62, "z":0.8}, "lightRange":110, "lightIntensityCd":3200, "lightOuterAngle":60, "flareScale":0.09, "deformGroup":"headlightglass_L_break"}],
+        ["lowbeam", "SPOTLIGHT", "hl1l", "hl2l", "hl3l", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.62, "y":-0.62, "z":0.8}, "baseRotationGlobal":{"x":-1.5, "y":0, "z":180}, "lightRange":55, "lightIntensityCd":1100, "lightOuterAngle":95, "flareScale":0.06, "deformGroup":"headlightglass_L_break"}],
+        ["highbeam", "SPOTLIGHT", "hl1l", "hl2l", "hl3l", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.62, "y":-0.62, "z":0.8}, "baseRotationGlobal":{"x":0, "y":0, "z":180}, "lightRange":110, "lightIntensityCd":3200, "lightOuterAngle":60, "flareScale":0.09, "deformGroup":"headlightglass_L_break"}],
         {"lightCastShadows":false, "cookieName":"", "texSize":128},
     ],
 },
@@ -559,8 +559,8 @@
         ["hl4r", "fu0r"],
         ["hl3r", "ap0r"],
         {"breakGroup":""},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3500, "deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":7000, "deformGroup":"headlightglass_R_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["hl1r", "hl3r"],
         ["hl2r", "hl3r"],
         {"deformGroup":"", "deformationTriggerRatio":"", "disableMeshBreaking":false},
@@ -577,8 +577,8 @@
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
         {"lightInnerAngle":0, "lightOuterAngle":110, "lightColor":{"r":255, "g":245, "b":210, "a":255}, "lightCastShadows":true, "flareName":"vehicleHeadLightFlare", "cookieName":"art/special/BNG_light_cookie_headlight.dds", "texSize":256, "shadowSoftness":0.5},
-        ["lowbeam", "SPOTLIGHT", "hl1r", "hl2r", "hl3r", {"x":90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.62, "y":-0.62, "z":0.8}, "lightRange":55, "lightIntensityCd":1100, "lightOuterAngle":95, "flareScale":0.06, "deformGroup":"headlightglass_R_break"}],
-        ["highbeam", "SPOTLIGHT", "hl1r", "hl2r", "hl3r", {"x":90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.62, "y":-0.62, "z":0.8}, "lightRange":110, "lightIntensityCd":3200, "lightOuterAngle":60, "flareScale":0.09, "deformGroup":"headlightglass_R_break"}],
+        ["lowbeam", "SPOTLIGHT", "hl1r", "hl2r", "hl3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.62, "y":-0.62, "z":0.8}, "baseRotationGlobal":{"x":-1.5, "y":0, "z":180}, "lightRange":55, "lightIntensityCd":1100, "lightOuterAngle":95, "flareScale":0.06, "deformGroup":"headlightglass_R_break"}],
+        ["highbeam", "SPOTLIGHT", "hl1r", "hl2r", "hl3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.62, "y":-0.62, "z":0.8}, "baseRotationGlobal":{"x":0, "y":0, "z":180}, "lightRange":110, "lightIntensityCd":3200, "lightOuterAngle":60, "flareScale":0.09, "deformGroup":"headlightglass_R_break"}],
         {"lightCastShadows":false, "cookieName":"", "texSize":128},
     ],
 },
@@ -626,8 +626,8 @@
         ["tl4l", "pd2ll"],
         ["tl4l", "rf5ll"],
         {"breakGroup":""},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"taillightglass_L_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"taillightglass_L_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["tl1l", "tl2l"],
         {"deformGroup":"", "deformationTriggerRatio":"", "disableMeshBreaking":false},
         {"breakGroup":"", "breakGroupType":0, "deformGroup":"", "deformationTriggerRatio":"", "optional":false, "disableMeshBreaking":false, "disableTriangleBreaking":false},
@@ -642,9 +642,9 @@
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
         {"lightInnerAngle":30, "lightOuterAngle":150, "lightCastShadows":false, "flareName":"vehicleBrakeLightFlare", "texSize":64},
-        ["brakelights", "SPOTLIGHT", "tl1l", "tl2l", "tl3l", {"x":-90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.74, "y":3.13, "z":0.92}, "lightRange":8, "lightIntensityCd":300, "lightColor":{"r":255, "g":20, "b":10, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_L_break"}],
-        ["reverse", "SPOTLIGHT", "tl1l", "tl2l", "tl3l", {"x":-90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.74, "y":3.13, "z":0.92}, "lightRange":9, "lightIntensityCd":260, "lightColor":{"r":255, "g":255, "b":240, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_L_break"}],
-        ["signal_L", "SPOTLIGHT", "tl1l", "tl2l", "tl3l", {"x":-90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.74, "y":3.13, "z":0.92}, "lightRange":6, "lightIntensityCd":200, "lightColor":{"r":255, "g":120, "b":0, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_L_break"}],
+        ["brakelights", "SPOTLIGHT", "tl1l", "tl2l", "tl3l", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.74, "y":3.13, "z":0.92}, "baseRotationGlobal":{"x":-8, "y":0, "z":0}, "lightRange":8, "lightIntensityCd":300, "lightColor":{"r":255, "g":20, "b":10, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_L_break"}],
+        ["reverse", "SPOTLIGHT", "tl1l", "tl2l", "tl3l", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.74, "y":3.13, "z":0.92}, "baseRotationGlobal":{"x":-8, "y":0, "z":0}, "lightRange":9, "lightIntensityCd":260, "lightColor":{"r":255, "g":255, "b":240, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_L_break"}],
+        ["signal_L", "SPOTLIGHT", "tl1l", "tl2l", "tl3l", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":0.74, "y":3.13, "z":0.92}, "baseRotationGlobal":{"x":-8, "y":0, "z":0}, "lightRange":6, "lightIntensityCd":200, "lightColor":{"r":255, "g":120, "b":0, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_L_break"}],
     ],
 },
 "matrix_taillight_R": {
@@ -691,8 +691,8 @@
         ["tl4r", "pd2rr"],
         ["tl4r", "rf5rr"],
         {"breakGroup":""},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"taillightglass_R_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"taillightglass_R_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["tl1r", "tl2r"],
         {"deformGroup":"", "deformationTriggerRatio":"", "disableMeshBreaking":false},
         {"breakGroup":"", "breakGroupType":0, "deformGroup":"", "deformationTriggerRatio":"", "optional":false, "disableMeshBreaking":false, "disableTriangleBreaking":false},
@@ -707,9 +707,9 @@
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
         {"lightInnerAngle":30, "lightOuterAngle":150, "lightCastShadows":false, "flareName":"vehicleBrakeLightFlare", "texSize":64},
-        ["brakelights", "SPOTLIGHT", "tl1r", "tl2r", "tl3r", {"x":-90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.74, "y":3.13, "z":0.92}, "lightRange":8, "lightIntensityCd":300, "lightColor":{"r":255, "g":20, "b":10, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_R_break"}],
-        ["reverse", "SPOTLIGHT", "tl1r", "tl2r", "tl3r", {"x":-90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.74, "y":3.13, "z":0.92}, "lightRange":9, "lightIntensityCd":260, "lightColor":{"r":255, "g":255, "b":240, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_R_break"}],
-        ["signal_R", "SPOTLIGHT", "tl1r", "tl2r", "tl3r", {"x":-90, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.74, "y":3.13, "z":0.92}, "lightRange":6, "lightIntensityCd":200, "lightColor":{"r":255, "g":120, "b":0, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_R_break"}],
+        ["brakelights", "SPOTLIGHT", "tl1r", "tl2r", "tl3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.74, "y":3.13, "z":0.92}, "baseRotationGlobal":{"x":-8, "y":0, "z":0}, "lightRange":8, "lightIntensityCd":300, "lightColor":{"r":255, "g":20, "b":10, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_R_break"}],
+        ["reverse", "SPOTLIGHT", "tl1r", "tl2r", "tl3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.74, "y":3.13, "z":0.92}, "baseRotationGlobal":{"x":-8, "y":0, "z":0}, "lightRange":9, "lightIntensityCd":260, "lightColor":{"r":255, "g":255, "b":240, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_R_break"}],
+        ["signal_R", "SPOTLIGHT", "tl1r", "tl2r", "tl3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 0, 0, 1, {"baseTranslationGlobal":{"x":-0.74, "y":3.13, "z":0.92}, "baseRotationGlobal":{"x":-8, "y":0, "z":0}, "lightRange":6, "lightIntensityCd":200, "lightColor":{"r":255, "g":120, "b":0, "a":255}, "flareScale":0.03, "deformGroup":"taillightglass_R_break"}],
     ],
 },
 "matrix_windshield": {
@@ -726,8 +726,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":6000, "deformGroup":"windshield_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":12000, "deformGroup":"windshield_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["bh3", "rf0"],
         ["bh3l", "rf0l"],
         ["bh3r", "rf0r"],
@@ -775,8 +775,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"quarterglass_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"quarterglass_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["pc2ll", "rf5ll"],
         ["pd2ll", "rf4ll"],
         ["pc2rr", "rf5rr"],
@@ -805,8 +805,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3500, "deformGroup":"rearglass_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":7000, "deformGroup":"rearglass_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["tg0", "tg1"],
         ["tg01l", "tg11l"],
         ["tg01r", "tg11r"],
@@ -931,8 +931,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"doorglass_FL_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"doorglass_FL_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["dflw0", "dfl21"],
         ["dflw1", "dfl22"],
         ["dflw2", "dfl21"],
@@ -982,8 +982,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"doorglass_FR_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"doorglass_FR_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["dfrw0", "dfr21"],
         ["dfrw1", "dfr22"],
         ["dfrw2", "dfr21"],
@@ -1033,8 +1033,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"doorglass_RL_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"doorglass_RL_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["drlw0", "drl21"],
         ["drlw1", "drl22"],
         ["drlw2", "drl21"],
@@ -1084,8 +1084,8 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        //vigas de cristal (rotura por deformacion)
-        {"beamSpring":201000, "beamDamp":20, "beamDeform":1800, "beamStrength":3000, "deformGroup":"doorglass_RR_break", "deformationTriggerRatio":0.015, "disableMeshBreaking":true},
+        //vigas de cristal (rotura por deformacion de choque)
+        {"beamSpring":101000, "beamDamp":10, "beamDeform":3000, "beamStrength":6000, "deformGroup":"doorglass_RR_break", "deformationTriggerRatio":0.02, "disableMeshBreaking":true},
         ["drrw0", "drr21"],
         ["drrw1", "drr22"],
         ["drrw2", "drr21"],
