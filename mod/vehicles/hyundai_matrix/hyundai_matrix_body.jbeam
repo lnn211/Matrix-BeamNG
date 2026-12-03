@@ -70,7 +70,7 @@
         {"beamSpring":46000, "beamDamp":435},
         ["hood", 0, 0.05, 1.17, 64, "bh3", "bh3l", "bh3r", "rf0", "bh2l", "bh2r", {"beamDeform":5001000, "beamStrength":"FLT_MAX"}],
         {"beamSpring":3500, "beamDamp":110},
-        ["dash", 0.365, 1.4, 1.27, 68, "fl2l", "fl1l", "pb2ll", "pa2ll", "rf1l", "fl2", {"beamDeform":5001000, "beamStrength":"FLT_MAX"}],
+        ["dash", 0.365, 1.55, 1.27, 68, "fl2l", "fl1l", "pb2ll", "pa2ll", "rf1l", "fl2", {"beamDeform":5001000, "beamStrength":"FLT_MAX"}],
         {"selfCollision":false},
         {"collision":true},
     ],
@@ -150,8 +150,16 @@
         "matrix_tell_signal_L": {"simpleFunction":"signal_L", "off":"matrix_invis", "on":"matrix_telltale_green"},
         "matrix_tell_signal_R": {"simpleFunction":"signal_R", "off":"matrix_invis", "on":"matrix_telltale_green"},
         "matrix_tell_highbeam": {"simpleFunction":"highbeam", "off":"matrix_invis", "on":"matrix_telltale_blue"},
-        "matrix_tell_checkengine": {"simpleFunction":"checkengine", "off":"matrix_invis", "on":"matrix_telltale_amber"},
-        "matrix_tell_oil": {"simpleFunction":"oil", "off":"matrix_invis", "on":"matrix_telltale_red"},
+        "matrix_tell_checkengine": {
+            "simpleFunction":{"checkengine":1, "matrix_cel":1},
+            "off":"matrix_invis",
+            "on":"matrix_telltale_amber",
+        },
+        "matrix_tell_oil": {
+            "simpleFunction":{"oil":1, "matrix_oilwarn":1},
+            "off":"matrix_invis",
+            "on":"matrix_telltale_red",
+        },
         "matrix_tell_battery": {"simpleFunction":"battery", "off":"matrix_invis", "on":"matrix_telltale_red"},
         "matrix_tell_parkingbrake": {"simpleFunction":"parkingbrake", "off":"matrix_invis", "on":"matrix_telltale_red"},
         "matrix_tell_abs": {"simpleFunction":"abs", "off":"matrix_invis", "on":"matrix_telltale_amber"},
@@ -344,7 +352,7 @@
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
         //--- suelo: largueros longitudinales ---
-        {"beamSpring":1801000, "beamDamp":160, "beamDeform":95000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
+        {"beamSpring":"$=1801000*(1-0.15*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamDamp":160, "beamDeform":"$=95000*(1-0.5*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
         ["fl0l", "fl1l"],
         ["fl0r", "fl1r"],
         ["fl1l", "fl2l"],
@@ -372,7 +380,7 @@
         ["fl4", "fl5"],
         ["fl5", "fl6"],
         //estribos
-        {"beamSpring":2201000, "beamDamp":180, "beamDeform":140000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
+        {"beamSpring":"$=2201000*(1-0.15*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamDamp":180, "beamDeform":"$=140000*(1-0.5*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
         ["sl0ll", "sl1ll"],
         ["sl0rr", "sl1rr"],
         ["sl1ll", "sl2ll"],
@@ -418,7 +426,7 @@
         ["sl4ll", "fl3ll"],
         ["sl4rr", "fl3rr"],
         //suelo: travesanos y diagonales
-        {"beamSpring":1501000, "beamDamp":140, "beamDeform":70000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
+        {"beamSpring":"$=1501000*(1-0.15*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamDamp":140, "beamDeform":"$=70000*(1-0.5*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
         ["fl0l", "fl0"],
         ["fl0", "fl0r"],
         ["fl0ll", "fl0l"],
@@ -867,7 +875,7 @@
         ["rs1r", "fr0r"],
         ["rs1", "rs2"],
         //--- trasera: largueros, panel trasero ---
-        {"beamSpring":1801000, "beamDamp":160, "beamDeform":85000, "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
+        {"beamSpring":"$=1801000*(1-0.15*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamDamp":160, "beamDeform":"$=85000*(1-0.5*clamp(($cond_age - 6)*0.03*(0.4 + 1.2*($cond_climate/100)) - 0.15*($cond_maint/100), 0, 0.8))", "beamStrength":"FLT_MAX", "deformLimitExpansion":1.15},
         ["fl3l", "rr1l"],
         ["fl3r", "rr1r"],
         ["rr1l", "rr2l"],

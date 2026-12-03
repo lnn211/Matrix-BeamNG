@@ -128,8 +128,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_hubcap_14", ["hubcap_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_hubcap_14", ["hubcap_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_hubcap_14in", ["hubcap_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_hubcap_14in", ["hubcap_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_185_65_14_oem": {
@@ -190,8 +190,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_185_65_14_premium": {
@@ -252,8 +252,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_185_65_14_budget": {
@@ -314,8 +314,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_185_65_14_winter": {
@@ -376,8 +376,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_185_65_14_allseason": {
@@ -438,8 +438,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_55_15_oem": {
@@ -500,8 +500,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_55_15_premium": {
@@ -562,8 +562,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_55_15_budget": {
@@ -624,8 +624,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_55_15_winter": {
@@ -686,8 +686,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_55_15_allseason": {
@@ -748,8 +748,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_60_15_oem": {
@@ -810,8 +810,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_60_15_premium": {
@@ -872,8 +872,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_60_15_budget": {
@@ -934,8 +934,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_60_15_winter": {
@@ -996,8 +996,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_195_60_15_allseason": {
@@ -1058,8 +1058,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_205_55_15_oem": {
@@ -1120,8 +1120,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_205_55_15_premium": {
@@ -1182,8 +1182,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_205_55_15_budget": {
@@ -1244,8 +1244,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_205_55_15_winter": {
@@ -1306,8 +1306,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_F_205_55_15_allseason": {
@@ -1368,8 +1368,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FL", "tire_FL"], [], {"pos":{"x":0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_FR", "tire_FR"], [], {"pos":{"x":-0.7425, "y":0, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_wheel_14_steel_R": {
@@ -1497,8 +1497,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_hubcap_14", ["hubcap_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_hubcap_14", ["hubcap_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_hubcap_14in", ["hubcap_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_hubcap_14in", ["hubcap_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_185_65_14_oem": {
@@ -1559,8 +1559,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_185_65_14_premium": {
@@ -1621,8 +1621,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_185_65_14_budget": {
@@ -1683,8 +1683,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_185_65_14_winter": {
@@ -1745,8 +1745,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_185_65_14_allseason": {
@@ -1807,8 +1807,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_185_65_14", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_185_65_14", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_185_65_14_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_55_15_oem": {
@@ -1869,8 +1869,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_55_15_premium": {
@@ -1931,8 +1931,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_55_15_budget": {
@@ -1993,8 +1993,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_55_15_winter": {
@@ -2055,8 +2055,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_55_15_allseason": {
@@ -2117,8 +2117,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_60_15_oem": {
@@ -2179,8 +2179,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_60_15_premium": {
@@ -2241,8 +2241,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_60_15_budget": {
@@ -2303,8 +2303,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_60_15_winter": {
@@ -2365,8 +2365,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_195_60_15_allseason": {
@@ -2427,8 +2427,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_195_60_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_195_60_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_195_60_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_205_55_15_oem": {
@@ -2489,8 +2489,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_205_55_15_premium": {
@@ -2551,8 +2551,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_205_55_15_budget": {
@@ -2613,8 +2613,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_205_55_15_winter": {
@@ -2675,8 +2675,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 "matrix_tire_R_205_55_15_allseason": {
@@ -2737,8 +2737,8 @@
     ],
     "flexbodies": [
         ["mesh", "[group]:", "nonFlexMaterials"],
-        ["matrix_tire_205_55_15", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
-        ["matrix_tire_205_55_15", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RL", "tire_RL"], [], {"pos":{"x":0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":0}}],
+        ["matrix_tire_205_55_15_mesh", ["wheel_RR", "tire_RR"], [], {"pos":{"x":-0.7425, "y":2.6, "z":0.285}, "rot":{"x":0, "y":0, "z":180}}],
     ],
 },
 }

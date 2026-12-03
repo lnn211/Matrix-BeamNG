@@ -354,3 +354,38 @@ def dae_mesh_names(vehicle_dir):
         txt = open(fn, encoding="utf-8").read()
         names.update(re.findall(r'<node id="[^"]*" name="([^"]+)"', txt))
     return names
+
+
+def check_materials(parts, vehicle_dir, rep):
+    """Todo material citado en el JBeam (deformGroup, materialOverride, glowMap) debe existir."""
+    names = set()
+    for fn in glob.glob(os.path.join(vehicle_dir, "**", "*.materials.json"), recursive=True):
+        try:
+            names.update(json.load(open(fn, encoding="utf-8")).keys())
+        except ValueError as e:
+            rep.err("%s: JSON invalido (%s)" % (fn, e))
+    if not names:
+        rep.warn("no hay archivos *.materials.json")
+        return
+    dae_mats = set()
+    for fn in glob.glob(os.path.join(vehicle_dir, "**", "*.dae"), recursive=True):
+        dae_mats.update(re.findall(r'<material id="[^"]*" name="([^"]+)"', open(fn, encoding="utf-8").read()))
+    glow_keys = set()
+    for pn, p in parts.items():
+        for r in table_rows(p.get("flexbodies") or []):
+            for k in ("deformMaterialBase", "deformMaterialDamaged"):
+                if r.get(k) and r[k] not in names:
+                    rep.err("%s: %s %s no definido" % (pn, k, r[k]))
+            for pair in r.get("materialOverride") or []:
+                if isinstance(pair, list) and len(pair) == 2 and pair[1] not in names:
+                    rep.err("%s: materialOverride a %s no definido" % (pn, pair[1]))
+        gm = p.get("glowMap") or {}
+        for key, g in gm.items():
+            glow_keys.add(key)
+            for st in ("off", "on", "on_intense"):
+                if st in g and g[st] not in names:
+                    rep.err("%s: glowMap %s.%s = %s no definido" % (pn, key, st, g[st]))
+            if dae_mats and key not in dae_mats:
+                rep.warn("%s: glowMap %s no aparece en ninguna malla" % (pn, key))
+    for m in sorted(dae_mats - names - glow_keys):
+        rep.err("material de malla sin definir en materials.json: %s" % m)

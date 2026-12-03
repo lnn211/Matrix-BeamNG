@@ -14,11 +14,13 @@ from . import spec
 from . import condition as C
 from .builder import NodeTable, BeamTable, TriTable, P, mirror_name
 from .jbeamio import Part, Comment
+from .interior import PEDALS, REF_PEDALS, REF_CONSOLE, tacho_prop, _d
 
 E = C.expr
 FLEX = ["mesh", "[group]:", "nonFlexMaterials"]
 PT = ["type", "name", "inputName", "inputIndex"]
 PROPS = ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"]
+SHIFTER_BASE = P(0.02, 0.86, 0.56)    # palanca alta en la consola central (tipica del Matrix)
 
 # --------------------------------------------------------------------------- curvas de par
 # Par final a plena carga (Nm). Diesel: incluye la sobrealimentacion; la parte
@@ -67,7 +69,7 @@ def base_torque(key):
 ENGINE_BOX = {
     "d4fa": dict(xr=-0.36, xl=0.10, yf=-0.42, yb=-0.14, zl=0.30, zu=0.76, mass=145.0),
     "d3ea": dict(xr=-0.30, xl=0.10, yf=-0.43, yb=-0.13, zl=0.30, zu=0.78, mass=150.0),
-    "g4ed": dict(xr=-0.35, xl=0.10, yf=-0.40, yb=-0.15, zl=0.31, zu=0.74, mass=118.0),
+    "g4ed": dict(xr=-0.35, xl=0.10, yf=-0.40, yb=-0.15, zl=0.31, zu=0.74, mass=100.0),
     "g4gb": dict(xr=-0.36, xl=0.10, yf=-0.41, yb=-0.15, zl=0.31, zu=0.76, mass=126.0),
 }
 
@@ -218,8 +220,7 @@ def engine_part(key):
         ["matrix_enginebaycover", ["matrix_engine"], []],
     ])
     p = part.table("props", PROPS)
-    p.append(["rpmspin", "matrix_beltpulley", "e1r", "e2r", "e3r", {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
-              {"x": 0, "y": 0, "z": 0}, -360, 360, 0, 1, {"optional": True}])
+    p.append(tacho_prop(diesel))
     return part
 
 
@@ -327,7 +328,7 @@ def ecu_parts(key):
     s = Part("matrix_ecu_%s_stock" % key, "matrix_ecu_%s" % key, "Centralita de serie (%s)" % ("Bosch EDC16C" if diesel else "Siemens/Kefico"), value=300)
     out.append(s)
     if diesel:
-        t = Part("matrix_ecu_%s_stage1" % key, "matrix_ecu_%s" % key, "Reprogramacion Stage 1 (+20 %% par)", value=450)
+        t = Part("matrix_ecu_%s_stage1" % key, "matrix_ecu_%s" % key, "Reprogramacion Stage 1 (+20 % par)", value=450)
         t.dict("mainEngine")["torqueModMult"] = [["rpm", "torque"], [0, 1.0], [1000, 1.05], [1750, 1.18], [2500, 1.20],
                                                  [3500, 1.18], [4000, 1.15], [5000, 1.10]]
         out.append(t)
@@ -605,10 +606,10 @@ def manual_transmission(name, gkey, title, final, clutch_mass, flywheel_inertia,
         ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
     ])
     pr = p.table("props", PROPS)
-    pr.append(["clutch", "matrix_pedal_clutch", "dsh1l", "dsh1", "fl1l", {"x": 0, "y": 0, "z": 0}, {"x": -18, "y": 0, "z": 0},
-               {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1, {"optional": True, "baseTranslationGlobal": {"x": 0.47, "y": 0.36, "z": 0.45}}])
-    pr.append(["nop", "matrix_shifter_manual", "dsh1", "dsh1l", "fl1", {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
-               {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1, {"optional": True, "baseTranslationGlobal": {"x": 0.03, "y": 0.80, "z": 0.62}}])
+    pr.append(["clutch", "matrix_pedal_clutch", REF_PEDALS[0], REF_PEDALS[1], REF_PEDALS[2], {"x": 0, "y": 0, "z": 0},
+               {"x": -18, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1, {"baseTranslationGlobal": _d(PEDALS["clutch"])}])
+    pr.append(["nop", "matrix_shifter_manual", REF_CONSOLE[0], REF_CONSOLE[1], REF_CONSOLE[2], {"x": 0, "y": 0, "z": 0},
+               {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1, {"baseTranslationGlobal": _d(SHIFTER_BASE)}])
     return p
 
 
@@ -650,15 +651,15 @@ def automatic_transmission(name, gkey, title, final, val, slot, lockup_rpm):
     vc["minGearChangeTime"] = 0.35
     vc["maxGearChangeTime"] = 0.9
     vc["throttleCoefWhileShifting"] = 0.8
-    _trans_nodes(p, 68.0, True)
+    _trans_nodes(p, {"a4af3": 57.0, "f4a42": 63.0}[gkey], True)
     p.table("flexbodies", FLEX).extend([
         ["matrix_gearbox_auto", ["matrix_transmission", "matrix_engine"], []],
         ["matrix_halfshaft_FL", ["matrix_transmission", "wheelhub_FL"], []],
         ["matrix_halfshaft_FR", ["matrix_transmission", "wheelhub_FR"], []],
     ])
     pr = p.table("props", PROPS)
-    pr.append(["nop", "matrix_shifter_auto", "dsh1", "dsh1l", "fl1", {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0},
-               {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1, {"optional": True, "baseTranslationGlobal": {"x": 0.03, "y": 0.80, "z": 0.62}}])
+    pr.append(["nop", "matrix_shifter_auto", REF_CONSOLE[0], REF_CONSOLE[1], REF_CONSOLE[2], {"x": 0, "y": 0, "z": 0},
+               {"x": 0, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1, {"baseTranslationGlobal": _d(SHIFTER_BASE)}])
     return p
 
 

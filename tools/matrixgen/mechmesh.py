@@ -55,9 +55,6 @@ def engine_meshes():
         cylinder("tmp", RUBBER, (p[0], p[1], p[2] - 0.03), (p[0], p[1], p[2] + 0.03), 0.04, seg=12, mesh=mounts)
         box("tmp", DARK, (p[0] * 0.92, p[1], p[2]), (0.12, 0.07, 0.025), mesh=mounts)
     out.append(mounts)
-    pulley = Mesh("matrix_beltpulley")
-    cylinder("tmp", MET, (0, 0, 0), (0.02, 0, 0), 0.07, seg=18, mesh=pulley)
-    out.append(pulley)
     turbo = Mesh("matrix_turbo")
     c = np.array([0.05, -0.50, 0.55])
     torus("tmp", "matrix_exhaust", c, (1, 0, 0), 0.055, 0.035, seg_u=14, seg_v=8, mesh=turbo)
@@ -70,10 +67,10 @@ def engine_meshes():
     for name, mat in (("matrix_airbox", BLACK), ("matrix_airbox_sport", "matrix_rubber_red")):
         a = Mesh(name)
         if name == "matrix_airbox":
-            box("tmp", mat, (0.30, -0.40, 0.80), (0.24, 0.30, 0.14), mesh=a)
+            box("tmp", mat, (0.30, -0.36, 0.75), (0.24, 0.30, 0.12), mesh=a)
         else:
             cylinder("tmp", mat, (0.24, -0.45, 0.78), (0.36, -0.45, 0.78), 0.07, seg=16, mesh=a)
-        tube("tmp", BLACK, [(0.20, -0.30, 0.80), (0.05, -0.20, 0.78), (-0.05, -0.20, 0.74)], 0.035, seg=10, mesh=a)
+        tube("tmp", BLACK, [(0.20, -0.28, 0.76), (0.05, -0.20, 0.76), (-0.05, -0.20, 0.73)], 0.035, seg=10, mesh=a)
         out.append(a)
     return out
 
@@ -260,7 +257,7 @@ def wheel_meshes():
     prof2 = [(R - 0.02, 0.005), (0.12, 0.02), (0.08, 0.035), (0.0, 0.035)]
     revolve("tmp", "matrix_wheel_steel", prof2, (0, 0, 0), (1, 0, 0), seg=24, mesh=s)
     out.append(s)
-    hc = Mesh("matrix_hubcap_14")
+    hc = Mesh("matrix_hubcap_14in")
     prof = [(0.17, 0.045), (0.16, 0.06), (0.10, 0.075), (0.03, 0.08), (0.0, 0.08)]
     revolve("tmp", "matrix_hubcap", prof, (0, 0, 0), (1, 0, 0), seg=32, mesh=hc)
     out.append(hc)
@@ -271,7 +268,7 @@ def wheel_meshes():
         ro = spec.tire_radius(label)
         ri = dia * 0.0254 / 2 + 0.005
         hw = t["width"] / 2
-        tm = Mesh("matrix_tire_%s" % key)
+        tm = Mesh("matrix_tire_%s_mesh" % key)
         prof = [(ri, -hw * 0.82), (ri + (ro - ri) * 0.35, -hw), (ro - 0.02, -hw * 0.98), (ro - 0.004, -hw * 0.85), (ro, -hw * 0.55),
                 (ro, hw * 0.55), (ro - 0.004, hw * 0.85), (ro - 0.02, hw * 0.98), (ri + (ro - ri) * 0.35, hw), (ri, hw * 0.82)]
         revolve("tmp", "matrix_tire", prof, (0, 0, 0), (1, 0, 0), seg=40, mesh=tm)

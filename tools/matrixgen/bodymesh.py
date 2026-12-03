@@ -86,19 +86,10 @@ class Shell:
 def classify(y, v, x, z):
     """Panel al que pertenece una cara de la piel (lado izquierdo)."""
     in_arch = (1.0 <= v <= 4.9) and G.in_arch(y, z, margin=-0.005)
-    if y < -0.745:
-        return "bumper_F"
-    if y < -0.66:
-        if v >= 5.95:
-            return "grille"
-        if v >= 4.9:
-            return "headlight" if x > 0.30 else "grille"
-        return "bumper_F"
+    # --- frontal: cotas segun la foto frontal (capo hasta z~0.76, faros/calandra 0.64-0.76)
     if y < -0.43:
-        if v >= 5.95:
+        if v >= 5.95 or z >= 0.765:
             return "hood"
-        if v >= 4.9:
-            return "headlight"
         return "bumper_F"
     if y < 0.42:
         if v >= 5.95:
@@ -110,10 +101,17 @@ def classify(y, v, x, z):
         if in_arch:
             return None
         if v < 1.0:
-            return "underbody"
+            return "bumper_F" if y < -0.30 else "underbody"
         if v < 1.6:
             return "bumper_F" if y < -0.33 else "body"
         return "fender"
+    # --- trasera
+    if y >= 2.98:
+        if v >= 6.0 or z >= 0.66:
+            if v >= 6.45 and y < 3.045:
+                return "tailgateglass"
+            return "tailgate" if x <= 0.60 or v >= 6.0 else "body"
+        return "bumper_R"
     if v < 1.0:
         return "underbody"
     if y < 0.99:
@@ -162,19 +160,11 @@ def classify(y, v, x, z):
         if in_arch:
             return None
         return "body"
-    if y < 2.98:
-        if v >= 6.15:
-            return "tailgateglass" if v >= 6.45 else "tailgate"
-        if in_arch:
-            return None
-        return "body"
-    if v >= 6.0:
-        return "tailgateglass" if (y < 3.045 and v >= 6.45) else "tailgate"
-    if v >= 4.75:
-        return "taillight" if x > 0.58 else "tailgate"
-    if v >= 4.6:
-        return "tailgate" if x <= 0.58 else "body"
-    return "bumper_R"
+    if v >= 6.15:
+        return "tailgateglass" if v >= 6.45 else "tailgate"
+    if in_arch:
+        return None
+    return "body"
 
 
 PANEL_MAT = {"bumper_F": PAINT, "bumper_R": PAINT, "grille": "matrix_grille", "headlight": "matrix_headlight_lens",
@@ -198,29 +188,9 @@ THICK_PANELS = {"hood": 0.018, "door_F": 0.02, "door_R": 0.02, "tailgate": 0.02,
 
 
 def _material_override(panel, y, v, x, z):
-    """Detalles de color dentro de un panel (bandas negras, rejillas...)."""
-    if panel == "bumper_F":
-        if 0.47 <= z <= 0.53 and x > 0.10:
-            return BLACK
-        if 0.27 <= z <= 0.40 and x < 0.50:
-            return "matrix_grille"
-        if z < 0.27:
-            return GREY
-    if panel == "bumper_R":
-        if 0.50 <= z <= 0.56:
-            return BLACK
-        if z < 0.30:
-            return GREY
-    if panel == "taillight":
-        if z > 0.98:
-            return "matrix_taillight_L_m" if x > 0 else "matrix_taillight_R_m"
-        if z > 0.86:
-            return "matrix_signal_R_L"
-        return "matrix_reverse_m"
-    if panel == "headlight":
-        return "matrix_headlight_lens"
-    if panel in ("door_F", "door_R") and 3.9 <= v < 4.1:
-        return PAINT
+    """Tonos dentro de un panel (zona baja de los paragolpes en plastico gris)."""
+    if panel in ("bumper_F", "bumper_R") and z < 0.255:
+        return GREY
     return None
 
 
@@ -426,6 +396,8 @@ def spoiler():
     m.add_grid(PAINT, grid, flip=True)
     grid2 = [[np.array([x, 2.93, 1.545]), np.array([x, 2.88, 1.515])] for x in np.linspace(-0.55, 0.55, 9)]
     m.add_grid(BLACK, grid2, flip=True)
+    m.add_quad("matrix_chmsl", np.array([0.12, 2.932, 1.540]), np.array([-0.12, 2.932, 1.540]),
+               np.array([-0.12, 2.925, 1.528]), np.array([0.12, 2.925, 1.528]))
     return m
 
 
@@ -440,29 +412,14 @@ def wipers():
     return [f, r]
 
 
-def plates():
-    out = []
-    f = Mesh("matrix_plate_F")
-    yF = -0.79
-    f.add_quad("matrix_plate", np.array([0.26, yF, 0.44]), np.array([-0.26, yF, 0.44]), np.array([-0.26, yF, 0.55]),
-               np.array([0.26, yF, 0.55]), uvs=((1, 0), (0, 0), (0, 1), (1, 1)))
-    out.append(f)
-    r = Mesh("matrix_plate_R")
-    yR = 3.165
-    r.add_quad("matrix_plate", np.array([-0.26, yR, 0.80]), np.array([0.26, yR, 0.80]), np.array([0.26, yR, 0.91]),
-               np.array([-0.26, yR, 0.91]), uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
-    out.append(r)
-    return out
-
-
 def foglights():
     m = Mesh("matrix_foglights")
     for side in (1, -1):
-        c = np.array([side * 0.60, -0.725, 0.345])
+        c = front_point(0.62, 0.345, side) + np.array([0, -0.004, 0])
         cylinder("tmp", CHROME, c + np.array([0, 0.03, 0]), c, 0.045, seg=14, caps=False, mesh=m)
         disc("tmp", "matrix_foglight_m", c, (0, -1, 0), 0.042, seg=14, mesh=m)
     r = Mesh("matrix_rearfog")
-    c = np.array([0.42, 3.235, 0.40])
+    c = rear_point(0.42, 0.40) + np.array([0, 0.005, 0])
     r.add_quad("matrix_rearfog_m", c + np.array([0.06, 0.0, -0.02]), c + np.array([-0.06, 0.0, -0.02]),
                c + np.array([-0.06, 0.0, 0.02]), c + np.array([0.06, 0.0, 0.02]))
     return [m, r]
@@ -478,25 +435,173 @@ def mudflaps():
     return m
 
 
-def headlight_housings():
-    out = []
+# --------------------------------------------------------------------------- superficies frontal/trasera
+_FRONT_TAB = None
+_REAR_TAB = None
+
+
+def _width_table(ys):
+    """Para cada estacion: funcion z -> semiancho (contorno lateral)."""
+    tab = []
+    for y in ys:
+        pts, vs = G.section(y, sub=12)
+        tab.append((y, pts))
+    return tab
+
+
+def _half_width(pts, z):
+    best = 0.0
+    for k in range(len(pts) - 1):
+        (x0, z0), (x1, z1) = pts[k], pts[k + 1]
+        if (z0 - z) * (z1 - z) <= 0 and z0 != z1:
+            t = (z - z0) / (z1 - z0)
+            best = max(best, x0 + (x1 - x0) * t)
+    return best
+
+
+def front_point(x, z, side=1):
+    """Punto de la cara delantera con semiancho |x| a la altura z."""
+    global _FRONT_TAB
+    if _FRONT_TAB is None:
+        _FRONT_TAB = _width_table(np.linspace(-0.778, -0.20, 117))
+    prev = None
+    for y, pts in _FRONT_TAB:
+        w = _half_width(pts, z)
+        if w >= x:
+            if prev is None:
+                return np.array([side * x, y, z])
+            (py, pw) = prev
+            t = (x - pw) / max(w - pw, 1e-6)
+            return np.array([side * x, py + (y - py) * t, z])
+        prev = (y, w)
+    return np.array([side * x, -0.20, z])
+
+
+def rear_point(x, z, side=1):
+    """Punto de la cara trasera con semiancho |x| a la altura z (si la trasera no llega a ese
+    ancho, se devuelve el punto del costado en la esquina)."""
+    global _REAR_TAB
+    if _REAR_TAB is None:
+        _REAR_TAB = _width_table(np.linspace(3.247, 2.90, 70))
+    prev = None
+    for y, pts in _REAR_TAB:
+        w = _half_width(pts, z)
+        if w >= x:
+            if prev is None:
+                return np.array([side * x, y, z])
+            (py, pw) = prev
+            t = (x - pw) / max(w - pw, 1e-6)
+            return np.array([side * x, py + (y - py) * t, z])
+        prev = (y, w)
+    p = G.side_point_z(2.97, z, side)
+    return p
+
+
+def _patch(mesh, mat_fn, fn, xs, zs, side, offset, outward):
+    """Rejilla sobre la superficie delantera/trasera, desplazada hacia fuera."""
+    grid = []
+    for x in xs:
+        col = []
+        for z in zs:
+            sg = (1 if x >= 0 else -1) if side == 0 else side
+            p = fn(abs(x), z, sg)
+            col.append(p + np.asarray(outward, float) * offset)
+        grid.append(col)
+    g = np.array(grid)
+    # material por franja (funcion de z): se divide la rejilla por filas de z
+    nz = len(zs)
+    start = 0
+    while start < nz - 1:
+        mat = mat_fn(zs[start], zs[start + 1])
+        end = start + 1
+        while end < nz - 1 and mat_fn(zs[end], zs[end + 1]) == mat:
+            end += 1
+        sub = g[:, start:end + 1]
+        flip_needed = _needs_flip(sub, outward)
+        mesh.add_grid(mat, sub, flip=flip_needed)
+        start = end
+
+
+def _needs_flip(grid, outward):
+    a = grid[0, 0]
+    b = grid[1, 0]
+    d = grid[0, 1]
+    n = np.cross(b - a, d - a)
+    return np.dot(n, outward) < 0
+
+
+def front_overlays():
+    out = {}
+    fwd = np.array([0, -1.0, 0])
     for side, code in ((1, "L"), (-1, "R")):
-        m = Mesh("matrix_headlight_%s" % code)
-        ys = np.linspace(-0.70, -0.44, 9)
-        grid = []
-        for y in ys:
-            col = []
-            for v in np.linspace(4.95, 5.9, 6):
-                p = G.point(y, v, side)
-                col.append(p + np.array([-side * 0.035, 0.03, 0]))
-            grid.append(col)
-        # reflector principal (cruce/carretera), intermitente en el extremo exterior
-        m.add_grid("matrix_headlight_lowbeam", grid[:6], flip=(side == -1))
-        m.add_grid("matrix_signal_F_%s" % code, grid[5:], flip=(side == -1))
-        # proyector redondo
-        c = G.point(-0.62, 5.4, side) + np.array([-side * 0.05, 0.04, 0])
-        disc("tmp", "matrix_parklight", c, (0, -1, 0.2), 0.035, seg=14, mesh=m)
-        out.append(m)
+        lens = Mesh("matrix_headlightlens_%s" % code)
+        xs = [side * x for x in np.linspace(0.355, 0.80, 10)]
+        zs = list(np.linspace(0.648, 0.772, 5))
+        _patch(lens, lambda a, b: "matrix_headlight_lens", front_point, xs, zs, side, 0.004, fwd)
+        out[lens.name] = lens
+        house = Mesh("matrix_headlight_%s" % code)
+        xs_main = [side * x for x in np.linspace(0.36, 0.68, 7)]
+        xs_sig = [side * x for x in np.linspace(0.68, 0.795, 4)]
+        _patch(house, lambda a, b: "matrix_headlight_lowbeam", front_point, xs_main, zs, side, -0.012, fwd)
+        _patch(house, lambda a, b: "matrix_signal_F_%s" % code, front_point, xs_sig, zs, side, -0.012, fwd)
+        c = front_point(0.47, 0.71, side) + np.array([0, 0.01, 0])
+        disc("tmp", "matrix_parklight", c, (0, -1, 0), 0.03, seg=14, mesh=house)
+        out[house.name] = house
+    grille = Mesh("matrix_grille")
+    xs = list(np.linspace(-0.33, 0.33, 12))
+    zs = list(np.linspace(0.66, 0.762, 4))
+    _patch(grille, lambda a, b: "matrix_grille", front_point, xs, zs, 0, 0.003, fwd)
+    frame = [front_point(abs(x), 0.766, 1 if x >= 0 else -1) + np.array([0, -0.006, 0]) for x in np.linspace(-0.34, 0.34, 12)]
+    tube("tmp", CHROME, frame, 0.006, seg=6, mesh=grille)
+    c = front_point(0.0, 0.712) + np.array([0, -0.012, 0])
+    disc("tmp", CHROME, c, (0, -1, 0.05), 0.042, seg=20, mesh=grille)
+    out["matrix_grille"] = grille
+    bump = Mesh("matrix_bumper_F_details")
+    for side in (1, -1):
+        xs = [side * x for x in np.linspace(0.30, 0.83, 8)]
+        _patch(bump, lambda a, b: BLACK, front_point, xs, [0.495, 0.545], side, 0.006, fwd)
+    _patch(bump, lambda a, b: "matrix_grille", front_point, list(np.linspace(-0.46, 0.46, 10)), [0.285, 0.345, 0.405], 0, 0.003, fwd)
+    out["bump_F"] = bump
+    return out
+
+
+def rear_overlays():
+    out = {}
+    back = np.array([0, 1.0, 0])
+    for side, code in ((1, "L"), (-1, "R")):
+        tl = Mesh("matrix_taillight_%s" % code)
+        xs = [side * x for x in np.linspace(0.585, 0.80, 6)]
+        zs = list(np.linspace(0.72, 1.14, 12))
+        tail = "matrix_taillight_%s_m" % code
+        sig = "matrix_signal_R_%s" % code
+
+        def zone(a, b, tail=tail, sig=sig):
+            zc = (a + b) / 2
+            if zc > 0.99:
+                return tail
+            if zc > 0.88:
+                return sig
+            return "matrix_reverse_m"
+        _patch(tl, zone, rear_point, xs, zs, side, 0.004, back)
+        out[tl.name] = tl
+    bump = Mesh("matrix_bumper_R_details")
+    _patch(bump, lambda a, b: BLACK, rear_point, list(np.linspace(-0.83, 0.83, 16)), [0.50, 0.56], 0, 0.006, back)
+    out["bump_R"] = bump
+    return out
+
+
+def plates():
+    out = []
+    f = Mesh("matrix_plate_F")
+    yF = min(front_point(abs(x), z)[1] for x in (0.0, 0.26) for z in (0.445, 0.555)) - 0.006
+    f.add_quad("matrix_plate", np.array([0.26, yF, 0.445]), np.array([-0.26, yF, 0.445]), np.array([-0.26, yF, 0.555]),
+               np.array([0.26, yF, 0.555]), uvs=((1, 0), (0, 0), (0, 1), (1, 1)))
+    out.append(f)
+    r = Mesh("matrix_plate_R")
+    yR = max(rear_point(abs(x), z)[1] for x in (0.0, 0.26) for z in (0.80, 0.91)) + 0.006
+    r.add_quad("matrix_plate", np.array([-0.26, yR, 0.80]), np.array([0.26, yR, 0.80]), np.array([0.26, yR, 0.91]),
+               np.array([-0.26, yR, 0.91]), uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    out.append(r)
     return out
 
 
@@ -524,10 +629,15 @@ def body_detail_meshes():
 def all_meshes():
     meshes, S = build_shell_meshes()
     door_handles(meshes)
-    grille_logo(meshes)
     fuel_door(meshes)
+    fo = front_overlays()
+    ro = rear_overlays()
+    meshes["matrix_bumper_F"].merge(fo.pop("bump_F"))
+    meshes["matrix_bumper_R"].merge(ro.pop("bump_R"))
+    meshes.update(fo)
+    meshes.update(ro)
     extra = [wheelhouse_liners(), enginebay(), roofrails(), spoiler(), mudflaps(), body_detail_meshes()]
-    extra += mirror_meshes() + moldings() + doorpanels() + wipers() + plates() + foglights() + headlight_housings()
+    extra += mirror_meshes() + moldings() + doorpanels() + wipers() + plates() + foglights()
     for m in extra:
         meshes[m.name] = m
     return meshes

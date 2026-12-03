@@ -5,6 +5,7 @@ Genera el mod completo en mod/ y lo valida.
     python3 tools/build.py            # genera + valida
     python3 tools/build.py --zip      # ademas crea dist/hyundai_matrix.zip listo para BeamNG
     python3 tools/build.py --render   # ademas renderiza vistas de control en docs/img/
+    python3 tools/build.py --no-art   # no regenera .dae ni materiales (modelo 3D hecho a mano)
 """
 import argparse
 import glob
@@ -18,6 +19,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from matrixgen import vehicle, validate, spec, configs  # noqa: E402
+from matrixgen import bodymesh, mechmesh, intmesh, materials, dae, exterior  # noqa: E402
+
+DAE_FILES = [("hyundai_matrix_body.dae", bodymesh), ("hyundai_matrix_mechanical.dae", mechmesh),
+             ("hyundai_matrix_interior.dae", intmesh)]
 
 MOD = os.path.join(ROOT, "mod")
 VDIR = os.path.join(MOD, "vehicles", vehicle.MODEL)
@@ -68,11 +73,50 @@ def balance_weights(target_mass, target_front):
     return (kf, kr), stats
 
 
+def write_art(vdir):
+    """Escribe las mallas (.dae) y main.materials.json. Devuelve estadisticas."""
+    for f in glob.glob(os.path.join(vdir, "*.dae")) + glob.glob(os.path.join(vdir, "*.materials.json")):
+        os.remove(f)
+    used = set()
+    tris = 0
+    nmesh = 0
+    colors = materials.colors_for_dae()
+    for fn, mod in DAE_FILES:
+        ms = list(mod.all_meshes().values())
+        for m in ms:
+            for mat, sm in m.subs.items():
+                if sm.tris:
+                    used.add(mat)
+        nmesh += len(ms)
+        tris += dae.write_dae(os.path.join(vdir, fn), ms, colors)
+    mats, missing = materials.build(used, exterior.glowmap_section())
+    materials.write(os.path.join(vdir, "main.materials.json"), mats)
+    return {"meshes": nmesh, "triangles": tris, "materials": len(mats), "missing": missing}
+
+
+def render_all(vdir):
+    """Vistas de control (docs/img) y miniaturas del selector de vehiculos (<config>.jpg)."""
+    from matrixgen import preview
+    docs_img = os.path.join(ROOT, "docs", "img")
+    default_pc = os.path.join(vdir, configs.CONFIGS[0][0] + ".pc")
+    files = preview.render_views(vdir, docs_img, pc_file=default_pc, prefix="matrix")
+    for f in glob.glob(os.path.join(vdir, "*.jpg")):
+        os.remove(f)
+    for c in configs.CONFIGS:
+        name = c[0]
+        info = json.load(open(os.path.join(vdir, "info_%s.json" % name), encoding="utf-8"))
+        paint = configs.PAINTS[info.get("defaultPaintName1", "Plata Brillante")][0][:3]
+        files.append(preview.thumbnail(vdir, os.path.join(vdir, name + ".jpg"), os.path.join(vdir, name + ".pc"), paint))
+    shutil.copyfile(os.path.join(vdir, configs.CONFIGS[0][0] + ".jpg"), os.path.join(vdir, "default.jpg"))
+    return files
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--zip", action="store_true")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--no-balance", action="store_true")
+    ap.add_argument("--no-art", action="store_true", help="conserva los .dae y main.materials.json existentes")
     args = ap.parse_args()
 
     os.makedirs(VDIR, exist_ok=True)
@@ -90,7 +134,14 @@ def main():
         os.remove(f)
     configs.write_all(VDIR)
     rep = validate.Report()
+    if not args.no_art:
+        art = write_art(VDIR)
+        print("Mallas: %d (%d triangulos) en %d .dae; materiales: %d" % (art["meshes"], art["triangles"], len(DAE_FILES),
+                                                                         art["materials"]))
+        for m in art["missing"]:
+            rep.err("material sin definir: %s" % m)
     parts = validate.load_parts(VDIR, rep)
+    validate.check_materials(parts, VDIR, rep)
     print("Piezas JBeam: %d" % len(parts))
     pcs = sorted(glob.glob(os.path.join(VDIR, "*.pc")))
     mesh_names = validate.dae_mesh_names(VDIR) or None
@@ -115,6 +166,9 @@ def main():
     for e in rep.errors[:120]:
         print("ERROR:", e)
     print("Errores: %d  Avisos: %d" % (len(rep.errors), len(rep.warnings)))
+    if args.render:
+        files = render_all(VDIR)
+        print("Imagenes generadas: %d" % len(files))
     if args.zip:
         os.makedirs(os.path.join(ROOT, "dist"), exist_ok=True)
         zp = os.path.join(ROOT, "dist", "hyundai_matrix.zip")

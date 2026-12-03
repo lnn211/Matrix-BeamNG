@@ -13,6 +13,7 @@ Estructura modelada (lado izquierdo, el derecho es simetrico):
     marco del porton.
 Los huecos de puertas, capo y porton quedan abiertos (las piezas tienen sus nodos).
 """
+from . import condition as C
 import numpy as np
 from . import geometry as G
 from .builder import NodeTable, BeamTable, TriTable, mirror_name, NODES, P, pos
@@ -154,18 +155,25 @@ def build(part, w):
     bt = BeamTable(part)
     S = lambda a, b, **k: bt.sym(a, b, **k)
 
-    def props(spring, damp, deform, strength="FLT_MAX", limit=1.15):
+    rust = C.rust()
+
+    def props(spring, damp, deform, strength="FLT_MAX", limit=1.15, rusty=False):
+        # zonas que se oxidan (bajos, estribos, largueros traseros): con la corrosion pierden
+        # rigidez y, sobre todo, resistencia a la deformacion (rust 0..0.8 -> hasta -40 %)
+        if rusty:
+            spring = C.expr("%d*(1-0.15*%s)" % (spring, rust))
+            deform = C.expr("%d*(1-0.5*%s)" % (deform, rust))
         bt.props(beamSpring=spring, beamDamp=damp, beamDeform=deform, beamStrength=strength,
                  deformLimitExpansion=limit)
 
     bt.comment("--- suelo: largueros longitudinales ---")
-    props(1801000, 160, 95000)
+    props(1801000, 160, 95000, rusty=True)
     for side in ("l",):
         bt.sym_chain(["fl%d%s" % (k, side) for k in range(7)])
         bt.sym_chain(["fl%d%s%s" % (k, side, side) for k in range(5)])
     bt.chain(["fl%d" % k for k in range(7)])
     bt.comment("estribos")
-    props(2201000, 180, 140000)
+    props(2201000, 180, 140000, rusty=True)
     bt.sym_chain(["sl%dll" % k for k in range(5)])
     for k in range(5):
         S("sl%dll" % k, "fl%dll" % k)
@@ -174,7 +182,7 @@ def build(part, w):
         S("sl%dll" % k, "fl%dll" % (k + 1))
         S("sl%dll" % (k + 1), "fl%dll" % k)
     bt.comment("suelo: travesanos y diagonales")
-    props(1501000, 140, 70000)
+    props(1501000, 140, 70000, rusty=True)
     for k in range(7):
         row = ["fl%dl" % k, "fl%d" % k, "fl%dr" % k]
         bt.chain(row)
@@ -350,7 +358,7 @@ def build(part, w):
     bt.beam("rs1", "rs2")
 
     bt.comment("--- trasera: largueros, panel trasero ---")
-    props(1801000, 160, 85000)
+    props(1801000, 160, 85000, rusty=True)
     bt.sym_chain(["fl3l", "rr1l", "rr2l", "rr3l"])
     S("rr1l", "fl4l")
     S("rr1l", "fl4ll")

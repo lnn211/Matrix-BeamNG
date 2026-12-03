@@ -148,10 +148,10 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["wheelspeed", "matrix_needle_speedo", "dsh2", "dsh2l", "dsh1", {"x":0, "y":0, "z":0}, {"x":0, "y":-4.8, "z":0}, {"x":0, "y":0, "z":0}, 0, 55, -25, 1, {"baseTranslationGlobal":{"x":0, "y":0.462, "z":1.105}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
-        ["rpmTacho", "matrix_needle_tacho", "dsh2", "dsh2l", "dsh1", {"x":0, "y":0, "z":0}, {"x":0, "y":-0.04, "z":0}, {"x":0, "y":0, "z":0}, 0, 6500, -3000, 1, {"baseTranslationGlobal":{"x":0.105, "y":0.455, "z":1.095}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
-        ["fuel", "matrix_needle_fuel", "dsh2", "dsh2l", "dsh1", {"x":0, "y":0, "z":0}, {"x":0, "y":-90, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, -0.5, 1, {"baseTranslationGlobal":{"x":-0.105, "y":0.455, "z":1.107}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
-        ["watertemp", "matrix_needle_temp", "dsh2", "dsh2l", "dsh1", {"x":0, "y":0, "z":0}, {"x":0, "y":-1.125, "z":0}, {"x":0, "y":0, "z":0}, 40, 140, -90, 1, {"baseTranslationGlobal":{"x":-0.105, "y":0.455, "z":1.083}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
+        ["wheelspeed", "matrix_needle_speedo", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-4.8, "z":0}, {"x":0, "y":0, "z":0}, 0, 55, -25, 1, {"baseTranslationGlobal":{"x":0, "y":0.492, "z":1.105}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
+        ["fuel", "matrix_needle_fuel", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-90, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, -0.5, 1, {"baseTranslationGlobal":{"x":-0.105, "y":0.485, "z":1.107}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
+        ["watertemp", "matrix_needle_temp", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":1.125, "z":0}, {"x":0, "y":0, "z":0}, 40, 140, -90, 1, {"baseTranslationGlobal":{"x":-0.105, "y":0.485, "z":1.083}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
+        ["parkingbrake", "matrix_handbrake", "fl1", "fl1l", "bh2", {"x":0, "y":0, "z":0}, {"x":24, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0, "y":1.2, "z":0.47}}],
     ],
 },
 "matrix_steeringwheel": {
@@ -187,8 +187,8 @@
     "slotType": "matrix_pedals",
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["throttle", "matrix_pedal_throttle", "dsh1l", "dsh1", "fl1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.24, "y":0.34, "z":0.42}, "optional":true}],
-        ["brake", "matrix_pedal_brake", "dsh1l", "dsh1", "fl1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.35, "y":0.36, "z":0.45}, "optional":true}],
+        ["throttle", "matrix_pedal_throttle", "bh2l", "bh2", "bh1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.25, "y":0.42, "z":0.64}}],
+        ["brake", "matrix_pedal_brake", "bh2l", "bh2", "bh1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.36, "y":0.4, "z":0.67}}],
     ],
 },
 "matrix_seat_FL": {

@@ -17,13 +17,28 @@ PROPS = ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "
 DRIVER_X = 0.365
 WHEEL_CENTER = P(DRIVER_X, 0.86, 0.93)        # centro del volante
 COLUMN_DIR = np.array([0.0, 0.906, 0.423])    # eje de la columna (hacia el conductor)
-GAUGE_POD = P(0.0, 0.46, 1.10)                # centro del cuadro central
+GAUGE_POD = P(0.0, 0.49, 1.10)                # centro del cuadro central
 GAUGE_NORMAL = np.array([0.0, 0.94, 0.34])
-SPEEDO_C = P(0.0, 0.462, 1.105)
-TACHO_C = P(0.105, 0.455, 1.095)
-FUELTEMP_C = P(-0.105, 0.455, 1.095)
-PEDALS = {"throttle": P(0.24, 0.34, 0.42), "brake": P(0.35, 0.36, 0.45), "clutch": P(0.47, 0.36, 0.45)}
-EYE_DRIVER = P(DRIVER_X, 1.40, 1.27)
+SPEEDO_C = P(0.0, 0.492, 1.105)
+TACHO_C = P(0.105, 0.485, 1.095)
+FUELTEMP_C = P(-0.105, 0.485, 1.095)
+# ejes de giro de los pedales colgantes (la malla cuelga hacia abajo desde el origen)
+PEDALS = {"throttle": P(0.25, 0.42, 0.64), "brake": P(0.36, 0.40, 0.67), "clutch": P(0.48, 0.40, 0.67)}
+HANDBRAKE = P(0.0, 1.20, 0.47)                 # eje de la palanca del freno de mano
+EYE_DRIVER = P(DRIVER_X, 1.55, 1.27)
+# nodos de referencia de los props: siempre de la carroceria (existen aunque se quite el interior)
+REF_GAUGES = ("bh3", "bh3l", "bh2")
+REF_PEDALS = ("bh2l", "bh2", "bh1l")
+REF_CONSOLE = ("fl1", "fl1l", "bh2")
+
+
+def tacho_prop(diesel):
+    """Aguja del cuentavueltas: escala 0-6000 (diesel) u 0-8000 rpm (gasolina), barrido 240 grados."""
+    full = 6000 if diesel else 8000
+    k = 240.0 / full
+    return ["rpmTacho", "matrix_needle_tacho", REF_GAUGES[0], REF_GAUGES[1], REF_GAUGES[2], {"x": 0, "y": 0, "z": 0},
+            {"x": 0, "y": -round(k, 4), "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, full + 500, -full / 2, 1,
+            {"baseTranslationGlobal": _d(TACHO_C), "baseRotationGlobal": {"x": 20, "y": 0, "z": 0}}]
 
 
 def dash_part():
@@ -63,23 +78,24 @@ def dash_part():
         ["matrix_steeringcolumn", ["matrix_dash"], []],
     ])
     pr = p.table("props", PROPS)
-    gr = ("dsh2", "dsh2l", "dsh1")
-    # velocimetro 0-180 km/h barrido 240 grados; tacometro diesel 0-6000 / gasolina 0-8000
-    # agujas modeladas en el plano XZ (cara hacia +Y, giran alrededor de su eje Y local);
-    # inclinacion del cuadro 20 grados hacia arriba. Cero de cada aguja a -120/-45 grados.
+    gr = REF_GAUGES
+    # velocimetro 0-180 km/h barrido 240 grados; el cuentavueltas va en la pieza del motor
+    # (escala distinta diesel/gasolina). Agujas modeladas en el plano XZ (cara hacia +Y,
+    # giran alrededor de su eje Y local); inclinacion del cuadro 20 grados hacia arriba.
     tilt = {"x": 20, "y": 0, "z": 0}
     pr.append(["wheelspeed", "matrix_needle_speedo", gr[0], gr[1], gr[2], {"x": 0, "y": 0, "z": 0},
                {"x": 0, "y": -4.8, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 55, -25, 1,
                {"baseTranslationGlobal": _d(SPEEDO_C), "baseRotationGlobal": tilt}])
-    pr.append(["rpmTacho", "matrix_needle_tacho", gr[0], gr[1], gr[2], {"x": 0, "y": 0, "z": 0},
-               {"x": 0, "y": -0.04, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 6500, -3000, 1,
-               {"baseTranslationGlobal": _d(TACHO_C), "baseRotationGlobal": tilt}])
     pr.append(["fuel", "matrix_needle_fuel", gr[0], gr[1], gr[2], {"x": 0, "y": 0, "z": 0},
                {"x": 0, "y": -90, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 1, -0.5, 1,
                {"baseTranslationGlobal": _d(FUELTEMP_C + P(0, 0, 0.012)), "baseRotationGlobal": tilt}])
     pr.append(["watertemp", "matrix_needle_temp", gr[0], gr[1], gr[2], {"x": 0, "y": 0, "z": 0},
-               {"x": 0, "y": -1.125, "z": 0}, {"x": 0, "y": 0, "z": 0}, 40, 140, -90, 1,
+               {"x": 0, "y": 1.125, "z": 0}, {"x": 0, "y": 0, "z": 0}, 40, 140, -90, 1,
                {"baseTranslationGlobal": _d(FUELTEMP_C - P(0, 0, 0.012)), "baseRotationGlobal": tilt}])
+    rc = REF_CONSOLE
+    pr.append(["parkingbrake", "matrix_handbrake", rc[0], rc[1], rc[2], {"x": 0, "y": 0, "z": 0},
+               {"x": 24, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1,
+               {"baseTranslationGlobal": _d(HANDBRAKE)}])
     return p
 
 
@@ -107,9 +123,9 @@ def pedals_part():
     for func, pos in PEDALS.items():
         if func == "clutch":
             continue
-        pr.append([func, "matrix_pedal_%s" % func, "dsh1l", "dsh1", "fl1l", {"x": 0, "y": 0, "z": 0},
+        pr.append([func, "matrix_pedal_%s" % func, REF_PEDALS[0], REF_PEDALS[1], REF_PEDALS[2], {"x": 0, "y": 0, "z": 0},
                    {"x": -18, "y": 0, "z": 0}, {"x": 0, "y": 0, "z": 0}, 0, 1, 0, 1,
-                   {"baseTranslationGlobal": _d(pos), "optional": True}])
+                   {"baseTranslationGlobal": _d(pos)}])
     return p
 
 

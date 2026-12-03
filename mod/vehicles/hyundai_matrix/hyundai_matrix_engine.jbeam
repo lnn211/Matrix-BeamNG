@@ -228,7 +228,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["rpmspin", "matrix_beltpulley", "e1r", "e2r", "e3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, -360, 360, 0, 1, {"optional":true}],
+        ["rpmTacho", "matrix_needle_tacho", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-0.04, "z":0}, {"x":0, "y":0, "z":0}, 0, 6500, -3000, 1, {"baseTranslationGlobal":{"x":0.105, "y":0.485, "z":1.095}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
     ],
 },
 "matrix_ecu_d4fa_102_stock": {
@@ -242,7 +242,7 @@
 "matrix_ecu_d4fa_102_stage1": {
     "information": {
         "authors": "Matrix-BeamNG",
-        "name": "Reprogramacion Stage 1 (+20 %% par)",
+        "name": "Reprogramacion Stage 1 (+20 % par)",
         "value": 450,
     },
     "slotType": "matrix_ecu_d4fa_102",
@@ -557,7 +557,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["rpmspin", "matrix_beltpulley", "e1r", "e2r", "e3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, -360, 360, 0, 1, {"optional":true}],
+        ["rpmTacho", "matrix_needle_tacho", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-0.04, "z":0}, {"x":0, "y":0, "z":0}, 0, 6500, -3000, 1, {"baseTranslationGlobal":{"x":0.105, "y":0.485, "z":1.095}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
     ],
 },
 "matrix_ecu_d4fa_110_stock": {
@@ -571,7 +571,7 @@
 "matrix_ecu_d4fa_110_stage1": {
     "information": {
         "authors": "Matrix-BeamNG",
-        "name": "Reprogramacion Stage 1 (+20 %% par)",
+        "name": "Reprogramacion Stage 1 (+20 % par)",
         "value": 450,
     },
     "slotType": "matrix_ecu_d4fa_110",
@@ -882,7 +882,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["rpmspin", "matrix_beltpulley", "e1r", "e2r", "e3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, -360, 360, 0, 1, {"optional":true}],
+        ["rpmTacho", "matrix_needle_tacho", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-0.04, "z":0}, {"x":0, "y":0, "z":0}, 0, 6500, -3000, 1, {"baseTranslationGlobal":{"x":0.105, "y":0.485, "z":1.095}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
     ],
 },
 "matrix_ecu_d3ea_82_stock": {
@@ -896,7 +896,7 @@
 "matrix_ecu_d3ea_82_stage1": {
     "information": {
         "authors": "Matrix-BeamNG",
-        "name": "Reprogramacion Stage 1 (+20 %% par)",
+        "name": "Reprogramacion Stage 1 (+20 % par)",
         "value": 450,
     },
     "slotType": "matrix_ecu_d3ea_82",
@@ -1103,7 +1103,7 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.6},
         {"group":"matrix_engine"},
-        {"nodeWeight":13.57},
+        {"nodeWeight":11.5},
         {"engineGroup":"engine_block"},
         ["e1r", -0.35, -0.4, 0.31],
         ["e1l", 0.1, -0.4, 0.31],
@@ -1116,7 +1116,7 @@
         ["e4l", 0.1, -0.17, 0.76],
         {"engineGroup":""},
         //colector de escape / turbo (nodo de humo)
-        {"nodeWeight":4.72},
+        {"nodeWeight":4},
         ["e5", -0.125, -0.48, 0.575, {"isExhaust":"mainEngine"}],
         ["e6", -0.125, -0.1, 0.66],
         {"nodeWeight":0.3},
@@ -1207,7 +1207,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["rpmspin", "matrix_beltpulley", "e1r", "e2r", "e3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, -360, 360, 0, 1, {"optional":true}],
+        ["rpmTacho", "matrix_needle_tacho", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-0.03, "z":0}, {"x":0, "y":0, "z":0}, 0, 8500, -4000, 1, {"baseTranslationGlobal":{"x":0.105, "y":0.485, "z":1.095}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
     ],
 },
 "matrix_ecu_g4ed_103_stock": {
@@ -1454,7 +1454,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["rpmspin", "matrix_beltpulley", "e1r", "e2r", "e3r", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, -360, 360, 0, 1, {"optional":true}],
+        ["rpmTacho", "matrix_needle_tacho", "bh3", "bh3l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":-0.03, "z":0}, {"x":0, "y":0, "z":0}, 0, 8500, -4000, 1, {"baseTranslationGlobal":{"x":0.105, "y":0.485, "z":1.095}, "baseRotationGlobal":{"x":20, "y":0, "z":0}}],
     ],
 },
 "matrix_ecu_g4gb_122_stock": {

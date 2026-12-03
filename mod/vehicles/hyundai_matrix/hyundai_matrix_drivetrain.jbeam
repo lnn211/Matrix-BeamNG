@@ -122,8 +122,8 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["clutch", "matrix_pedal_clutch", "dsh1l", "dsh1", "fl1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.47, "y":0.36, "z":0.45}}],
-        ["nop", "matrix_shifter_manual", "dsh1", "dsh1l", "fl1", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.03, "y":0.8, "z":0.62}}],
+        ["clutch", "matrix_pedal_clutch", "bh2l", "bh2", "bh1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.48, "y":0.4, "z":0.67}}],
+        ["nop", "matrix_shifter_manual", "fl1", "fl1l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.02, "y":0.86, "z":0.56}}],
     ],
 },
 "matrix_transmission_m5bf2_16": {
@@ -245,8 +245,8 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["clutch", "matrix_pedal_clutch", "dsh1l", "dsh1", "fl1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.47, "y":0.36, "z":0.45}}],
-        ["nop", "matrix_shifter_manual", "dsh1", "dsh1l", "fl1", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.03, "y":0.8, "z":0.62}}],
+        ["clutch", "matrix_pedal_clutch", "bh2l", "bh2", "bh1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.48, "y":0.4, "z":0.67}}],
+        ["nop", "matrix_shifter_manual", "fl1", "fl1l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.02, "y":0.86, "z":0.56}}],
     ],
 },
 "matrix_transmission_m5bf2_18": {
@@ -368,8 +368,8 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["clutch", "matrix_pedal_clutch", "dsh1l", "dsh1", "fl1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.47, "y":0.36, "z":0.45}}],
-        ["nop", "matrix_shifter_manual", "dsh1", "dsh1l", "fl1", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.03, "y":0.8, "z":0.62}}],
+        ["clutch", "matrix_pedal_clutch", "bh2l", "bh2", "bh1l", {"x":0, "y":0, "z":0}, {"x":-18, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.48, "y":0.4, "z":0.67}}],
+        ["nop", "matrix_shifter_manual", "fl1", "fl1l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.02, "y":0.86, "z":0.56}}],
     ],
 },
 "matrix_transmission_a4af3": {
@@ -434,12 +434,12 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_transmission"},
-        {"nodeWeight":20.4},
+        {"nodeWeight":17.1},
         ["tra1", 0.22, -0.06, 0.3],
-        {"nodeWeight":14.96},
+        {"nodeWeight":12.54},
         ["tra3", 0.33, -0.26, 0.64],
         ["tra4", 0.4, -0.32, 0.36],
-        {"nodeWeight":8.84},
+        {"nodeWeight":7.41},
         ["tra2l", 0.3, -0.04, 0.29],
         ["tra2r", -0.22, -0.04, 0.28],
         {"group":""},
@@ -496,7 +496,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["nop", "matrix_shifter_auto", "dsh1", "dsh1l", "fl1", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.03, "y":0.8, "z":0.62}}],
+        ["nop", "matrix_shifter_auto", "fl1", "fl1l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.02, "y":0.86, "z":0.56}}],
     ],
 },
 "matrix_transmission_f4a42": {
@@ -561,12 +561,12 @@
         {"nodeMaterial":"|NM_METAL"},
         {"frictionCoef":0.5},
         {"group":"matrix_transmission"},
-        {"nodeWeight":20.4},
+        {"nodeWeight":18.9},
         ["tra1", 0.22, -0.06, 0.3],
-        {"nodeWeight":14.96},
+        {"nodeWeight":13.86},
         ["tra3", 0.33, -0.26, 0.64],
         ["tra4", 0.4, -0.32, 0.36],
-        {"nodeWeight":8.84},
+        {"nodeWeight":8.19},
         ["tra2l", 0.3, -0.04, 0.29],
         ["tra2r", -0.22, -0.04, 0.28],
         {"group":""},
@@ -623,7 +623,7 @@
     ],
     "props": [
         ["func", "mesh", "idRef:", "idX:", "idY:", "baseRotation", "rotation", "translation", "min", "max", "offset", "multiplier"],
-        ["nop", "matrix_shifter_auto", "dsh1", "dsh1l", "fl1", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"optional":true, "baseTranslationGlobal":{"x":0.03, "y":0.8, "z":0.62}}],
+        ["nop", "matrix_shifter_auto", "fl1", "fl1l", "bh2", {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, {"x":0, "y":0, "z":0}, 0, 1, 0, 1, {"baseTranslationGlobal":{"x":0.02, "y":0.86, "z":0.56}}],
     ],
 },
 }

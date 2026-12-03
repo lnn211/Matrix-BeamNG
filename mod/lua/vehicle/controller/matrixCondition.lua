@@ -1,5 +1,4 @@
 -- Hyundai Matrix (FC) para BeamNG.drive 0.40 - controlador de estado / desgaste
--- Licencia: MIT (ver LICENSE del repositorio)
 --
 -- El estado de cada componente al aparecer ya lo aplica JBeam (muelles, amortiguadores,
 -- silentblocks, curva de par, embrague, turbo, radiador, frenos...). Este controlador

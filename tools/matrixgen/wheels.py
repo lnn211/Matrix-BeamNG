@@ -98,7 +98,7 @@ def hubcap_part(axle):
     pw.append({"hubcapFrictionCoef": 0.7})
     fb = part.table("flexbodies", FLEX)
     for code, pos, rot in _positions(axle):
-        fb.append(["matrix_hubcap_14", ["hubcap_%s" % code], [], {"pos": pos, "rot": rot}])
+        fb.append(["matrix_hubcap_14in", ["hubcap_%s" % code], [], {"pos": pos, "rot": rot}])
     return part
 
 
@@ -170,7 +170,7 @@ def tire_part(size_key, ttype, axle):
     pw.append({"wheelTreadBeamDeform": 10000, "wheelTreadBeamStrength": "$=13000*(0.65+0.35*%s)" % T})
     pw.append({"wheelPeripheryBeamDeform": 40000, "wheelPeripheryBeamStrength": 40000})
     fb = part.table("flexbodies", FLEX)
-    mesh = "matrix_tire_%s" % size_key
+    mesh = "matrix_tire_%s_mesh" % size_key
     for code, pos, rot in _positions(A):
         fb.append([mesh, ["wheel_%s" % code, "tire_%s" % code], [], {"pos": pos, "rot": rot}])
     return part
