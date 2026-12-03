@@ -1,0 +1,25 @@
+{
+  "Configuration": "1.5 CRDi VGT 110 CV GLS (2009)",
+  "Description": "Ultima evolucion del D4FA: 110 CV y 235 Nm entre 1.900 y 2.750 rpm.",
+  "Config Type": "Factory",
+  "Value": 16900,
+  "Years": {
+    "min": 2008,
+    "max": 2010
+  },
+  "Drivetrain": "FWD",
+  "Propulsion": "ICE",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Transmission": "Manual",
+  "Power": 110,
+  "PowerPeakRPM": "4000",
+  "Torque": 235,
+  "TorquePeakRPM": "1900 - 2750",
+  "Weight": 1305,
+  "0-100 km/h": 13.9,
+  "Top Speed": 47.22,
+  "Population": 10,
+  "defaultPaintName1": "Plata Brillante",
+  "Weight/Power": 11.86
+}

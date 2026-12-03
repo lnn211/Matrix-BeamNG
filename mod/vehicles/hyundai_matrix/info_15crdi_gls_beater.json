@@ -1,0 +1,25 @@
+{
+  "Configuration": "1.5 CRDi GLS - muy castigado (340.000 km, 20 anos)",
+  "Description": "Coche al limite: 340.000 km, 20 anos, casi sin mantenimiento y en zona costera. Humea, el turbo silba, el embrague patina con facilidad, el escape esta roto, el filtro de aire colmatado y los neumaticos cristalizados (12 anos, 2,2 mm).",
+  "Config Type": "Custom",
+  "Value": 600,
+  "Years": {
+    "min": 2005,
+    "max": 2008
+  },
+  "Drivetrain": "FWD",
+  "Propulsion": "ICE",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Transmission": "Manual",
+  "Power": 102,
+  "PowerPeakRPM": "4000",
+  "Torque": 235,
+  "TorquePeakRPM": "1900 - 2500",
+  "Weight": 1305,
+  "0-100 km/h": 14.3,
+  "Top Speed": 45.56,
+  "Population": 3,
+  "defaultPaintName1": "Verde Salvia Metalizado",
+  "Weight/Power": 12.79
+}

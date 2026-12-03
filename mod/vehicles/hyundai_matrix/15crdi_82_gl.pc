@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_wheel_F": "matrix_wheel_14_steel_F",
+    "matrix_wheel_R": "matrix_wheel_14_steel_R",
+    "matrix_tire_F_14": "matrix_tire_F_185_65_14_oem",
+    "matrix_tire_R_14": "matrix_tire_R_185_65_14_oem",
+    "matrix_interior": "matrix_interior_gl",
+    "matrix_roofrails": "",
+    "matrix_foglight": "",
+    "matrix_engine": "matrix_engine_d3ea_82",
+    "matrix_ABS": "matrix_ABS_none",
+    "matrix_brake_R": "matrix_brake_R_drum"
+  },
+  "vars": {}
+}

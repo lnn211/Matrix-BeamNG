@@ -307,13 +307,13 @@ def check_assembly(parts, order, variables, rep, tag, mesh_names=None, verbose=F
             if mesh_names is not None and mesh not in mesh_names:
                 rep.err("%s: flexbody con malla inexistente %s (%s)" % (tag, mesh, n))
     # masas
-    fuel_l = 0.0
-    density = 0.84
+    mt = {}
     for n in order:
-        mt = parts[n].get("mainTank")
-        if mt:
-            fuel_l = resolve(mt.get("startingFuelCapacity", 0), variables, rep, n) or 0
-            density = 0.84 if mt.get("energyType") == "diesel" else 0.74
+        mt.update(parts[n].get("mainTank") or {})
+    fuel_l = (resolve(mt.get("startingFuelCapacity", 0), variables, rep, "mainTank") or 0) if mt else 0.0
+    density = 0.84 if mt.get("energyType") == "diesel" else 0.74
+    if mt and not mt.get("energyType"):
+        rep.err("%s: el deposito no tiene tipo de combustible (energyType)" % tag)
     node_total = 0.0
     m_front = 0.0
     sx = sy = sz = 0.0

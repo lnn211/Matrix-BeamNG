@@ -109,6 +109,9 @@
         "idleRPMStartCoef": 1.2,
         "maxIdleThrottle": 0.12,
     },
+    "mainTank": {
+        "energyType": "diesel",
+    },
     "vehicleController": {
         "clutchLaunchStartRPM": 1100,
         "clutchLaunchTargetRPM": 1500,
@@ -435,6 +438,9 @@
         "idleRPMStartCoef": 1.2,
         "maxIdleThrottle": 0.12,
     },
+    "mainTank": {
+        "energyType": "diesel",
+    },
     "vehicleController": {
         "clutchLaunchStartRPM": 1100,
         "clutchLaunchTargetRPM": 1500,
@@ -756,6 +762,9 @@
         "idleRPMStartRate": "$=1.20*(0.45+0.55*clamp(1 - (($cond_age % 6)/7)*(1.25-0.6*($cond_maint/100)) + $adj_battery/100, 0.02, 1))",
         "idleRPMStartCoef": 1.2,
         "maxIdleThrottle": 0.12,
+    },
+    "mainTank": {
+        "energyType": "diesel",
     },
     "vehicleController": {
         "clutchLaunchStartRPM": 1100,
@@ -1079,6 +1088,9 @@
         "idleRPMStartCoef": 1.2,
         "maxIdleThrottle": 0.1,
     },
+    "mainTank": {
+        "energyType": "gasoline",
+    },
     "vehicleController": {
         "clutchLaunchStartRPM": 1400,
         "clutchLaunchTargetRPM": 2000,
@@ -1322,6 +1334,9 @@
         "idleRPMStartRate": "$=1.50*(0.45+0.55*clamp(1 - (($cond_age % 6)/7)*(1.25-0.6*($cond_maint/100)) + $adj_battery/100, 0.02, 1))",
         "idleRPMStartCoef": 1.2,
         "maxIdleThrottle": 0.1,
+    },
+    "mainTank": {
+        "energyType": "gasoline",
     },
     "vehicleController": {
         "clutchLaunchStartRPM": 1400,

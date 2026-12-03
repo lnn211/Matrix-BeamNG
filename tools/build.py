@@ -17,7 +17,7 @@ import zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-from matrixgen import vehicle, validate, spec  # noqa: E402
+from matrixgen import vehicle, validate, spec, configs  # noqa: E402
 
 MOD = os.path.join(ROOT, "mod")
 VDIR = os.path.join(MOD, "vehicles", vehicle.MODEL)
@@ -86,22 +86,28 @@ def main():
         (kf, kr), stats = balance_weights(target, spec.FRONT_AXLE_SHARE["diesel"])
         print("Monocasco equilibrado: factor delantero %.3f, trasero %.3f" % (kf, kr))
 
+    for f in glob.glob(os.path.join(VDIR, "*.pc")) + glob.glob(os.path.join(VDIR, "info*.json")):
+        os.remove(f)
+    configs.write_all(VDIR)
     rep = validate.Report()
     parts = validate.load_parts(VDIR, rep)
     print("Piezas JBeam: %d" % len(parts))
     pcs = sorted(glob.glob(os.path.join(VDIR, "*.pc")))
     mesh_names = validate.dae_mesh_names(VDIR) or None
-    configs = [{"parts": {}, "vars": {}, "__file": "(por defecto)"}]
+    cfgs = [{"parts": {}, "vars": {}, "__file": "(por defecto)"}]
     for pc in pcs:
         d = json.load(open(pc, encoding="utf-8"))
         d["__file"] = pc
-        configs.append(d)
-    for c in configs:
+        cfgs.append(d)
+    stats_by_config = {}
+    for c in cfgs:
         stats, order, variables = validate.validate_config(parts, c, rep, mesh_names)
+        stats_by_config[os.path.splitext(os.path.basename(c["__file"]))[0]] = stats
         print("%-40s piezas=%3d nodos=%4d vigas=%5d tri=%4d masa=%7.1f kg (ruedas %5.1f, combustible %4.1f L) "
               "eje del.=%4.1f %%  cdg=(%.3f, %.3f, %.3f)" % (
                   os.path.basename(c["__file"]), stats["parts"], stats["nodes"], stats["beams"], stats["triangles"],
                   stats["mass_total"], stats["mass_wheels"], stats["fuel_l"], stats["front_share"] * 100, *stats["cog"]))
+    configs.write_all(VDIR, stats_by_config)
     for w in rep.warnings[:60]:
         print("AVISO:", w)
     if len(rep.warnings) > 60:

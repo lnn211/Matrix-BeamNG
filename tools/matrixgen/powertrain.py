@@ -121,6 +121,7 @@ def engine_part(key):
     me["burnEfficiency"] = [[l, E("%.3f*(0.90+0.10*%s)" % (v, he))] for l, v in eff]
     me["energyStorage"] = "mainTank"
     me["requiredEnergyType"] = "diesel" if diesel else "gasoline"
+    part.set("mainTank", {"energyType": "diesel" if diesel else "gasoline"})
     me[Comment("refrigeracion y aceite")] = Comment("refrigeracion y aceite")
     me["thermalsEnabled"] = True
     me["engineBlockMaterial"] = "iron"
@@ -435,7 +436,7 @@ def fueltank_part():
                   "Litros de combustible al aparecer", {"stepDis": 0.5}]])
     es = p.table("energyStorage", ["type", "name"])
     es.append(["fuelTank", "mainTank"])
-    p.set("mainTank", {"energyType": "diesel", "fuelCapacity": spec.FUEL_TANK_L, "startingFuelCapacity": "$fuel",
+    p.set("mainTank", {"fuelCapacity": spec.FUEL_TANK_L, "startingFuelCapacity": "$fuel",
                        "fuel": {"[engineGroup]:": ["fuel"]}, "breakTriggerBeam": "fuelTank"})
     nt = NodeTable(p, {"group": "matrix_fueltank", "nodeMaterial": "|NM_PLASTIC", "selfCollision": False})
     nt.props(nodeWeight=1.8, engineGroup="fuel")
@@ -465,14 +466,7 @@ def fueltank_part():
     bt.props(breakGroup="")
     bt.end()
     p.table("flexbodies", FLEX).append(["matrix_fueltank", ["matrix_fueltank"], []])
-    pt = Part("matrix_fueltank_petrol", "matrix_fueltank", "Deposito de combustible 55 L (gasolina)", value=280)
-    # copia para gasolina
-    for k, v in p.sections.items():
-        if k not in ("information", "slotType"):
-            pt.sections[k] = v
-    pt.sections["mainTank"] = dict(p.sections["mainTank"])
-    pt.sections["mainTank"]["energyType"] = "gasoline"
-    return [p, pt]
+    return [p]
 
 
 # --------------------------------------------------------------------------- escape

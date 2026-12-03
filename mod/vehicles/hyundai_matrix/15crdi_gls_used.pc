@@ -1,0 +1,22 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_tire_F_15": "matrix_tire_F_195_55_15_budget",
+    "matrix_tire_R_15": "matrix_tire_R_195_55_15_budget"
+  },
+  "vars": {
+    "$cond_km": 210000,
+    "$cond_age": 18,
+    "$cond_maint": 55,
+    "$cond_climate": 30,
+    "$cond_city": 55,
+    "$tiretread_F": 4.5,
+    "$tiretread_R": 5.0,
+    "$tireage_F": 6,
+    "$tireage_R": 6,
+    "$tirepressure_F": 30.5,
+    "$tirepressure_R": 30.5
+  }
+}

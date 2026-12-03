@@ -1,0 +1,11 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_engine": "matrix_engine_g4ed_103",
+    "matrix_spring_F": "matrix_spring_F_petrol",
+    "matrix_brake_R": "matrix_brake_R_drum"
+  },
+  "vars": {}
+}

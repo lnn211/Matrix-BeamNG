@@ -1,0 +1,10 @@
+{
+  "name": "Hyundai Matrix - Estado",
+  "author": "Matrix-BeamNG",
+  "version": "1.0",
+  "description": "Kilometraje, nivel de aceite, estado de cada componente y averias del Hyundai Matrix.",
+  "directive": "hyundaiMatrixCondition",
+  "domElement": "<hyundai-matrix-condition></hyundai-matrix-condition>",
+  "css": { "width": "280px", "height": "430px", "top": "120px", "left": "10px" },
+  "preserveAspectRatio": false
+}

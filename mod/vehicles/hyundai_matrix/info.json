@@ -1,0 +1,115 @@
+{
+  "Name": "Matrix",
+  "Brand": "Hyundai",
+  "Author": "Matrix-BeamNG",
+  "Country": "Corea del Sur",
+  "Type": "Car",
+  "Body Style": "Minivan",
+  "Derby Class": "Compact Car",
+  "default_pc": "15crdi_gls_full",
+  "defaultPaintName1": "Plata Brillante",
+  "defaultPaintName2": "Plata Brillante",
+  "defaultPaintName3": "Plata Brillante",
+  "Years": {
+    "min": 2001,
+    "max": 2010
+  },
+  "paints": {
+    "Plata Brillante": {
+      "baseColor": [
+        0.62,
+        0.63,
+        0.64,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.85,
+      "roughness": 0.35
+    },
+    "Blanco Noble": {
+      "baseColor": [
+        0.86,
+        0.86,
+        0.85,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.0,
+      "roughness": 0.55
+    },
+    "Negro Ebano": {
+      "baseColor": [
+        0.02,
+        0.02,
+        0.022,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.6,
+      "roughness": 0.35
+    },
+    "Gris Oscuro Metalizado": {
+      "baseColor": [
+        0.18,
+        0.19,
+        0.2,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.85,
+      "roughness": 0.35
+    },
+    "Verde Salvia Metalizado": {
+      "baseColor": [
+        0.4,
+        0.46,
+        0.4,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.8,
+      "roughness": 0.35
+    },
+    "Azul Oceano Metalizado": {
+      "baseColor": [
+        0.06,
+        0.13,
+        0.3,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.85,
+      "roughness": 0.35
+    },
+    "Rojo Electrico": {
+      "baseColor": [
+        0.55,
+        0.04,
+        0.04,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    "Azul Hielo Metalizado": {
+      "baseColor": [
+        0.46,
+        0.56,
+        0.66,
+        1.2
+      ],
+      "clearcoat": 1,
+      "clearcoatRoughness": 0.08,
+      "metallic": 0.85,
+      "roughness": 0.35
+    }
+  }
+}

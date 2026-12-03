@@ -1,0 +1,25 @@
+{
+  "Configuration": "1.5 CRDi GLS - usado (210.000 km, 18 anos)",
+  "Description": "Coche de segunda mano tipico: 210.000 km, 18 anos y un mantenimiento irregular. Amortiguadores cansados, silentblocks blandos, embrague a mitad de vida, neumaticos economicos con 4,5 mm de dibujo y 6 anos.",
+  "Config Type": "Custom",
+  "Value": 2300,
+  "Years": {
+    "min": 2005,
+    "max": 2008
+  },
+  "Drivetrain": "FWD",
+  "Propulsion": "ICE",
+  "Fuel Type": "Diesel",
+  "Induction Type": "Turbo",
+  "Transmission": "Manual",
+  "Power": 102,
+  "PowerPeakRPM": "4000",
+  "Torque": 235,
+  "TorquePeakRPM": "1900 - 2500",
+  "Weight": 1305,
+  "0-100 km/h": 14.3,
+  "Top Speed": 45.56,
+  "Population": 3,
+  "defaultPaintName1": "Verde Salvia Metalizado",
+  "Weight/Power": 12.79
+}

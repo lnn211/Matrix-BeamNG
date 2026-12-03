@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_engine": "matrix_engine_g4gb_122",
+    "matrix_spring_F": "matrix_spring_F_petrol",
+    "matrix_brake_R": "matrix_brake_R_drum",
+    "matrix_wheel_F": "matrix_wheel_15_alloy6_F",
+    "matrix_wheel_R": "matrix_wheel_15_alloy6_R",
+    "matrix_tire_F_15": "matrix_tire_F_205_55_15_oem",
+    "matrix_tire_R_15": "matrix_tire_R_205_55_15_oem",
+    "matrix_transmission_g4gb": "matrix_transmission_f4a42"
+  },
+  "vars": {}
+}

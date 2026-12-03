@@ -1,0 +1,9 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_engine": "matrix_engine_d4fa_110"
+  },
+  "vars": {}
+}

@@ -1,0 +1,18 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_ecu_d4fa_102": "matrix_ecu_d4fa_102_stage1",
+    "matrix_intake_diesel": "matrix_intake_diesel_sport",
+    "matrix_spring_F": "matrix_spring_F_sport",
+    "matrix_spring_R": "matrix_spring_R_sport",
+    "matrix_shock_F": "matrix_shock_F_sport",
+    "matrix_shock_R": "matrix_shock_R_sport",
+    "matrix_swaybar_F": "matrix_swaybar_F_sport",
+    "matrix_brake_F": "matrix_brake_F_sport",
+    "matrix_tire_F_15": "matrix_tire_F_195_55_15_premium",
+    "matrix_tire_R_15": "matrix_tire_R_195_55_15_premium"
+  },
+  "vars": {}
+}

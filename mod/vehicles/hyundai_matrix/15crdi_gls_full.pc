@@ -1,0 +1,7 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {},
+  "vars": {}
+}

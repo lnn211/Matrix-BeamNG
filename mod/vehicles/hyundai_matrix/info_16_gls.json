@@ -1,0 +1,25 @@
+{
+  "Configuration": "1.6 16v GLS (103 CV)",
+  "Description": "Gasolina 1.6 DOHC G4ED Alpha II (103 CV, 141 Nm), caja manual M5BF2 y frenos traseros de tambor.",
+  "Config Type": "Factory",
+  "Value": 13500,
+  "Years": {
+    "min": 2001,
+    "max": 2010
+  },
+  "Drivetrain": "FWD",
+  "Propulsion": "ICE",
+  "Fuel Type": "Gasoline",
+  "Induction Type": "NA",
+  "Transmission": "Manual",
+  "Power": 103,
+  "PowerPeakRPM": "5800",
+  "Torque": 141,
+  "TorquePeakRPM": "4500 - 4500",
+  "Weight": 1269,
+  "0-100 km/h": 12.7,
+  "Top Speed": 47.22,
+  "Population": 10,
+  "defaultPaintName1": "Plata Brillante",
+  "Weight/Power": 12.32
+}

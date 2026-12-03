@@ -1,0 +1,25 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_intake_diesel": "matrix_intake_diesel_clogged",
+    "matrix_exhaust": "matrix_exhaust_broken",
+    "matrix_tire_F_15": "matrix_tire_F_195_55_15_oem",
+    "matrix_tire_R_15": "matrix_tire_R_195_55_15_oem"
+  },
+  "vars": {
+    "$cond_km": 340000,
+    "$cond_age": 20,
+    "$cond_maint": 20,
+    "$cond_climate": 65,
+    "$cond_city": 60,
+    "$adj_clutch": -15,
+    "$tiretread_F": 2.2,
+    "$tiretread_R": 2.6,
+    "$tireage_F": 12,
+    "$tireage_R": 12,
+    "$tirepressure_F": 27,
+    "$tirepressure_R": 27
+  }
+}

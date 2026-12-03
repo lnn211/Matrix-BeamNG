@@ -1,0 +1,10 @@
+{
+  "format": 2,
+  "model": "hyundai_matrix",
+  "mainPartName": "hyundai_matrix_body",
+  "parts": {
+    "matrix_tire_F_15": "matrix_tire_F_195_55_15_winter",
+    "matrix_tire_R_15": "matrix_tire_R_195_55_15_winter"
+  },
+  "vars": {}
+}
