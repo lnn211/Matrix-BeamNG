@@ -162,7 +162,16 @@ def main():
         validate.check_powertrain(parts, order, rep, tag)
         flexcheck.check(parts, order, variables, validate.resolve, rep, tag)
         _, nodes = validate.check_assembly(parts, order, variables, validate.Report(), tag)
-        for e in stability.analyze(parts, order, variables, nodes, validate.resolve, rep):
+        mats = {}
+        res = stability.analyze(parts, order, variables, nodes, validate.resolve, rep, mats=mats)
+        # estructura que BeamNG genera en cada rueda (buje + neumatico), sumada a los nodos del eje
+        for w in stability.wheel_report(parts, order, variables, nodes, validate.resolve, rep, base=mats):
+            v = max(w["stiff"], w["damp"])
+            if v > STAB_WARN:
+                (rep.err if v > STAB_ERR else rep.warn)(
+                    "%s: rueda %s, nodos de %s (%.3f kg) estabilidad w*dt=%.2f c*dt/m=%.2f (oficial ~1,4)" % (
+                        tag, w["wheel"], w["kind"], w["mass"], w["stiff"], w["damp"]))
+        for e in res:
             rest = max(e["stiff"], e["damp"])
             lim = max(e["stiff_lim"], e["damp_lim"])
             if rest > STAB_WARN or lim > STAB_ERR:

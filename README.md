@@ -129,8 +129,10 @@ docs/                             documentación técnica e imágenes
   ancladas. Todo está corregido y el validador comprueba ahora esos cuatro puntos sin el
   juego. La segunda prueba (vídeo) mostró neumáticos dañados al aparecer en los coches con
   ruedas viejas, cristales que se rompían solos y una luz de freno apuntando hacia
-  delante; también está corregido. El comportamiento dinámico (sensación de suspensión y
-  neumáticos, sonido) sigue necesitando pruebas en el juego.
+  delante; también está corregido. La tercera prueba mostró el coche sin ruedas: la
+  estructura de las ruedas estaba al borde de la estabilidad, se rompía al aparecer y el
+  juego ocultaba sus mallas; ahora usa los valores del ejemplo oficial. El comportamiento
+  dinámico (sensación de suspensión y neumáticos, sonido) sigue necesitando pruebas.
 - **Modelo 3D proxy**: sin texturas ni detalle de modelado a mano (ver arriba).
 - Datos no publicados por Hyundai se han **estimado** y están marcados como tales en
   `spec.py` y en [docs/DATOS_TECNICOS.md](docs/DATOS_TECNICOS.md) (p. ej. relaciones

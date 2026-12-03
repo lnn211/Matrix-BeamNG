@@ -167,4 +167,6 @@ que falten.
   BeamNG 0.40.3 (rechazó mallas con ≤ 22,9°, aceptó todas las de ≥ 35,8°; se exige 35°);
 - **estabilidad numérica** (`stability.py`): para cada nodo, rigidez y amortiguación
   direccionales de todas sus vigas, hydros, slidenodes y barras frente a su masa con
-  el paso de 2000 Hz. Error por encima de 2 (diverge), aviso por encima de 1,5.
+  el paso de 2000 Hz. Error por encima de 2 (diverge), aviso por encima de 1,5. Incluye la
+  estructura que BeamNG genera en cada rueda (anillos de buje y neumático) sumada a los
+  nodos del eje; como referencia, el ejemplo oficial de rueda da ~1,4.

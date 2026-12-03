@@ -60,14 +60,17 @@ def wheel_part(key, axle):
     pw.append({"hubWidth": round(width * 0.0254 + 0.012, 4)})
     pw.append({"wheelOffset": 0.0})
     pw.append({"numRays": 16})
-    pw.append({"hubTreadBeamSpring": 951000, "hubTreadBeamDamp": 6})
-    pw.append({"hubPeripheryBeamSpring": 951000, "hubPeripheryBeamDamp": 6})
-    pw.append({"hubSideBeamSpring": 1401000, "hubSideBeamDamp": 6})
-    pw.append({"hubNodeWeight": round(mass / 32.0 + 0.07, 3)})
+    # valores del ejemplo oficial de BeamNG: con bujes mas ligeros o mas rigidos la rueda vibra a
+    # 2000 Hz, rompe sus vigas al aparecer y el juego oculta la llanta y el neumatico. Parte de la
+    # masa del neumatico (talon y flanco) se lleva al buje, como recomienda la documentacion.
+    pw.append({"hubTreadBeamSpring": 901000, "hubTreadBeamDamp": 6})
+    pw.append({"hubPeripheryBeamSpring": 901000, "hubPeripheryBeamDamp": 6})
+    pw.append({"hubSideBeamSpring": 1351000, "hubSideBeamDamp": 6})
+    pw.append({"hubNodeWeight": round(max(0.40, (mass + 0.55 * 7.8) / 32.0), 3)})
     pw.append({"hubNodeMaterial": "|NM_METAL"})
     pw.append({"hubFrictionCoef": 0.5})
     steel = "steel" in key
-    pw.append({"hubBeamDeform": 22000 if steel else 16000, "hubBeamStrength": 70000 if steel else 52000})
+    pw.append({"hubBeamDeform": 20000 if steel else 15000, "hubBeamStrength": 80000 if steel else 66000})
     fb = part.table("flexbodies", FLEX)
     for code, pos, rot in _positions(axle):
         row = {"pos": pos, "rot": rot}
@@ -152,7 +155,9 @@ def tire_part(size_key, ttype, axle):
     pw.append({"wheelPeripheryBeamDampCutoffHz": 500, "wheelPeripheryBeamPrecompression": 0.98})
     pw.append({"wheelPeripheryReinfBeamSpring": round(100000 * S), "wheelPeripheryReinfBeamDamp": 23})
     pw.append({"wheelPeripheryReinfBeamDampCutoffHz": 500, "wheelPeripheryReinfBeamPrecompression": 0.98})
-    pw.append({"nodeWeight": round(mass * 0.62 / 32.0, 4)})
+    # ~45 % de la masa del neumatico en la banda (como el ejemplo oficial: 0,11 kg/nodo); el resto
+    # (talones y flancos) va en los nodos del buje (hubNodeWeight de la llanta)
+    pw.append({"nodeWeight": round(mass * 0.45 / 32.0, 4)})
     pw.append({"nodeMaterial": "|NM_RUBBER"})
     pw.append({"triangleCollision": False})
     pw.append({"pressurePSI": "$tirepressure_%s" % A})
