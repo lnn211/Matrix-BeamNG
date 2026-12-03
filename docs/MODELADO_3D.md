@@ -43,13 +43,13 @@ modelar en Blender respetando lo que se indica abajo; **no hace falta tocar el J
    - palancas (`matrix_shifter_*`) y freno de mano (`matrix_handbrake`, gira +24° sobre X).
 5. **Ruedas y neumáticos**: centrados en el origen con el eje en X y la **cara exterior
    hacia +X**; el JBeam los coloca en cada buje y gira 180° los derechos.
-7. **Luces (`SPOTLIGHT`)**: se orientan con `baseRotationGlobal` (coordenadas del coche), no
+6. **Luces (`SPOTLIGHT`)**: se orientan con `baseRotationGlobal` (coordenadas del coche), no
    con `baseRotation`, que usa el triángulo de nodos de cada pieza y cambia de quiralidad
    entre el lado izquierdo y el derecho. El haz sale por el eje +Y del prop (convención de
    Torque3D): `{0,0,0}` apunta hacia atrás (pilotos) y `z: 180` hacia delante (faros); `x`
    negativo lo inclina hacia el suelo. Convención deducida de la primera prueba en el juego
    (un piloto orientado con `baseRotation` proyectaba la luz de freno hacia delante).
-6. **Materiales**: usar exactamente los nombres de la tabla de materiales (los usan el
+7. **Materiales**: usar exactamente los nombres de la tabla de materiales (los usan el
    glowMap, los deformGroups y los materialOverride de los acabados).
 
 ## Mallas y grupos de nodos
