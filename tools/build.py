@@ -150,6 +150,11 @@ def main():
     parts = validate.load_parts(VDIR, rep)
     validate.check_materials(parts, VDIR, rep)
     print("Piezas JBeam: %d" % len(parts))
+    for name, nb, f1, a, b in vehicle.RIGIDIFY_REPORT:
+        if name == "carroceria":
+            print("Rigidez carroceria: +%d vigas, torsion %.0f -> %.0f Nm/grado, 1er modo libre %.1f Hz" % (nb, a, b, f1))
+        else:
+            print("Rigidez %-26s +%3d vigas, 1er modo montado %5.1f -> %5.1f Hz" % (name, nb, a, f1))
     pcs = sorted(glob.glob(os.path.join(VDIR, "*.pc")))
     mesh_names = validate.dae_mesh_names(VDIR) or None
     cfgs = [{"parts": {}, "vars": {}, "__file": "(por defecto)"}]

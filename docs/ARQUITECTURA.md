@@ -26,6 +26,7 @@ spec.py (datos reales) ──► módulos de piezas ──► .jbeam + .pc + inf
 | `interior.py` | Salpicadero, agujas, volante, pedales, asientos, guarnecidos y cámaras interiores. |
 | `condition.py` | Modelo de estado/desgaste (variables y expresiones de salud por componente). |
 | `vehicle.py` | Pieza principal, ranuras de primer nivel, refNodes, cámaras, controladores, flexbodies del monocasco. |
+| `stiffen.py`, `rigidify.py` | Análisis modal de la celosía y rigidización automática de carrocería y paneles (ver §6). |
 | `configs.py` | 12 configuraciones `.pc`, pinturas e `info*.json`. |
 | `bodymesh.py`, `mechmesh.py`, `intmesh.py` | Mallas proxy de carrocería, mecánica e interior. |
 | `materials.py`, `dae.py` | Materiales PBR v1.5 y exportador COLLADA. |
@@ -170,3 +171,30 @@ que falten.
   el paso de 2000 Hz. Error por encima de 2 (diverge), aviso por encima de 1,5. Incluye la
   estructura que BeamNG genera en cada rueda (anillos de buje y neumático) sumada a los
   nodos del eje; como referencia, el ejemplo oficial de rueda da ~1,4.
+
+### Rigidez estructural (`stiffen.py` + `rigidify.py`)
+
+Una celosía de nodos y vigas solo trabaja a tracción/compresión: una zona de una sola capa
+sin diagonales fuera de su plano es un mecanismo y en el juego se ve y se comporta como
+tela. La cuarta prueba en BeamNG mostró justo eso, así que el generador ahora:
+
+- monta la matriz de rigidez lineal de cada pieza y calcula sus modos propios
+  (frecuencias) libres o **montada en el coche** (los nodos de otras piezas a los que se
+  ancla quedan fijos; los topes `|SUPPORT` cuentan como apoyos precargados y los cierres
+  `optional` se incluyen);
+- añade, una a una, las vigas que más rigidez aportan a los modos más flojos (cociente de
+  Rayleigh) hasta un objetivo, **por parejas simétricas** (izquierda/derecha iguales) y
+  solo si los dos nodos siguen siendo estables a 2000 Hz;
+- en las piezas de una sola capa (capó, portón, aletas, paragolpes) crea antes una capa
+  interior de nodos (el bastidor interior de la pieza real), conservando la masa de la
+  pieza: la piel se aligera lo que pesan los nodos nuevos, salvo los nodos de bisagras,
+  cierres y soportes, que necesitan su masa para seguir siendo estables;
+- en espejos, pilotos y banqueta trasera puede añadir anclajes nuevos a las piezas
+  vecinas; copian rigidez, resistencia y grupo de rotura de los existentes, así que la
+  pieza se suelta en un golpe igual que antes.
+
+Resultado (se imprime en cada `build.py`): rigidez a torsión de la carrocería de 88 a
+~12.700 Nm/grado (un compacto real: 10.000-25.000) y primer modo libre de 28 Hz; capó,
+portón, aletas y paragolpes montados de 0-10 Hz a 17-25 Hz; espejos de 6,6 a 26 Hz;
+puertas 11-12 Hz (marco de la ventanilla). Las vigas nuevas se escriben al final de cada
+pieza con un comentario que indica de dónde salen.

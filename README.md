@@ -51,7 +51,7 @@ configuración sin necesidad de abrir el juego.
 | `18_gls` / `18_gls_at` | 1.8 G4GB 122 CV, manual / automático F4A42 | Llantas 6Jx15, 205/55 R15 |
 
 Masas resultantes (validador) frente a las oficiales: 1.5 CRDi 1305/1305 kg,
-1.6 1252/1248 kg, 1.6 AT 1273/1269 kg, 1.8 1280/1283 kg, 1.8 AT 1307/1310 kg;
+1.6 1251/1248 kg, 1.6 AT 1272/1269 kg, 1.8 1278/1283 kg, 1.8 AT 1305/1310 kg;
 reparto en el eje delantero 60-62 %.
 
 ## Qué se puede configurar (menú *Parts* y *Tuning*)
@@ -131,9 +131,18 @@ docs/                             documentación técnica e imágenes
   ruedas viejas, cristales que se rompían solos y una luz de freno apuntando hacia
   delante; también está corregido. La tercera prueba mostró el coche sin ruedas: la
   estructura de las ruedas estaba al borde de la estabilidad, se rompía al aparecer y el
-  juego ocultaba sus mallas; ahora usa los valores del ejemplo oficial. El comportamiento
-  dinámico (sensación de suspensión y neumáticos, sonido) sigue necesitando pruebas.
+  juego ocultaba sus mallas; ahora usa los valores del ejemplo oficial. La cuarta prueba
+  mostró una chapa "de tela": la carrocería tenía 88 Nm/grado de rigidez a torsión (un coche
+  real tiene más de 10.000) y el capó, el portón, las aletas y los paragolpes eran de una
+  sola capa sin refuerzos; además el cierre del capó no lo sujetaba en vertical y el del
+  portón no lo sujetaba hacia fuera. Ahora la carrocería tiene ~12.700 Nm/grado y los
+  paneles un bastidor interior (ver [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md), §6). El
+  comportamiento dinámico (sensación de suspensión y neumáticos, sonido) sigue necesitando
+  pruebas.
 - **Modelo 3D proxy**: sin texturas ni detalle de modelado a mano (ver arriba).
+- Las puertas, el capó y el portón no se abren desde el menú (sus cierres son vigas que
+  solo se rompen en un golpe); el marco de las ventanillas es algo más flexible que el
+  real (primer modo 11-12 Hz).
 - Datos no publicados por Hyundai se han **estimado** y están marcados como tales en
   `spec.py` y en [docs/DATOS_TECNICOS.md](docs/DATOS_TECNICOS.md) (p. ej. relaciones
   exactas de la M5CF2, Cx, rigideces de muelles, curva de sobrealimentación).

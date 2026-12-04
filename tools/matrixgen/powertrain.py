@@ -486,14 +486,17 @@ def exhaust_parts():
             ("matrix_exhaust_broken", "Escape con fuga / silencioso roto", 6.0, 0.05, 20, "any")):
         p = Part(name, "matrix_exhaust", title, value=val)
         nt = NodeTable(p, {"group": "matrix_exhaust", "nodeMaterial": "|NM_METAL", "selfCollision": False})
-        # cada estacion: nodo del tubo (1,0 kg) + nodo auxiliar 6 cm por encima y hacia el centro
-        # (0,6 kg): la misma masa total, pero el escape deja de ser una linea de nodos
-        nt.props(nodeWeight=1.0)
+        # cada estacion: nodo del tubo (0,6 kg) + dos nodos auxiliares (0,5 kg) que forman con el una
+        # seccion triangular: el escape es un prisma rigido (una escalera plana podia girar sobre el
+        # tubo) con la misma masa total
+        nt.props(nodeWeight=0.6)
         for n, pos in pts[:-1]:
             nt.node(n, pos)
-        nt.props(nodeWeight=0.6, collision=False)
+        nt.props(nodeWeight=0.5, collision=False)
         for n, pos in pts[:-1]:
-            nt.node(n + "b", pos + P(-0.04 if pos[0] > 0 else 0.04, 0.0, 0.06))
+            sx = 1 if pos[0] > 0 else -1
+            nt.node(n + "b", pos + P(-0.04 * sx, 0.0, 0.06))
+            nt.node(n + "c", pos + P(0.05 * sx, 0.0, 0.03))
         nt.node(pts[-1][0] + "b", pts[-1][1] + P(-0.04, -0.02, 0.07), nodeWeight=0.3)
         nt.props(nodeWeight=0.5, collision=True)
         nt.node(pts[-1][0], pts[-1][1], afterFireAudioCoef=0.1 if fuel != "diesel" else 0.0,
@@ -506,16 +509,23 @@ def exhaust_parts():
         chain = ["e5"] + [n for n, _ in pts]
         for a, b in zip(chain[:-1], chain[1:]):
             bt.beam(a, b, isExhaust="mainEngine")
-        bt.comment("escalera del tubo (nodos auxiliares)")
+        bt.comment("prisma triangular del tubo (nodos auxiliares b y c)")
         aux = [n + "b" for n, _ in pts[:-1]]
+        auc = [n + "c" for n, _ in pts[:-1]]
         main = [n for n, _ in pts[:-1]]
         for k in range(len(aux)):
             bt.beam(main[k], aux[k])
+            bt.beam(main[k], auc[k])
+            bt.beam(aux[k], auc[k])
             if k + 1 < len(aux):
                 bt.beam(aux[k], aux[k + 1])
+                bt.beam(auc[k], auc[k + 1])
                 bt.beam(main[k], aux[k + 1])
                 bt.beam(aux[k], main[k + 1])
+                bt.beam(main[k], auc[k + 1])
+                bt.beam(auc[k], aux[k + 1])
         bt.beam(aux[-1], pts[-1][0])
+        bt.beam(auc[-1], pts[-1][0])
         tip = pts[-1][0]
         for n in (tip, aux[-1], main[-1]):
             bt.beam(tip + "b", n)

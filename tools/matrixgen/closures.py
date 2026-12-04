@@ -250,13 +250,13 @@ def hood_part():
         bt.beam(h, L("bh3l"))
         bt.beam(h, L("stl"))
     bt.props(breakGroup="")
-    bt.comment("apoyos de goma sobre los faldones (solo compresion)")
+    bt.comment("apoyos de goma sobre los faldones y largueros (solo compresion, casi verticales)")
     bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=301000, beamDamp=40, beamDeform=20000,
              beamStrength=60000)
     for sd in (1, -1):
         L = (lambda n: n if sd == 1 else mirror_name(n))
         bt.beam(names[(1, 2, sd)], L("ap1l"))
-        bt.beam(names[(0, 2, sd)], L("ap0l"))
+        bt.beam(names[(0, 2, sd)], L("fu0l"))
         bt.beam(names[(2, 2, sd)], L("ap2l"))
     bt.props(beamType="|NORMAL", beamLongBound=1, beamShortBound=1)
     bt.end()
@@ -277,6 +277,11 @@ def hood_part():
     bl.beam("hd0", "rs1")
     bl.beam("hd01l", "rs1l")
     bl.beam("hd01r", "rs1r")
+    # el gancho sujeta tambien en vertical, y tira del capo contra los topes de goma delanteros
+    # (precarga): sin esto el borde delantero quedaba libre arriba/abajo y el capo aleteaba
+    bl.beam("hd0", "rs2")
+    bl.beam("hd01l", "rs2l")
+    bl.beam("hd01r", "rs2r")
     bl.props(optional=False)
     bl.end()
     return [part, latch]
@@ -377,14 +382,19 @@ def tailgate_part():
     bt.beam(names[("i", 3, 0, 1)], "re1")
     bt.beam(names[(3, 1, 1)], "re1l")
     bt.beam(names[(3, 1, -1)], "re1r")
+    # sujecion longitudinal del cierre (el gancho abraza el percutor): sin ella el porton
+    # solo se apoyaba en los topes y podia separarse de la carroceria
+    bt.beam(names[(3, 0, 1)], "fl5")
+    bt.beam(names[(3, 1, 1)], "wh2ll")
+    bt.beam(names[(3, 1, -1)], "wh2rr")
     bt.props(breakGroup="")
-    bt.comment("topes laterales")
+    bt.comment("topes de goma en el sentido de cierre (solo compresion)")
     bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=401000, beamDamp=40, beamDeform=20000, beamStrength=60000)
     for sd in (1, -1):
         L = (lambda n: n if sd == 1 else mirror_name(n))
-        bt.beam(names[(2, 2, sd)], L("pe1ll"))
+        bt.beam(names[(2, 2, sd)], L("pd2ll"))
         bt.beam(names[(1, 2, sd)], L("pd2ll"))
-        bt.beam(names[(3, 2, sd)], L("pe1ll"))
+        bt.beam(names[(3, 2, sd)], L("pd1ll"))
     bt.props(beamType="|NORMAL", beamLongBound=1, beamShortBound=1)
     bt.end()
 

@@ -130,7 +130,15 @@ def bumper_front():
         bt.beam(L("bfsbl"), L("fr0l"))
         bt.beam(names[("b", 1, sd)], L("rs2l"))
     bt.beam(names[("t", 0, 1)], "rs1")
-    bt.props(breakGroup="")
+    # clips de los extremos al borde delantero de las aletas (opcionales: la aleta se puede quitar)
+    bt.props(optional=True)
+    for sd in (1, -1):
+        L = (lambda n: n if sd == 1 else mirror_name(n))
+        fe = "fe%s" % ("l" if sd == 1 else "r")
+        bt.beam(L("bfstl"), fe + "01")
+        bt.beam(L("bfstl"), fe + "00")
+        bt.beam(L("bfsbl"), fe + "b0")
+    bt.props(optional=False, breakGroup="")
     bt.comment("apoyos piel -> viga (solo compresion)")
     bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=301000, beamDamp=30, beamDeform=9000, beamStrength=50000)
     for c, b in zip(range(7), ["bfx2r", "bfx2r", "bfx1r", "bfx", "bfx1l", "bfx2l", "bfx2l"]):

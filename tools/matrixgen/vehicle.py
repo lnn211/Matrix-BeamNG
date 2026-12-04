@@ -3,6 +3,7 @@ Ensamblado del vehiculo: pieza principal, arbol de slots y escritura de los .jbe
 """
 import os
 from . import spec, body, closures, exterior, suspension, wheels, powertrain, interior
+from . import rigidify
 from . import condition as C
 from .builder import NODES
 from .jbeamio import Part, write_jbeam
@@ -104,6 +105,9 @@ def condition_part():
     return p
 
 
+RIGIDIFY_REPORT = []
+
+
 def build_files(weights=None, kf=1.0, kr=1.0):
     NODES.clear()
     weights = weights or dict(BODY_WEIGHTS)
@@ -126,6 +130,9 @@ def build_files(weights=None, kf=1.0, kr=1.0):
             if p.name in names:
                 raise ValueError("pieza duplicada: %s" % p.name)
             names.add(p.name)
+    # refuerzos de rigidez (carroceria, paneles de una capa y piezas flojas montadas)
+    global RIGIDIFY_REPORT
+    RIGIDIFY_REPORT = rigidify.apply(files)
     used = sum(len(v) for v in files.values())
     allpt = len(pt)
     placed = len(files["hyundai_matrix_engine.jbeam"]) + len(files["hyundai_matrix_drivetrain.jbeam"]) + len(files["hyundai_matrix_chassis.jbeam"])
