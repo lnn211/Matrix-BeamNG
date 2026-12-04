@@ -86,10 +86,10 @@ def bumper_front():
 
     bt = BeamTable(part)
     bt.comment("viga de refuerzo")
-    bt.props(beamSpring=2001000, beamDamp=120, beamDeform=45000, beamStrength="FLT_MAX", deformLimitExpansion=1.1)
+    bt.props(beamSpring=1301000, beamDamp=70, beamDeform=45000, beamStrength="FLT_MAX", deformLimitExpansion=1.1)
     bt.chain(["bfx2r", "bfx1r", "bfx", "bfx1l", "bfx2l"])
     bt.comment("absorbedores (crash-box) sobre las puntas de los largueros")
-    bt.props(beamSpring=1501000, beamDamp=100, beamDeform=32000, beamStrength=120000, breakGroup="bumper_F_mount")
+    bt.props(beamSpring=1201000, beamDamp=70, beamDeform=32000, beamStrength=120000, breakGroup="bumper_F_mount")
     for sd in (1, -1):
         L = (lambda n: n if sd == 1 else mirror_name(n))
         bt.beam(L("bfx1l"), L("fr0l"))
@@ -100,7 +100,7 @@ def bumper_front():
         bt.beam(L("bfx1l"), L("rs2l"))
     bt.props(breakGroup="")
     bt.comment("piel")
-    bt.props(beamSpring=181000, beamDamp=25, beamDeform=4500, beamStrength=14000, deformLimitExpansion=1.3)
+    bt.props(beamSpring=141000, beamDamp=10, beamDeform=4500, beamStrength=14000, deformLimitExpansion=1.3)
     for rk in ("t", "m", "b"):
         bt.chain(row(rk))
     for c in range(7):
@@ -118,7 +118,7 @@ def bumper_front():
         bt.beam(L("bfstl"), names[("m", 3, sd)])
         bt.beam(L("bfsbl"), names[("m", 3, sd)])
     bt.comment("anclajes de la piel (clips) a la viga, aletas y travesano")
-    bt.props(beamSpring=201000, beamDamp=30, beamDeform=5000, beamStrength=5500, breakGroup="bumper_F_skin")
+    bt.props(beamSpring=151000, beamDamp=14, beamDeform=5000, beamStrength=5500, breakGroup="bumper_F_skin")
     for c in range(7):
         sd = 1 if c >= 3 else -1
         b = ["bfx2r", "bfx1r", "bfx1r", "bfx", "bfx1l", "bfx1l", "bfx2l"][c]
@@ -140,7 +140,7 @@ def bumper_front():
         bt.beam(L("bfsbl"), fe + "b0")
     bt.props(optional=False, breakGroup="")
     bt.comment("apoyos piel -> viga (solo compresion)")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=301000, beamDamp=30, beamDeform=9000, beamStrength=50000)
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=201000, beamDamp=15, beamDeform=9000, beamStrength=50000)
     for c, b in zip(range(7), ["bfx2r", "bfx2r", "bfx1r", "bfx", "bfx1l", "bfx2l", "bfx2l"]):
         bt.beam(row("t")[c], b)
         bt.beam(row("b")[c], b)
@@ -205,9 +205,9 @@ def bumper_rear():
                 names[(rk, 1, 1)], names[(rk, 2, 1)], names[(rk, 3, 1)]]
 
     bt = BeamTable(part)
-    bt.props(beamSpring=1801000, beamDamp=110, beamDeform=40000, beamStrength="FLT_MAX", deformLimitExpansion=1.1)
+    bt.props(beamSpring=1201000, beamDamp=65, beamDeform=40000, beamStrength="FLT_MAX", deformLimitExpansion=1.1)
     bt.chain(["brx2r", "brx1r", "brx", "brx1l", "brx2l"])
-    bt.props(beamSpring=1401000, beamDamp=100, beamDeform=30000, beamStrength=110000, breakGroup="bumper_R_mount")
+    bt.props(beamSpring=1101000, beamDamp=65, beamDeform=30000, beamStrength=110000, breakGroup="bumper_R_mount")
     for sd in (1, -1):
         L = (lambda n: n if sd == 1 else mirror_name(n))
         bt.beam(L("brx1l"), L("rr3l"))
@@ -216,7 +216,7 @@ def bumper_rear():
         bt.beam(L("brx1l"), L("re1l"))
         bt.beam("brx", L("rr3l"))
     bt.props(breakGroup="")
-    bt.props(beamSpring=171000, beamDamp=25, beamDeform=4200, beamStrength=13000, deformLimitExpansion=1.3)
+    bt.props(beamSpring=131000, beamDamp=10, beamDeform=4200, beamStrength=13000, deformLimitExpansion=1.3)
     for rk in ("t", "m", "b"):
         bt.chain(row(rk))
     for c in range(7):
@@ -232,7 +232,7 @@ def bumper_rear():
         bt.beam(L("brsbl"), names[("b", 3, sd)])
         bt.beam(L("brstl"), L("brsbl"))
         bt.beam(L("brstl"), names[("m", 3, sd)])
-    bt.props(beamSpring=191000, beamDamp=30, beamDeform=5000, beamStrength=5200, breakGroup="bumper_R_skin")
+    bt.props(beamSpring=141000, beamDamp=14, beamDeform=5000, beamStrength=5200, breakGroup="bumper_R_skin")
     for c, b in zip(range(7), ["brx2r", "brx1r", "brx1r", "brx", "brx1l", "brx1l", "brx2l"]):
         bt.beam(row("m")[c], b)
     for sd in (1, -1):
@@ -242,7 +242,7 @@ def bumper_rear():
         bt.beam(L("brsbl"), L("pe0ll"))
         bt.beam(names[("t", 3, sd)], L("pe1ll"))
     bt.props(breakGroup="")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=301000, beamDamp=30, beamDeform=9000, beamStrength=50000)
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=201000, beamDamp=15, beamDeform=9000, beamStrength=50000)
     for c, b in zip(range(7), ["brx2r", "brx2r", "brx1r", "brx", "brx1l", "brx2l", "brx2l"]):
         bt.beam(row("t")[c], b)
         bt.beam(row("b")[c], b)
@@ -355,11 +355,11 @@ def taillight(side):
     L = (lambda n: n if side == "L" else mirror_name(n))
     names = ["tl1" + lo, "tl2" + lo, "tl3" + lo, "tl4" + lo]
     bt = BeamTable(part)
-    bt.props(beamSpring=401000, beamDamp=40, beamDeform=5000, beamStrength="FLT_MAX")
+    bt.props(beamSpring=251000, beamDamp=18, beamDeform=5000, beamStrength="FLT_MAX")
     bt.chain([names[0], names[1], names[2], names[3], names[0]])
     bt.beam(names[0], names[2])
     bt.beam(names[1], names[3])
-    bt.props(beamSpring=301000, beamDamp=30, beamDeform=3500, beamStrength=4500, breakGroup="taillight_%s" % side)
+    bt.props(beamSpring=251000, beamDamp=20, beamDeform=3500, beamStrength=4500, breakGroup="taillight_%s" % side)
     bt.beam(names[0], L("pd2ll"))
     bt.beam(names[0], L("rf5ll"))
     bt.beam(names[1], L("pe1ll"))

@@ -305,7 +305,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":801000, "beamDamp":50, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
+        {"beamSpring":601000, "beamDamp":30, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
         ["e5", "ex1", {"isExhaust":"mainEngine"}],
         ["ex1", "ex2", {"isExhaust":"mainEngine"}],
         ["ex2", "ex3", {"isExhaust":"mainEngine"}],
@@ -315,6 +315,7 @@
         ["ex6", "ex7", {"isExhaust":"mainEngine"}],
         ["ex7", "ex8", {"isExhaust":"mainEngine"}],
         //prisma triangular del tubo (nodos auxiliares b y c)
+        {"beamSpring":401000, "beamDamp":20},
         ["ex1", "ex1b"],
         ["ex1", "ex1c"],
         ["ex1b", "ex1c"],
@@ -452,7 +453,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":801000, "beamDamp":50, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
+        {"beamSpring":601000, "beamDamp":30, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
         ["e5", "ex1", {"isExhaust":"mainEngine"}],
         ["ex1", "ex2", {"isExhaust":"mainEngine"}],
         ["ex2", "ex3", {"isExhaust":"mainEngine"}],
@@ -462,6 +463,7 @@
         ["ex6", "ex7", {"isExhaust":"mainEngine"}],
         ["ex7", "ex8", {"isExhaust":"mainEngine"}],
         //prisma triangular del tubo (nodos auxiliares b y c)
+        {"beamSpring":401000, "beamDamp":20},
         ["ex1", "ex1b"],
         ["ex1", "ex1c"],
         ["ex1b", "ex1c"],
@@ -599,7 +601,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":801000, "beamDamp":50, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
+        {"beamSpring":601000, "beamDamp":30, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
         ["e5", "ex1", {"isExhaust":"mainEngine"}],
         ["ex1", "ex2", {"isExhaust":"mainEngine"}],
         ["ex2", "ex3", {"isExhaust":"mainEngine"}],
@@ -609,6 +611,7 @@
         ["ex6", "ex7", {"isExhaust":"mainEngine"}],
         ["ex7", "ex8", {"isExhaust":"mainEngine"}],
         //prisma triangular del tubo (nodos auxiliares b y c)
+        {"beamSpring":401000, "beamDamp":20},
         ["ex1", "ex1b"],
         ["ex1", "ex1c"],
         ["ex1b", "ex1c"],
@@ -755,7 +758,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":801000, "beamDamp":50, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
+        {"beamSpring":601000, "beamDamp":30, "beamDeform":"$=9000*(0.5+0.5*clamp(1 - $cond_age*(0.025+0.03*($cond_climate/100)) - $cond_km/600000 + $adj_exhaust/100, 0.02, 1))", "beamStrength":"FLT_MAX"},
         ["e5", "ex1", {"isExhaust":"mainEngine"}],
         ["ex1", "ex2", {"isExhaust":"mainEngine"}],
         ["ex2", "ex3", {"isExhaust":"mainEngine"}],
@@ -765,6 +768,7 @@
         ["ex6", "ex7", {"isExhaust":"mainEngine"}],
         ["ex7", "ex8", {"isExhaust":"mainEngine"}],
         //prisma triangular del tubo (nodos auxiliares b y c)
+        {"beamSpring":401000, "beamDamp":20},
         ["ex1", "ex1b"],
         ["ex1", "ex1c"],
         ["ex1b", "ex1c"],

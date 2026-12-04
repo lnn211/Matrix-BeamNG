@@ -137,10 +137,10 @@ def suspension_front():
         nt.node(M("fh4l"), Pm(FRONT["fh4l"]), nodeWeight=2.3)
         nt.node(M("fs2l"), Pm(FRONT["fs2l"]), nodeWeight=1.8, collision=False)
         nt.props(group=[g, "wheelhub_F" + tag.upper()])
-        # nodos del eje (buje, rodamiento y disco): reciben las 32 vigas del buje de la rueda que
-        # genera BeamNG; deben pesar al menos ~3 kg para que la rueda sea estable a 2000 Hz
-        nt.node(M("fw1l"), Pm(FRONT["fw1l"]), nodeWeight=3.0)
-        nt.node(M("fw1ll"), Pm(FRONT["fw1ll"]), nodeWeight=3.0)
+        # nodos del eje (buje, rodamiento y disco, ~8 kg reales): reciben las 32 vigas del buje de
+        # la rueda que genera BeamNG; con 3 kg el modo eje-llanta quedaba al limite (S=1,98)
+        nt.node(M("fw1l"), Pm(FRONT["fw1l"]), nodeWeight=4.0)
+        nt.node(M("fw1ll"), Pm(FRONT["fw1ll"]), nodeWeight=4.0)
         nt.props(group="matrix_strut_F" + tag.upper())
         # copela: rodamiento, taco y asiento superior del muelle (~3 kg)
         nt.node(M("fs1l"), Pm(FRONT["fs1l"]), nodeWeight=3.0, collision=False)
@@ -148,16 +148,26 @@ def suspension_front():
 
     hb = C.h("bushing")
     bt = BeamTable(part)
-    bt.comment("mangueta rigida (incluye cuerpo del amortiguador)")
-    bt.props(beamSpring=2001000, beamDamp=120, beamDeform="FLT_MAX", beamStrength="FLT_MAX")
-    hub = ["fh1l", "fh2l", "fh3l", "fh4l", "fw1l", "fw1ll", "fs2l"]
+    # Resistencias calibradas con dynamics.load_case (cargas en el centro de la rueda, monocasco
+    # fijo): cada componente cede con la carga de rueda indicada en su comentario. Antes todo era
+    # FLT_MAX o de 55-90 kN y la suspension no se doblaba ni en choques fuertes.
+    bt.comment("mangueta (fundicion): cede con ~54 kN laterales, se rompe con ~110 kN")
+    bt.props(beamSpring=2001000, beamDamp=120, beamDeform=55000, beamStrength=110000)
+    hub = ["fh1l", "fh2l", "fh3l", "fh4l", "fw1l", "fw1ll"]
     for sd in (1, -1):
         hs = hub if sd == 1 else [mirror_name(n) for n in hub]
         for i in range(len(hs)):
             for j in range(i + 1, len(hs)):
                 bt.beam(hs[i], hs[j])
-    bt.comment("subchasis")
-    bt.props(beamSpring=2501000, beamDamp=150, beamDeform=90000, beamStrength="FLT_MAX")
+    bt.comment("tubo de la columna McPherson sobre la mangueta: se dobla con ~27 kN verticales o ~30 kN"
+               " laterales/longitudinales (bache muy fuerte, bordillo), se parte con ~70 kN")
+    bt.props(beamDeform=20000, beamStrength=50000)
+    for sd in (1, -1):
+        hs = hub if sd == 1 else [mirror_name(n) for n in hub]
+        for n in hs:
+            bt.beam(n, "fs2l" if sd == 1 else "fs2r")
+    bt.comment("subchasis (chapa estampada): cede con ~45 kN en la rueda")
+    bt.props(beamSpring=2501000, beamDamp=150, beamDeform=25000, beamStrength="FLT_MAX")
     bt.chain(["fa1r", "fsf1", "fa1l"])
     bt.chain(["fa2r", "fsf2", "fa2l"])
     bt.sym("fa1l", "fa2l")
@@ -171,8 +181,8 @@ def suspension_front():
     bt.sym("fb1l", "fa2l")
     bt.sym("fb1l", "fsf2")
     bt.sym("fb1l", "fx1l")
-    bt.comment("anclajes del subchasis a los largueros (tornillos)")
-    bt.props(beamSpring=2001000, beamDamp=150, beamDeform=70000, beamStrength=150000, breakGroup="subframe_F")
+    bt.comment("anclajes del subchasis a los largueros (tornillos): ceden con ~36 kN, se arrancan con ~80 kN")
+    bt.props(beamSpring=2001000, beamDamp=150, beamDeform=16000, beamStrength=36000, breakGroup="subframe_F")
     for n in ("fr1l", "fr2l", "fu1l"):
         bt.sym("fa1l", n)
     for n in ("fr3l", "fl0l", "fr2l", "bh1l"):
@@ -182,19 +192,22 @@ def suspension_front():
     bt.beam("fsf2", "fl0")
     bt.props(breakGroup="")
     bt.comment("trapecio inferior (rigidez de los silentblocks segun su estado)")
+    # trapecio de chapa: se dobla con ~16 kN longitudinales (golpe frontal en la rueda) o ~30 kN
+    # laterales; la rotula se separa con ~41 kN longitudinales
     bt.props(beamSpring=E("2501000*(0.35+0.65*%s)" % hb), beamDamp=E("220*(0.5+0.5*%s)" % hb),
-             beamDeform=55000, beamStrength=130000, breakGroup="")
+             beamDeform=16000, beamStrength=40000, breakGroup="")
     bt.sym("fh1l", "fa1l")
     bt.sym("fh1l", "fa2l")
     bt.comment("copela superior (taco de goma) -> torreta del monocasco")
-    bt.props(beamSpring=E("1201000*(0.5+0.5*%s)" % hb), beamDamp=120, beamDeform=60000, beamStrength=140000,
+    # copela: cede con ~29 kN verticales en la rueda (aterrizaje muy duro), se arranca con ~67 kN
+    bt.props(beamSpring=E("1201000*(0.5+0.5*%s)" % hb), beamDamp=120, beamDeform=14000, beamStrength=32000,
              breakGroup="strutmount_F")
     for n in ("stl", "ap2l", "fu3l", "ap1l", "bh3ll"):
         bt.sym("fs1l", n)
     bt.props(breakGroup="")
     bt.comment("limitadores de giro (topes de direccion en la cremallera)")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=1001000, beamDamp=100, beamDeform=60000,
-             beamStrength=200000, beamPrecompression=0.66)
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=1001000, beamDamp=100, beamDeform=30000,
+             beamStrength=80000, beamPrecompression=0.66)
     bt.sym("fh4l", "fx1l")
     bt.props(beamType="|NORMAL", beamLongBound=1, beamShortBound=1, beamPrecompression=1)
     bt.end()
@@ -234,7 +247,9 @@ def steering_parts():
         part = Part(name, "matrix_steering", title, value=val)
         hy = part.table("hydros", ["id1:", "id2:"])
         hy.append({"beamPrecompression": 1.0, "beamType": "|NORMAL", "beamLongBound": 1, "beamShortBound": 1})
-        hy.append({"beamSpring": E("4001000*(0.45+0.55*%s)" % hs), "beamDamp": 100, "beamDeform": 60000, "beamStrength": 160000})
+        # bieleta (varilla de ~15 mm): se dobla con ~12 kN de fuerza en la bieleta (~1,5 kNm de par de
+        # giro en la rueda al golpear un bordillo con el borde del neumatico) y se rompe con ~30 kN
+        hy.append({"beamSpring": E("4001000*(0.45+0.55*%s)" % hs), "beamDamp": 100, "beamDeform": 12000, "beamStrength": 30000})
         lock = spec.STEERING["turns_lock_to_lock"] * 360.0 / 2.0
         rate = 1.6 if assist else 1.1
         hy.append(["fh3l", "fx1l", {"factor": round(fac, 4), "steeringWheelLock": round(lock, 1), "inRate": rate,
@@ -486,28 +501,34 @@ def suspension_rear():
         nt.node(M("rh2l"), Pm(REAR["rh2l"]), nodeWeight=2.0)
         nt.node(M("rh3l"), Pm(REAR["rh3l"]), nodeWeight=1.5)
         nt.node(M("rh4l"), Pm(REAR["rh4l"]), nodeWeight=2.2)    # nodeArm del freno (>= 2 kg)
-        nt.node(M("rh5l"), Pm(REAR["rh5l"]), nodeWeight=1.5)
-        nt.node(M("rh6l"), Pm(REAR["rh6l"]), nodeWeight=1.5)
-        nt.node(M("rq2l"), Pm(REAR["rq2l"]), nodeWeight=1.5, collision=False)
+        nt.node(M("rh5l"), Pm(REAR["rh5l"]), nodeWeight=1.7)
+        nt.node(M("rh6l"), Pm(REAR["rh6l"]), nodeWeight=1.7)
+        nt.node(M("rq2l"), Pm(REAR["rq2l"]), nodeWeight=1.8, collision=False)
         nt.props(group=[g, "wheelhub_R" + tag.upper()])
-        nt.node(M("rw1l"), Pm(REAR["rw1l"]), nodeWeight=3.0)
-        nt.node(M("rw1ll"), Pm(REAR["rw1ll"]), nodeWeight=3.0)
+        nt.node(M("rw1l"), Pm(REAR["rw1l"]), nodeWeight=4.0)
+        nt.node(M("rw1ll"), Pm(REAR["rw1ll"]), nodeWeight=4.0)
         nt.props(group="matrix_strut_R" + tag.upper())
         nt.node(M("rq1l"), Pm(REAR["rq1l"]), nodeWeight=2.5, collision=False)
     nt.end()
 
     hb = C.h("bushing")
     bt = BeamTable(part)
-    bt.comment("mangueta trasera rigida")
-    bt.props(beamSpring=1501000, beamDamp=100, beamDeform="FLT_MAX", beamStrength="FLT_MAX")
-    hub = ["rh1l", "rh2l", "rh3l", "rh4l", "rh5l", "rh6l", "rw1l", "rw1ll", "rq2l"]
+    bt.comment("mangueta trasera: cede con ~75 kN en la rueda, se rompe con ~150 kN")
+    bt.props(beamSpring=1201000, beamDamp=60, beamDeform=50000, beamStrength=100000)
+    hub = ["rh1l", "rh2l", "rh3l", "rh4l", "rh5l", "rh6l", "rw1l", "rw1ll"]
     for sd in (1, -1):
         hs = hub if sd == 1 else [mirror_name(n) for n in hub]
         for i in range(len(hs)):
             for j in range(i + 1, len(hs)):
                 bt.beam(hs[i], hs[j])
+    bt.comment("cuerpo del amortiguador trasero sobre la mangueta")
+    bt.props(beamDeform=18000, beamStrength=45000)
+    for sd in (1, -1):
+        hs = hub if sd == 1 else [mirror_name(n) for n in hub]
+        for n in hs:
+            bt.beam(n, "rq2l" if sd == 1 else "rq2r")
     bt.comment("travesano")
-    bt.props(beamSpring=2501000, beamDamp=150, beamDeform=80000, beamStrength="FLT_MAX")
+    bt.props(beamSpring=2501000, beamDamp=150, beamDeform=35000, beamStrength="FLT_MAX")
     bt.chain(["rx1l", "rx1", "rx1r"])
     bt.chain(["rx2l", "rx2", "rx2r"])
     bt.sym("rx1l", "rx2l")
@@ -517,8 +538,8 @@ def suspension_rear():
     bt.sym("rb1l", "rx2l")
     bt.sym("rb1l", "rx1l")
     bt.sym("rb1l", "rx2")
-    bt.comment("anclajes a la carroceria")
-    bt.props(beamSpring=2001000, beamDamp=150, beamDeform=65000, beamStrength=140000, breakGroup="subframe_R")
+    bt.comment("anclajes a la carroceria: ceden con ~24 kN longitudinales / ~31 kN laterales, se arrancan con ~58-75 kN")
+    bt.props(beamSpring=2001000, beamDamp=150, beamDeform=24000, beamStrength=58000, breakGroup="subframe_R")
     for n in ("rr1l", "rr2l", "fl4l", "fl5l"):
         bt.sym("rx1l", n) if n != "fl5l" else None
     for n in ("rr2l", "fl5l", "rr1l"):
@@ -528,16 +549,18 @@ def suspension_rear():
     for n in ("fl3ll", "fl3l", "sl3ll", "rr1l"):
         bt.sym("rt1l", n)
     bt.props(breakGroup="")
-    bt.comment("bieletas transversales y brazo longitudinal (silentblocks segun estado)")
+    bt.comment("bieletas transversales (chapa): se doblan con ~19 kN laterales en la rueda, se rompen con ~48 kN")
     bt.props(beamSpring=E("2201000*(0.35+0.65*%s)" % hb), beamDamp=E("200*(0.5+0.5*%s)" % hb),
-             beamDeform=50000, beamStrength=120000)
+             beamDeform=8000, beamStrength=20000)
     bt.sym("rh6l", "rx1l")
     bt.beam("rh5l", "rx2l", precompressionRange="$=-$toe_R")
     bt.beam("rh5r", "rx2r", precompressionRange="$=-$toe_R")
+    bt.comment("brazo longitudinal: se dobla con ~21 kN verticales / ~27 kN longitudinales")
+    bt.props(beamDeform=16000, beamStrength=40000)
     bt.sym("rh3l", "rt1l")
     bt.sym("rh1l", "rt1l")
     bt.comment("copela trasera -> paso de rueda interior")
-    bt.props(beamSpring=E("1101000*(0.5+0.5*%s)" % hb), beamDamp=110, beamDeform=50000, beamStrength=120000,
+    bt.props(beamSpring=E("1101000*(0.5+0.5*%s)" % hb), beamDamp=110, beamDeform=10000, beamStrength=24000,
              breakGroup="strutmount_R")
     for n in ("wh1ll", "pq1ll", "wh0ll", "wh2ll", "pc1ll"):
         bt.sym("rq1l", n)

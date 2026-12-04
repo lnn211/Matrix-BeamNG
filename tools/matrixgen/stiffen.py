@@ -86,8 +86,24 @@ def node_stiffness(beams, pos, out=None):
     return out
 
 
+LAST_STOP = ""
+
+# indice de estabilidad por nodo, sqrt((w*dt)^2 + 2*c*dt/m), admisible para una viga nueva. Los
+# modos reales de nodos vecinos acoplados llegan a ~1,4 veces este valor (ver dynamics.py), asi que
+# 1,05 deja los modos de todo el coche por debajo de ~1,5 (limite del integrador: 2)
+STAB_NODE = 1.05
+
+
+def node_index(K, C, m, dt=1.0 / 2000.0):
+    lk = float(np.linalg.eigvalsh(K)[-1]) if K is not None else 0.0
+    lc = float(np.linalg.eigvalsh(C)[-1]) if C is not None else 0.0
+    m = max(m, 1e-3)
+    return math.sqrt(max(lk, 0.0) / m * dt * dt + 2.0 * max(lc, 0.0) / m * dt)
+
+
 def stiffen(ids, pos, mass, beams, k_new, radius, f_target, max_add=200, allow=None, min_len=0.05, nmodes=4,
-            fixed=(), stab_limit=1.35, dt=1.0 / 2000.0, mirror=None, anchors=(), kn0=None):
+            fixed=(), stab_limit=STAB_NODE, dt=1.0 / 2000.0, mirror=None, anchors=(), kn0=None, c_new=0.0, cn0=None,
+            checker=None, tries=80):
     """Anade vigas hasta que el primer modo elastico libre supere f_target (Hz).
 
     ids: nodos de la pieza; pos: id -> np.array; mass: id -> kg; beams: lista (a, b, k).
@@ -123,27 +139,37 @@ def stiffen(ids, pos, mass, beams, k_new, radius, f_target, max_add=200, allow=N
         Kn = {n: Kn[n] for n in ids}
     else:
         Kn = {n: np.array(kn0[n]) if n in kn0 else np.zeros((3, 3)) for n in ids + anchors if n in mass}
+    Cn = {n: np.array(cn0[n]) if cn0 is not None and n in cn0 else np.zeros((3, 3)) for n in Kn}
 
     def trial(group):
-        """Rigidez de los nodos con las vigas `group` anadidas, o None si alguno se vuelve inestable."""
-        out = {}
+        """Rigidez/amortiguacion de los nodos con las vigas `group` anadidas, o None si alguno pasa
+        del indice de estabilidad admisible."""
+        out, outc = {}, {}
         for g in group:
             a, b, _ = cand[g]
-            uu = np.outer(U[g], U[g]) * k_new
+            uu = np.outer(U[g], U[g])
             for q in (a, b):
                 if q in Kn:
-                    out[q] = out.get(q, Kn[q]) + uu
-        for q, K in out.items():
-            lam = float(np.linalg.eigvalsh(K)[-1])
-            if math.sqrt(max(lam, 0.0) / max(mass[q], 1e-3)) * dt > stab_limit:
+                    out[q] = out.get(q, Kn[q]) + uu * k_new
+                    outc[q] = outc.get(q, Cn[q]) + uu * c_new
+        if checker is not None:
+            pairs = [(cand[g][0], cand[g][1], k_new, c_new) for g in group]
+            if checker.index_with(pairs) > checker.limit:
                 return None
-        return out
+            return out, outc
+        for q in out:
+            if node_index(out[q], outc[q], mass[q], dt) > stab_limit:
+                return None
+        return out, outc
     f, V = modes(ids, pos, mass, work, fixed)
     A = np.array([[idx[a], idx[b]] for a, b, _ in cand], int) if cand else np.zeros((0, 2), int)
     U = np.array([(pos[b] - pos[a]) / L for a, b, L in cand]) if cand else np.zeros((0, 3))
     Lc = np.array([L for _, _, L in cand]) if cand else np.zeros(0)
+    global LAST_STOP
+    LAST_STOP = "max_add"
     while len(added) < max_add:
         if len(f) <= r0 or f[r0] >= f_target or not alive.any():
+            LAST_STOP = "objetivo" if len(f) > r0 and f[r0] >= f_target else "sin candidatos"
             break
         # puntuacion: energia que la viga nueva anade a los modos elasticos mas flojos, ponderada
         # por 1/f^2 (un modo casi libre pesa mucho mas que uno ya rigido)
@@ -155,9 +181,11 @@ def stiffen(ids, pos, mass, beams, k_new, radius, f_target, max_add=200, allow=N
         score /= np.maximum(Lc, 0.25)
         score[~alive] = -1.0
         best = None
-        for c in np.argsort(-score)[:80]:
+        tried = 0
+        for c in np.argsort(-score)[:tries]:
             if score[c] <= 1e-18:
                 break
+            tried += 1
             group = [int(c)]
             if mirror:
                 a, b, _ = cand[c]
@@ -170,14 +198,18 @@ def stiffen(ids, pos, mass, beams, k_new, radius, f_target, max_add=200, allow=N
                 best = (group, kt)
                 break
         if best is None:
+            LAST_STOP = "estabilidad (%d candidatos probados)" % tried
             break
-        group, kt = best
+        group, (kt, ct) = best
         Kn.update(kt)
+        Cn.update(ct)
         for g in group:
             a, b, _ = cand[g]
             alive[g] = False
             work.append((a, b, k_new))
             added.append((a, b))
+            if checker is not None:
+                checker.add(a, b, k_new, c_new)
         f, V = modes(ids, pos, mass, work, fixed)
     return added, f[r0:]
 
@@ -254,3 +286,101 @@ def torsion(ids, pos, beams, fixed, left, right, force=1000.0):
     track = abs(pos[left][0] - pos[right][0])
     ang = math.degrees(math.atan((dl - dr) / track))
     return force * track / max(abs(ang), 1e-12)
+
+
+def beam_forces_torsion(ids, pos, beams, fixed, left, right, torque, only=None):
+    """Fuerza axial maxima (N) en las vigas `only` (conjunto de frozenset) con un par de torsion
+    `torque` (Nm) aplicado como fuerzas verticales opuestas en left/right."""
+    idx = {n: i for i, n in enumerate(ids)}
+    K = assemble(ids, pos, beams)
+    N = len(ids)
+    free = np.ones(3 * N, bool)
+    for n in fixed:
+        free[3 * idx[n]:3 * idx[n] + 3] = False
+    track = abs(pos[left][0] - pos[right][0])
+    force = torque / max(track, 1e-6)
+    F = np.zeros(3 * N)
+    F[3 * idx[left] + 2] = force
+    F[3 * idx[right] + 2] = -force
+    x = np.zeros(3 * N)
+    x[free] = np.linalg.solve(K[np.ix_(free, free)] + np.eye(int(free.sum())) * 1e-3, F[free])
+    X = x.reshape(-1, 3)
+    fmax = 0.0
+    for a, b, k in beams:
+        if only is not None and frozenset((a, b)) not in only:
+            continue
+        if a not in idx or b not in idx:
+            continue
+        u = pos[b] - pos[a]
+        L = np.linalg.norm(u)
+        if L < 1e-9:
+            continue
+        f = abs(k * float(np.dot(X[idx[b]] - X[idx[a]], u / L)))
+        fmax = max(fmax, f)
+    return fmax
+
+
+class ClusterCheck:
+    """Comprobacion de estabilidad de una viga nueva con el coche completo: modos propios del grupo
+    de nodos formado por sus extremos y sus vecinos (los vecinos de los vecinos quedan fijos),
+    con rigidez y amortiguacion de todas las vigas. Indice de cada modo: sqrt((w*dt)^2 + 2*c*dt)
+    (2 = limite del integrador). Mucho mas fiel que mirar cada nodo por separado, porque recoge
+    los nodos ligeros que vibran unos contra otros."""
+
+    def __init__(self, pos, mass, beams_kc, limit=1.45, dt=1.0 / 2000.0):
+        self.pos, self.mass, self.limit, self.dt = pos, dict(mass), limit, dt
+        self.adj = {}
+        for a, b, k, c in beams_kc:
+            self.add(a, b, k, c)
+
+    def add(self, a, b, k, c):
+        if a not in self.pos or b not in self.pos or a == b:
+            return
+        self.adj.setdefault(a, []).append((b, k, c))
+        self.adj.setdefault(b, []).append((a, k, c))
+
+    def index_with(self, new):
+        """Indice maximo del grupo con las vigas `new` [(a, b, k, c)] anadidas."""
+        core = set()
+        for a, b, _, _ in new:
+            core |= {a, b}
+        nodes = set(core)
+        for q in core:
+            nodes |= {o for o, _, _ in self.adj.get(q, ())}
+        nodes = [n for n in nodes if n in self.mass]
+        idx = {n: i for i, n in enumerate(nodes)}
+        N = len(nodes)
+        K = np.zeros((3 * N, 3 * N))
+        C = np.zeros((3 * N, 3 * N))
+
+        def put(a, b, k, c):
+            u = self.pos[b] - self.pos[a]
+            L = np.linalg.norm(u)
+            if L < 1e-9:
+                return
+            uu = np.outer(u / L, u / L)
+            ia, ib = idx.get(a), idx.get(b)
+            for M, v in ((K, k), (C, c)):
+                if not v:
+                    continue
+                e = v * uu
+                if ia is not None:
+                    M[3 * ia:3 * ia + 3, 3 * ia:3 * ia + 3] += e
+                if ib is not None:
+                    M[3 * ib:3 * ib + 3, 3 * ib:3 * ib + 3] += e
+                if ia is not None and ib is not None:
+                    M[3 * ia:3 * ia + 3, 3 * ib:3 * ib + 3] -= e
+                    M[3 * ib:3 * ib + 3, 3 * ia:3 * ia + 3] -= e
+        for a in nodes:
+            for b, k, c in self.adj.get(a, ()):
+                # cada viga interna una sola vez; las que salen del grupo, con el otro extremo fijo
+                if b in idx and str(a) > str(b):
+                    continue
+                put(a, b, k, c)
+        for a, b, k, c in new:
+            put(a, b, k, c)
+        m = np.repeat(np.array([max(self.mass[n], 1e-3) for n in nodes]), 3)
+        mi = 1.0 / np.sqrt(m)
+        w2, V = np.linalg.eigh(K * mi[:, None] * mi[None, :])
+        cm = np.maximum(np.einsum("ij,ij->j", V, (C * mi[:, None] * mi[None, :]) @ V), 0.0)
+        return float(np.sqrt(np.maximum(w2, 0) * self.dt ** 2 + 2 * cm * self.dt).max())

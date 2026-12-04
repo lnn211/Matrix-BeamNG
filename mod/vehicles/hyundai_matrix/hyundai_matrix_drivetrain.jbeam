@@ -78,7 +78,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":8001000, "beamDamp":250, "beamDeform":150000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":6001000, "beamDamp":180, "beamDeform":150000, "beamStrength":"FLT_MAX"},
         ["tra1", "e1l"],
         ["tra1", "e2l"],
         ["tra1", "e3l"],
@@ -203,7 +203,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":8001000, "beamDamp":250, "beamDeform":150000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":6001000, "beamDamp":180, "beamDeform":150000, "beamStrength":"FLT_MAX"},
         ["tra1", "e1l"],
         ["tra1", "e2l"],
         ["tra1", "e3l"],
@@ -328,7 +328,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":8001000, "beamDamp":250, "beamDeform":150000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":6001000, "beamDamp":180, "beamDeform":150000, "beamStrength":"FLT_MAX"},
         ["tra1", "e1l"],
         ["tra1", "e2l"],
         ["tra1", "e3l"],
@@ -458,7 +458,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":8001000, "beamDamp":250, "beamDeform":150000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":6001000, "beamDamp":180, "beamDeform":150000, "beamStrength":"FLT_MAX"},
         ["tra1", "e1l"],
         ["tra1", "e2l"],
         ["tra1", "e3l"],
@@ -587,7 +587,7 @@
     "beams": [
         ["id1:", "id2:"],
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
-        {"beamSpring":8001000, "beamDamp":250, "beamDeform":150000, "beamStrength":"FLT_MAX"},
+        {"beamSpring":6001000, "beamDamp":180, "beamDeform":150000, "beamStrength":"FLT_MAX"},
         ["tra1", "e1l"],
         ["tra1", "e2l"],
         ["tra1", "e3l"],

@@ -505,11 +505,14 @@ def exhaust_parts():
                 exhaustAudioGainChange=E("%.1f+5*(1-%s)" % (gain, hx)))
         nt.end()
         bt = BeamTable(p)
-        bt.props(beamSpring=801000, beamDamp=50, beamDeform=E("9000*(0.5+0.5*%s)" % hx), beamStrength="FLT_MAX")
+        # nodos de 0,5-0,6 kg: rigidez y amortiguacion moderadas (los modos del prisma llegaban al
+        # limite de estabilidad del integrador y el escape temblaba en el juego)
+        bt.props(beamSpring=601000, beamDamp=30, beamDeform=E("9000*(0.5+0.5*%s)" % hx), beamStrength="FLT_MAX")
         chain = ["e5"] + [n for n, _ in pts]
         for a, b in zip(chain[:-1], chain[1:]):
             bt.beam(a, b, isExhaust="mainEngine")
         bt.comment("prisma triangular del tubo (nodos auxiliares b y c)")
+        bt.props(beamSpring=401000, beamDamp=20)
         aux = [n + "b" for n, _ in pts[:-1]]
         auc = [n + "c" for n, _ in pts[:-1]]
         main = [n for n, _ in pts[:-1]]
@@ -581,7 +584,7 @@ def _trans_nodes(part, mass, auto):
     nt.node("tra2r", P(-0.22, -0.04, 0.28))
     nt.end()
     bt = BeamTable(part)
-    bt.props(beamSpring=8001000, beamDamp=250, beamDeform=150000, beamStrength="FLT_MAX")
+    bt.props(beamSpring=6001000, beamDamp=180, beamDeform=150000, beamStrength="FLT_MAX")
     for a in ("tra1", "tra3", "tra4", "tra2l"):
         for b in ("e1l", "e2l", "e3l", "e4l"):
             bt.beam(a, b)

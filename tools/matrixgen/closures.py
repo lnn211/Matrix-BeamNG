@@ -99,7 +99,7 @@ def door_part(pos_code, side):
     # ------------------------------------------------------------- vigas
     bt = BeamTable(part)
     bt.comment("estructura de la puerta")
-    bt.props(beamSpring=901000, beamDamp=70, beamDeform=24000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
+    bt.props(beamSpring=601000, beamDamp=40, beamDeform=24000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
     for r in range(3):
         bt.chain([names[(r, c)] for c in range(3)])
         bt.chain([names[("i", r, c)] for c in range(3)])
@@ -122,11 +122,11 @@ def door_part(pos_code, side):
             if r < 2:
                 bt.beam(names[(r, c)], names[("i", r + 1, c)])
     bt.comment("barra antiintrusion (mas rigida)")
-    bt.props(beamSpring=1501000, beamDamp=100, beamDeform=55000)
+    bt.props(beamSpring=1101000, beamDamp=60, beamDeform=55000)
     bt.beam(names[(1, 0)], names[(1, 2)])
     bt.beam(names[("i", 1, 0)], names[("i", 1, 2)])
     bt.comment("marco de ventanilla")
-    bt.props(beamSpring=701000, beamDamp=60, beamDeform=9000)
+    bt.props(beamSpring=501000, beamDamp=35, beamDeform=9000)
     bt.chain([names[(2, 0)]] + top + [names[(2, 2)]])
     bt.beam(top[0], names[("i", 2, 0)])
     bt.beam(top[-1], names[("i", 2, 2)])
@@ -138,21 +138,21 @@ def door_part(pos_code, side):
     bt.beam(top[1], names[(2, 0)])
     bt.beam(top[1], names[(2, 2)])
     bt.comment("bisagras: union rigida a la puerta")
-    bt.props(beamSpring=901000, beamDamp=80, beamDeform=40000, beamStrength="FLT_MAX")
+    bt.props(beamSpring=701000, beamDamp=45, beamDeform=40000, beamStrength="FLT_MAX")
     for h, r in zip(hinges, (0, 1)):
         for n in (names[(r, 0)], names[(r + 1, 0)], names[("i", r, 0)], names[("i", r + 1, 0)], names[(r, 1)]):
             bt.beam(h, n)
     bt.beam(hinges[0], hinges[1])
     bt.comment("bisagras: anclaje al monocasco (se rompen con impactos muy fuertes)")
     hb = base["hinge"]
-    bt.props(beamSpring=1501000, beamDamp=100, beamDeform=60000, beamStrength=95000,
+    bt.props(beamSpring=1101000, beamDamp=60, beamDeform=60000, beamStrength=95000,
              breakGroup="door_%s_hinge" % code)
     for h, bodyn in zip(hinges, hb):
         for b in bodyn:
             bt.beam(h, b if side == "L" else mirror_name(b))
     bt.comment("cierre (cerradura): se suelta en choques")
     lt = base["latch"]
-    bt.props(beamSpring=1201000, beamDamp=90, beamDeform=20000, beamStrength=26000,
+    bt.props(beamSpring=901000, beamDamp=50, beamDeform=20000, beamStrength=26000,
              breakGroup="door_%s_latch" % code)
     L = (lambda n: n if side == "L" else mirror_name(n))
     bt.beam(names[(1, 2)], L(lt[0]))
@@ -162,7 +162,7 @@ def door_part(pos_code, side):
     bt.beam(names[("i", 0, 2)], L(lt[2]))
     bt.props(breakGroup="")
     bt.comment("topes de puerta (impiden que se meta en el habitaculo)")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=601000, beamDamp=60, beamDeform=30000,
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=401000, beamDamp=30, beamDeform=30000,
              beamStrength=110000, beamPrecompression=1.0)
     bt.beam(names[("i", 1, 2)], L(lt[1]))
     bt.beam(names[("i", 0, 0)], L(hb[0][1]))
@@ -224,7 +224,7 @@ def hood_part():
         return [names[(r, 2, -1)], names[(r, 1, -1)], names[(r, 0, 1)], names[(r, 1, 1)], names[(r, 2, 1)]]
 
     bt = BeamTable(part)
-    bt.props(beamSpring=601000, beamDamp=60, beamDeform=12000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
+    bt.props(beamSpring=401000, beamDamp=30, beamDeform=12000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
     for r in range(3):
         bt.chain(row(r))
     for c in range(5):
@@ -235,11 +235,11 @@ def hood_part():
             bt.beam(a[c], b[c + 1])
             bt.beam(a[c + 1], b[c])
     bt.comment("rigidizadores del refuerzo interior")
-    bt.props(beamSpring=401000, beamDamp=40, beamDeform=9000)
+    bt.props(beamSpring=301000, beamDamp=20, beamDeform=6000)
     bt.beam(row(0)[0], row(2)[4])
     bt.beam(row(0)[4], row(2)[0])
     bt.comment("bisagras")
-    bt.props(beamSpring=1201000, beamDamp=90, beamDeform=30000, beamStrength=60000, breakGroup="hood_hinge")
+    bt.props(beamSpring=901000, beamDamp=50, beamDeform=30000, beamStrength=60000, breakGroup="hood_hinge")
     for sd, h in ((1, "hdhl"), (-1, "hdhr")):
         L = (lambda n: n if sd == 1 else mirror_name(n))
         bt.beam(h, names[(2, 2, sd)])
@@ -251,7 +251,7 @@ def hood_part():
         bt.beam(h, L("stl"))
     bt.props(breakGroup="")
     bt.comment("apoyos de goma sobre los faldones y largueros (solo compresion, casi verticales)")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=301000, beamDamp=40, beamDeform=20000,
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=251000, beamDamp=20, beamDeform=20000,
              beamStrength=60000)
     for sd in (1, -1):
         L = (lambda n: n if sd == 1 else mirror_name(n))
@@ -272,7 +272,7 @@ def hood_part():
 
     latch = Part("matrix_hood_latch", "matrix_hood_latch", "Cierre del capo", value=40)
     bl = BeamTable(latch)
-    bl.props(beamSpring=1001000, beamDamp=80, beamDeform=15000, beamStrength=14000, breakGroup="hood_latch",
+    bl.props(beamSpring=801000, beamDamp=45, beamDeform=15000, beamStrength=14000, breakGroup="hood_latch",
              optional=True)
     bl.beam("hd0", "rs1")
     bl.beam("hd01l", "rs1l")
@@ -344,7 +344,7 @@ def tailgate_part():
         return [names[("i", r, 2, -1)], names[("i", r, 1, -1)], names[("i", r, 0, 1)], names[("i", r, 1, 1)], names[("i", r, 2, 1)]]
 
     bt = BeamTable(part)
-    bt.props(beamSpring=801000, beamDamp=70, beamDeform=18000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
+    bt.props(beamSpring=601000, beamDamp=40, beamDeform=18000, beamStrength="FLT_MAX", deformLimitExpansion=1.2)
     for r in range(4):
         bt.chain(row(r))
     for c in range(5):
@@ -365,7 +365,7 @@ def tailgate_part():
         bt.beam(irow(2)[c], irow(3)[c])
         bt.beam(row(1)[c], irow(2)[c])
     bt.comment("bisagras")
-    bt.props(beamSpring=1501000, beamDamp=100, beamDeform=40000, beamStrength=80000, breakGroup="tailgate_hinge")
+    bt.props(beamSpring=1001000, beamDamp=55, beamDeform=40000, beamStrength=80000, breakGroup="tailgate_hinge")
     for sd, h in ((1, "tghl"), (-1, "tghr")):
         L = (lambda n: n if sd == 1 else mirror_name(n))
         bt.beam(h, names[(0, 1, sd)])
@@ -377,7 +377,7 @@ def tailgate_part():
         bt.beam(h, "rf5")
         bt.beam(h, L("rf4l"))
     bt.comment("cerradura inferior")
-    bt.props(beamSpring=1201000, beamDamp=90, beamDeform=20000, beamStrength=24000, breakGroup="tailgate_latch")
+    bt.props(beamSpring=901000, beamDamp=50, beamDeform=20000, beamStrength=24000, breakGroup="tailgate_latch")
     bt.beam(names[(3, 0, 1)], "re1")
     bt.beam(names[("i", 3, 0, 1)], "re1")
     bt.beam(names[(3, 1, 1)], "re1l")
@@ -389,7 +389,7 @@ def tailgate_part():
     bt.beam(names[(3, 1, -1)], "wh2rr")
     bt.props(breakGroup="")
     bt.comment("topes de goma en el sentido de cierre (solo compresion)")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=401000, beamDamp=40, beamDeform=20000, beamStrength=60000)
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=301000, beamDamp=25, beamDeform=20000, beamStrength=60000)
     for sd in (1, -1):
         L = (lambda n: n if sd == 1 else mirror_name(n))
         bt.beam(names[(2, 2, sd)], L("pd2ll"))
@@ -435,7 +435,7 @@ def fender_part(side):
 
     L = (lambda n: n if side == "L" else mirror_name(n))
     bt = BeamTable(part)
-    bt.props(beamSpring=351000, beamDamp=40, beamDeform=6500, beamStrength="FLT_MAX", deformLimitExpansion=1.25)
+    bt.props(beamSpring=281000, beamDamp=18, beamDeform=6500, beamStrength="FLT_MAX", deformLimitExpansion=1.25)
     bt.chain([names[(0, c)] for c in range(4)])
     bt.chain([names[(1, c)] for c in range(4)])
     for c in range(4):
@@ -448,7 +448,7 @@ def fender_part(side):
     bt.beam(names[(1, 3)], "%sb1" % lo)
     bt.beam(names[(0, 3)], "%sb1" % lo)
     bt.comment("tornillos de fijacion al monocasco")
-    bt.props(beamSpring=601000, beamDamp=50, beamDeform=9000, beamStrength=12000, breakGroup="fender_%s" % code)
+    bt.props(beamSpring=451000, beamDamp=30, beamDeform=9000, beamStrength=12000, breakGroup="fender_%s" % code)
     for c, bodyn in ((0, ["ap0l", "rs1l"]), (1, ["ap1l"]), (2, ["ap2l", "stl"]), (3, ["pa2ll", "bh3ll"])):
         for b in bodyn:
             bt.beam(names[(0, c)], L(b))
@@ -459,7 +459,7 @@ def fender_part(side):
     bt.beam(names[(1, 0)], L("fu0l"))
     bt.props(breakGroup="")
     bt.comment("apoyos del paso de rueda interior (solo compresion)")
-    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=201000, beamDamp=30, beamDeform=9000, beamStrength=40000)
+    bt.props(beamType="|SUPPORT", beamLongBound=2.0, beamSpring=151000, beamDamp=15, beamDeform=9000, beamStrength=40000)
     bt.beam(names[(1, 1)], L("fu1l"))
     bt.beam(names[(1, 2)], L("fu2l"))
     bt.beam(names[(1, 1)], L("ap1l"))

@@ -20,10 +20,11 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from matrixgen import vehicle, validate, spec, configs  # noqa: E402
 from matrixgen import bodymesh, mechmesh, intmesh, materials, dae, exterior  # noqa: E402
-from matrixgen import flexcheck, stability, meshcheck  # noqa: E402
+from matrixgen import flexcheck, meshcheck, dynamics, crashtest  # noqa: E402
 
-# indices de estabilidad (ver stability.py): >2 diverge seguro; se exige margen
-STAB_ERR, STAB_WARN = 2.0, 1.5
+# indice de estabilidad de los modos de todo el coche (ver dynamics.py): 2 = limite del integrador
+# de BeamNG; por encima de ~1,8 las piezas tiemblan; se exige margen
+STAB_ERR, STAB_WARN = 1.8, 1.55
 
 DAE_FILES = [("hyundai_matrix_body.dae", bodymesh), ("hyundai_matrix_mechanical.dae", mechmesh),
              ("hyundai_matrix_interior.dae", intmesh)]
@@ -164,38 +165,40 @@ def main():
         cfgs.append(d)
     stats_by_config = {}
     worst_nodes = {}
+    stab_max = {}
+    crash_lines = []
     for c in cfgs:
         stats, order, variables = validate.validate_config(parts, c, rep, mesh_names)
         tag = os.path.basename(c["__file"])
         validate.check_powertrain(parts, order, rep, tag)
         flexcheck.check(parts, order, variables, validate.resolve, rep, tag)
         _, nodes = validate.check_assembly(parts, order, variables, validate.Report(), tag)
-        mats = {}
-        res = stability.analyze(parts, order, variables, nodes, validate.resolve, rep, mats=mats)
-        # estructura que BeamNG genera en cada rueda (buje + neumatico), sumada a los nodos del eje
-        for w in stability.wheel_report(parts, order, variables, nodes, validate.resolve, rep, base=mats):
-            v = max(w["stiff"], w["damp"])
-            if v > STAB_WARN:
-                (rep.err if v > STAB_ERR else rep.warn)(
-                    "%s: rueda %s, nodos de %s (%.3f kg) estabilidad w*dt=%.2f c*dt/m=%.2f (oficial ~1,4)" % (
-                        tag, w["wheel"], w["kind"], w["mass"], w["stiff"], w["damp"]))
-        for e in res:
-            rest = max(e["stiff"], e["damp"])
-            lim = max(e["stiff_lim"], e["damp_lim"])
-            if rest > STAB_WARN or lim > STAB_ERR:
-                k = e["node"]
-                if k not in worst_nodes or rest > worst_nodes[k][1]:
-                    worst_nodes[k] = (tag, rest, lim, e)
+        # modos propios de todo el coche (con los anillos de las ruedas y los topes de los
+        # amortiguadores apoyados): detecta tambien nodos ligeros que vibran unos contra otros
+        system = dynamics.build(parts, order, variables, nodes, validate.resolve, rep, limits=True)
+        modes, smax, _ = dynamics.modal_stability(system, threshold=STAB_WARN, top=300)
+        for md in dynamics.worst_by_part(modes):
+            key = md["nodes"][0][1]
+            if key not in worst_nodes or md["index"] > worst_nodes[key][1]:
+                worst_nodes[key] = (tag, md["index"], md)
+        stab_max[tag] = smax
+        if c["__file"] == "(por defecto)":
+            crash_lines, crash_warns = crashtest.suite(parts, order, variables, nodes, validate.resolve, rep)
+            for w in crash_warns:
+                rep.warn("(por defecto): " + w)
         stats_by_config[os.path.splitext(os.path.basename(c["__file"]))[0]] = stats
         print("%-40s piezas=%3d nodos=%4d vigas=%5d tri=%4d masa=%7.1f kg (ruedas %5.1f, combustible %4.1f L) "
               "eje del.=%4.1f %%  cdg=(%.3f, %.3f, %.3f)" % (
                   os.path.basename(c["__file"]), stats["parts"], stats["nodes"], stats["beams"], stats["triangles"],
                   stats["mass_total"], stats["mass_wheels"], stats["fuel_l"], stats["front_share"] * 100, *stats["cog"]))
     configs.write_all(VDIR, stats_by_config)
-    for k, (tag, rest, lim, e) in sorted(worst_nodes.items(), key=lambda t: -t[1][1]):
-        msg = "%s: nodo %s (%s, %.2f kg) estabilidad w*dt=%.2f c*dt/m=%.2f (con topes %.2f/%.2f)" % (
-            tag, k, e["part"], e["mass"], e["stiff"], e["damp"], e["stiff_lim"], e["damp_lim"])
-        (rep.err if rest > STAB_ERR else rep.warn)(msg)
+    for line in crash_lines:
+        print(line)
+    print("Estabilidad (indice maximo de los modos, limite 2): %s" % ", ".join(
+        "%s %.2f" % (os.path.splitext(t)[0], v) for t, v in sorted(stab_max.items())))
+    for key, (tag, idx, md) in sorted(worst_nodes.items(), key=lambda t: -t[1][1]):
+        msg = "%s: %s vibra al limite: %s" % (tag, key, dynamics.describe(md))
+        (rep.err if idx > STAB_ERR else rep.warn)(msg)
     for w in rep.warnings[:60]:
         print("AVISO:", w)
     if len(rep.warnings) > 60:

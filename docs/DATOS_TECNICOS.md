@@ -95,6 +95,20 @@ F4A42 220 Nm (la caja se daña por encima, p. ej. con la reprogramación).
 | Neumáticos | 185/65 R14, 195/60 R15, 195/55 R15, 205/55 R15; 210-217 kPa | [MT 4.2][KM] |
 | Llantas | 5,5Jx14 acero, 5,5Jx15 y 6Jx15 aleación, 4×114,3 | [MT][KM] |
 
+Comprobación del modelo (`build.py` / `dynamics.py`, a partir de los nodos): eje de
+dirección McPherson (rótula inferior → copela) con avance 2,8°, KPI 12,3° y radio de
+pivotamiento +2 mm, frente a 2°47', 12°12' y -1,4 mm del manual [MT 4.2].
+
+## Resistencia estructural (choques y suspensión)
+
+| Dato | Valor del mod | Referencia |
+|---|---|---|
+| Energía de un choque frontal a 56 km/h | 159 kJ (1305 kg) | aplastamiento típico de un compacto de la época: 0,55-0,65 m, fuerza media ~250 kN [E] (ensayos NCAP a 56 km/h contra barrera rígida) |
+| Aplastamiento de puerta | 11 / 28 kN a 15 / 30 cm, pico 125 kN | FMVSS 214 (ensayo estático, cilindro de 305 mm): mínimos 10 / 15,6 / 31 kN |
+| Aplastamiento de techo | 4,7 veces el peso en 127 mm | FMVSS 216 anterior a 2009: mínimo 1,5 veces; coches de 2001-2006: ~2,5-4 [E] |
+| Suspensión: carga en la rueda que dobla la primera pieza | 17-30 kN delante, 19-24 kN detrás | [E] diseño a abuso (bache, bordillo) de 3-5 g con margen; trapecios, bieletas y columnas se doblan en golpes de bordillo, como en el coche real |
+| Refuerzos de rigidez de la carrocería | ceden con 4 kN | tutorial oficial de BeamNG: *rigidifier* con `beamDeform` 5000 [BNG] |
+
 ## Interior y cotas del habitáculo
 
 Cuadro de instrumentos en posición **central** sobre el salpicadero (velocímetro,

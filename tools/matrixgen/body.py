@@ -23,6 +23,16 @@ FLOOR_Y = [0.40, 0.95, 1.49, 2.00, 2.41, 2.80, 3.12]
 SILL_STATIONS = [0, 1, 2, 3, 4]
 
 
+# beamDeform (N) de los grupos de vigas que deciden como se deforma el coche en un choque
+# (calibrados con crashtest.py, ver docs/ARQUITECTURA.md)
+DEFORM = {
+    "pillar_A": 30000, "pillar_B": 10000, "pillar_C": 16000, "quarter": 20000,
+    "roof": 9000, "roof_rail": 22000,
+    "front_rail": 40000, "rear_rail": 30000, "cabin_brace": 6000,
+    "floor": 95000, "floor_cross": 70000, "trunk_floor": 15000,
+}
+
+
 def surf(y, z, side=1, inset=0.0):
     """Punto en la piel lateral a altura z (opcionalmente desplazado hacia dentro)."""
     p = G.side_point_z(y, z, side)
@@ -167,13 +177,17 @@ def build(part, w):
                  deformLimitExpansion=limit)
 
     bt.comment("--- suelo: largueros longitudinales ---")
-    props(1801000, 160, 95000, rusty=True)
+    props(1801000, 105, DEFORM["floor"], rusty=True)
     for side in ("l",):
-        bt.sym_chain(["fl%d%s" % (k, side) for k in range(7)])
+        bt.sym_chain(["fl%d%s" % (k, side) for k in range(5)])
         bt.sym_chain(["fl%d%s%s" % (k, side, side) for k in range(5)])
-    bt.chain(["fl%d" % k for k in range(7)])
+    bt.chain(["fl%d" % k for k in range(5)])
+    bt.comment("suelo del maletero (detras del eje trasero): zona de deformacion trasera")
+    props(1801000, 105, DEFORM["trunk_floor"], rusty=True)
+    bt.sym_chain(["fl%dl" % k for k in range(4, 7)])
+    bt.chain(["fl%d" % k for k in range(4, 7)])
     bt.comment("estribos")
-    props(2201000, 180, 140000, rusty=True)
+    props(2201000, 115, 140000, rusty=True)
     bt.sym_chain(["sl%dll" % k for k in range(5)])
     for k in range(5):
         S("sl%dll" % k, "fl%dll" % k)
@@ -182,26 +196,35 @@ def build(part, w):
         S("sl%dll" % k, "fl%dll" % (k + 1))
         S("sl%dll" % (k + 1), "fl%dll" % k)
     bt.comment("suelo: travesanos y diagonales")
-    props(1501000, 140, 70000, rusty=True)
+    props(1501000, 90, DEFORM["floor_cross"], rusty=True)
     for k in range(7):
+        if k == 5:
+            props(1501000, 90, DEFORM["trunk_floor"], rusty=True)
         row = ["fl%dl" % k, "fl%d" % k, "fl%dr" % k]
         bt.chain(row)
         if k <= 4:
             S("fl%dll" % k, "fl%dl" % k)
+    props(1501000, 90, DEFORM["floor_cross"], rusty=True)
     for k in range(6):
+        if k == 4:
+            props(1501000, 90, DEFORM["trunk_floor"], rusty=True)
         S("fl%dl" % k, "fl%d" % (k + 1))
         S("fl%d" % k, "fl%dl" % (k + 1))
         if k <= 3:
             S("fl%dll" % k, "fl%dl" % (k + 1))
             S("fl%dl" % k, "fl%dll" % (k + 1))
+    props(1501000, 90, DEFORM["trunk_floor"], rusty=True)
     # transicion estribo -> trasera
     S("fl4ll", "fl5l")
     S("sl4ll", "fl5l")
     S("fl4ll", "wh0ll")
     S("sl4ll", "wh0ll")
 
+    # resistencias (beamDeform) calibradas con crashtest.py: choque frontal y trasero contra muro,
+    # aplastamiento de puerta (FMVSS 214) y de techo (FMVSS 216). Con 150 kN por viga los pilares
+    # hacian el techo ~6 veces mas resistente que el de un coche de 2006 (indeformable al volcar).
     bt.comment("--- pilar A / bisagras ---")
-    props(2401000, 180, 150000)
+    props(2401000, 115, DEFORM["pillar_A"])
     S("sl0ll", "pa1ll")
     S("pa1ll", "pa2ll")
     S("pa2ll", "pa3ll")
@@ -216,6 +239,7 @@ def build(part, w):
     S("pa3ll", "bh3l")
     S("pa3ll", "rf0l")
     bt.comment("--- pilar B ---")
+    props(2401000, 115, DEFORM["pillar_B"])
     S("sl2ll", "pb1ll")
     S("pb1ll", "pb2ll")
     S("pb2ll", "rf2ll")
@@ -226,6 +250,7 @@ def build(part, w):
     S("pb1ll", "sl1ll")
     S("pb1ll", "sl3ll")
     bt.comment("--- pilar C ---")
+    props(2401000, 115, DEFORM["pillar_C"])
     S("sl4ll", "pc1ll")
     S("pc1ll", "pc2ll")
     S("pc2ll", "rf4ll")
@@ -237,6 +262,7 @@ def build(part, w):
     S("pc2ll", "pq1ll")
     S("pc1ll", "pq1ll")
     bt.comment("--- aleta trasera / pilar D ---")
+    props(2401000, 115, DEFORM["quarter"])
     S("pq1ll", "pd2ll")
     S("pq1ll", "pd1ll")
     S("pq1ll", "wh1ll")
@@ -266,7 +292,7 @@ def build(part, w):
     S("wh2ll", "fl6l")
 
     bt.comment("--- techo ---")
-    props(1401000, 120, 45000)
+    props(1401000, 80, DEFORM["roof"])
     bt.sym_chain(["rf%dl" % k for k in range(6)])
     bt.chain(["rf%d" % k for k in range(6)])
     for k in range(6):
@@ -277,11 +303,11 @@ def build(part, w):
         S("rf%dl" % k, "rf%d" % (k + 1))
         S("rf%d" % k, "rf%dl" % (k + 1))
     bt.comment("arco de techo reforzado (largueros laterales)")
-    props(2001000, 160, 120000)
+    props(2001000, 105, DEFORM["roof_rail"])
     bt.sym_chain(["rf0ll", "rf1ll", "rf2ll", "rf3ll", "rf4ll", "rf5ll"])
 
     bt.comment("--- torpedo / caja de aguas ---")
-    props(1801000, 150, 90000)
+    props(1801000, 100, 90000)
     bt.chain(["bh1l", "bh1", "bh1r"])
     bt.chain(["bh2l", "bh2", "bh2r"])
     bt.chain(["bh3ll", "bh3l", "bh3", "bh3r", "bh3rr"])
@@ -303,7 +329,7 @@ def build(part, w):
     bt.beam("bh3", "rf0")
     S("bh3ll", "rf0ll")
     bt.comment("--- largueros delanteros (zona de deformacion programada) ---")
-    props(2001000, 170, 72000, limit=1.1)
+    props(2001000, 110, DEFORM["front_rail"], limit=1.1)
     for side in ("l",):
         bt.sym_chain(["fr0l", "fr1l", "fr2l", "fr3l"])
         bt.sym_chain(["fu0l", "fu1l", "fu2l", "fu3l"])
@@ -313,7 +339,7 @@ def build(part, w):
             S("fr%dl" % k, "fu%dl" % (k + 1))
             S("fu%dl" % k, "fr%dl" % (k + 1))
     bt.comment("union larguero -> suelo/torpedo (mas rigida)")
-    props(2601000, 200, 160000)
+    props(2601000, 130, 160000)
     S("fr3l", "fl0l")
     S("fr3l", "bh1l")
     S("fu3l", "bh2l")
@@ -323,7 +349,7 @@ def build(part, w):
     S("fr3l", "fl0ll")
     S("fu3l", "fl0l")
     bt.comment("faldones y torretas")
-    props(1601000, 140, 60000)
+    props(1601000, 90, 60000)
     bt.sym_chain(["ap0l", "ap1l", "ap2l", "pa2ll"])
     S("ap2l", "bh3ll")
     S("ap2l", "pa1ll")
@@ -344,7 +370,7 @@ def build(part, w):
     S("stl", "bh3l")
     S("stl", "bh3ll")
     bt.comment("travesano del radiador")
-    props(1201000, 110, 38000)
+    props(1201000, 70, 38000)
     bt.chain(["rs1l", "rs1", "rs1r"])
     bt.chain(["rs2l", "rs2", "rs2r"])
     S("rs1l", "rs2l")
@@ -358,7 +384,7 @@ def build(part, w):
     bt.beam("rs1", "rs2")
 
     bt.comment("--- trasera: largueros, panel trasero ---")
-    props(1801000, 160, 85000, rusty=True)
+    props(1801000, 105, DEFORM["rear_rail"], rusty=True)
     bt.sym_chain(["fl3l", "rr1l", "rr2l", "rr3l"])
     S("rr1l", "fl4l")
     S("rr1l", "fl4ll")
@@ -374,7 +400,7 @@ def build(part, w):
     S("rr3l", "fl6")
 
     bt.comment("--- rigidizadores transversales (torsion del habitaculo) ---")
-    props(1201000, 100, 60000)
+    props(1201000, 65, DEFORM["cabin_brace"])
     bt.beam("pb2ll", "pb2rr")
     bt.beam("pb1ll", "rf2rr")
     bt.beam("pb1rr", "rf2ll")

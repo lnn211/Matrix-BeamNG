@@ -27,6 +27,8 @@ spec.py (datos reales) ──► módulos de piezas ──► .jbeam + .pc + inf
 | `condition.py` | Modelo de estado/desgaste (variables y expresiones de salud por componente). |
 | `vehicle.py` | Pieza principal, ranuras de primer nivel, refNodes, cámaras, controladores, flexbodies del monocasco. |
 | `stiffen.py`, `rigidify.py` | Análisis modal de la celosía y rigidización automática de carrocería y paneles (ver §6). |
+| `dynamics.py` | Matrices de masa, rigidez y amortiguación de todo el coche (con las ruedas que genera BeamNG): estabilidad de los modos y cargas estáticas. |
+| `crashtest.py` | Ensayos virtuales: resistencia de la suspensión y choques frontal, descentrado, trasero, puerta (FMVSS 214) y techo (FMVSS 216). |
 | `configs.py` | 12 configuraciones `.pc`, pinturas e `info*.json`. |
 | `bodymesh.py`, `mechmesh.py`, `intmesh.py` | Mallas proxy de carrocería, mecánica e interior. |
 | `materials.py`, `dae.py` | Materiales PBR v1.5 y exportador COLLADA. |
@@ -166,11 +168,17 @@ que falten.
   BeamNG (nodo de referencia, eje X y eje Y) para cada vértice de cada malla, con los
   nodos de ruedas aproximados. El umbral de ángulo está calibrado con el log real de
   BeamNG 0.40.3 (rechazó mallas con ≤ 22,9°, aceptó todas las de ≥ 35,8°; se exige 35°);
-- **estabilidad numérica** (`stability.py`): para cada nodo, rigidez y amortiguación
-  direccionales de todas sus vigas, hydros, slidenodes y barras frente a su masa con
-  el paso de 2000 Hz. Error por encima de 2 (diverge), aviso por encima de 1,5. Incluye la
-  estructura que BeamNG genera en cada rueda (anillos de buje y neumático) sumada a los
-  nodos del eje; como referencia, el ejemplo oficial de rueda da ~1,4.
+- **estabilidad numérica** (`dynamics.py`): modos propios de **todo el coche** (todas las
+  vigas, hydros, barras de torsión y slidenodes, más los anillos de buje y neumático que
+  BeamNG genera en cada rueda, con los topes de los amortiguadores apoyados). Con el
+  integrador explícito de BeamNG (Euler simpléctico, 2000 Hz) un modo de frecuencia ω y
+  amortiguación modal c es estable si (ω·dt)² + 2·c·dt ≤ 4; el validador calcula para cada
+  modo el índice S = √((ω·dt)² + 2·c·dt) (2 = límite) y señala nodos y vigas de los modos
+  peligrosos. Aviso por encima de 1,55 y error por encima de 1,8 (en la quinta prueba las
+  piezas que temblaban en el juego estaban entre 1,8 y 2,06). La amortiguación filtrada
+  (`dampCutoffHz`) cuenta solo con su parte disipativa. La versión anterior miraba cada nodo
+  por separado y no veía dos nodos ligeros unidos por una viga rígida, que vibran uno contra
+  otro hasta √2 veces más rápido.
 
 ### Rigidez estructural (`stiffen.py` + `rigidify.py`)
 
@@ -184,7 +192,8 @@ tela. La cuarta prueba en BeamNG mostró justo eso, así que el generador ahora:
   `optional` se incluyen);
 - añade, una a una, las vigas que más rigidez aportan a los modos más flojos (cociente de
   Rayleigh) hasta un objetivo, **por parejas simétricas** (izquierda/derecha iguales) y
-  solo si los dos nodos siguen siendo estables a 2000 Hz;
+  solo si los modos del grupo de nodos vecinos (con todas sus vigas, del coche completo)
+  siguen por debajo de un índice de estabilidad de 1,35-1,40;
 - en las piezas de una sola capa (capó, portón, aletas, paragolpes) crea antes una capa
   interior de nodos (el bastidor interior de la pieza real), conservando la masa de la
   pieza: la piel se aligera lo que pesan los nodos nuevos, salvo los nodos de bisagras,
@@ -193,8 +202,43 @@ tela. La cuarta prueba en BeamNG mostró justo eso, así que el generador ahora:
   vecinas; copian rigidez, resistencia y grupo de rotura de los existentes, así que la
   pieza se suelta en un golpe igual que antes.
 
-Resultado (se imprime en cada `build.py`): rigidez a torsión de la carrocería de 88 a
-~12.700 Nm/grado (un compacto real: 10.000-25.000) y primer modo libre de 28 Hz; capó,
-portón, aletas y paragolpes montados de 0-10 Hz a 17-25 Hz; espejos de 6,6 a 26 Hz;
-puertas 11-12 Hz (marco de la ventanilla). Las vigas nuevas se escriben al final de cada
-pieza con un comentario que indica de dónde salen.
+Los refuerzos solo deben dar rigidez en marcha: ceden (`beamDeform`) con 4 kN, unas cuatro
+veces la fuerza máxima que les llega con 5 kNm de torsión (una rueda subida a un bordillo),
+como los *rigidifier* del tutorial oficial (5 kN). Con 60 kN cada uno, la versión de la
+cuarta prueba hacía el coche indeformable en un choque.
+
+Resultado (se imprime en cada `build.py`; la carrocería se guarda en
+`tools/.rigidify_cache.pkl` para no recalcularla): rigidez a torsión de 88 a ~11.400
+Nm/grado (un compacto real: 10.000-25.000) y primer modo libre de 21 Hz; capó, portón, aletas
+y paragolpes montados de 0-10 Hz a 14-21 Hz; espejos de 6,6 a 26 Hz; puertas 8,6-10 Hz (marco
+de la ventanilla). Las vigas nuevas se escriben al final de cada pieza con un comentario que
+indica de dónde salen.
+
+### Ensayos virtuales de resistencia (`crashtest.py`)
+
+`build.py` ensaya la configuración por defecto sin abrir el juego y avisa si algo sale de
+su rango:
+
+- **Suspensión**: cargas estáticas en el centro de cada rueda con el monocasco fijo
+  (`dynamics.load_case`), y la carga a la que cede (`beamDeform`) o se rompe
+  (`beamStrength`) la primera pieza. Delantera: cede con 17 kN longitudinales (trapecio),
+  27 kN verticales (columna McPherson) y 30 kN laterales; la bieleta se dobla con 1,5 kNm de
+  par de giro. Trasera: 19 kN laterales (bieletas), 21 kN verticales y 24 kN longitudinales
+  (brazo y su soporte). Se rompen con 2,5 veces esas cargas. Antes cedían con 57-106 kN
+  (mangueta y columna eran indeformables) y la suspensión no se doblaba en ningún choque.
+- **Choques**: integración explícita como la de BeamNG (2000 Hz, plasticidad perfecta por
+  encima de `beamDeform`, rotura por `beamStrength` y sus `breakGroup`) contra un muro que
+  avanza a 1 m/s. No incluye las colisiones del coche consigo mismo (el material apilado
+  que en el juego endurece el final del aplastamiento). Resultados actuales y referencia:
+
+| Ensayo | Resultado | Referencia |
+|---|---|---|
+| Frontal contra muro | 208 kN de media (15-60 cm), pico 338 kN | compacto de 1300 kg a 56 km/h: ~250 kN de media, pico 300-500 kN |
+| Descentrado 50 % | 134 kN, pico 168 kN | 90-260 kN |
+| Trasero contra muro | 197 kN, pico 346 kN | 150-320 kN |
+| Puerta (FMVSS 214, cilindro de 305 mm) | 11 / 28 kN (15 / 30 cm), pico 125 kN | mínimos 10 / 15,6 / 31 kN |
+| Techo (FMVSS 216, placa a 25°/5°) | 60 kN en 127 mm = 4,7 veces el peso | mínimo 1,5; coches de 2006: ~2,5-4 |
+
+La versión de la cuarta prueba llegaba a 1.100 kN en el frontal y 680 kN en el trasero
+(unas cuatro veces un coche real). Las resistencias de cada zona de la carrocería están en
+`body.DEFORM` y las de la suspensión en los comentarios de `suspension.py`.

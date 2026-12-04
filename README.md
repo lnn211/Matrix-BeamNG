@@ -96,8 +96,9 @@ python3 tools/build.py --no-art   # conserva .dae y materiales existentes (model
 
 El proceso equilibra la masa del monocasco para clavar el peso y el reparto reales,
 escribe 12 configuraciones y valida cada una (sintaxis, ranuras, nodos, vigas,
-grupos, mallas, materiales, variables y expresiones). Debe terminar con
-`Errores: 0  Avisos: 0`.
+grupos, mallas, materiales, variables, expresiones y estabilidad de todos los modos de
+vibración); además ensaya la suspensión y la carrocería con choques virtuales. Debe
+terminar con `Errores: 0  Avisos: 0`.
 
 ## Estructura del repositorio
 
@@ -135,14 +136,23 @@ docs/                             documentación técnica e imágenes
   mostró una chapa "de tela": la carrocería tenía 88 Nm/grado de rigidez a torsión (un coche
   real tiene más de 10.000) y el capó, el portón, las aletas y los paragolpes eran de una
   sola capa sin refuerzos; además el cierre del capó no lo sujetaba en vertical y el del
-  portón no lo sujetaba hacia fuera. Ahora la carrocería tiene ~12.700 Nm/grado y los
-  paneles un bastidor interior (ver [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md), §6). El
-  comportamiento dinámico (sensación de suspensión y neumáticos, sonido) sigue necesitando
-  pruebas.
+  portón no lo sujetaba hacia fuera. Se rigidizó la carrocería y los paneles llevan un
+  bastidor interior. La quinta prueba mostró vibraciones en la suspensión trasera, el escape
+  y los paragolpes, y un coche casi indeformable en los choques, con una suspensión
+  delantera indestructible. El validador miraba la estabilidad nodo a nodo y no veía nodos
+  ligeros que vibran unos contra otros; ahora analiza los modos de todo el coche, y todas
+  las versiones quedan con margen. Las resistencias de la carrocería y de las suspensiones se
+  han calibrado con ensayos virtuales (choques frontal, trasero, de puerta y de techo, y
+  cargas en las ruedas), y la torsión de la carrocería es de ~11.400 Nm/grado (ver
+  [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md), §6). El comportamiento dinámico (sensación
+  de suspensión y neumáticos, sonido) sigue necesitando pruebas en el juego.
 - **Modelo 3D proxy**: sin texturas ni detalle de modelado a mano (ver arriba).
 - Las puertas, el capó y el portón no se abren desde el menú (sus cierres son vigas que
   solo se rompen en un golpe); el marco de las ventanillas es algo más flexible que el
-  real (primer modo 11-12 Hz).
+  real (primer modo 8,6-10 Hz).
+- Los ensayos de choque son virtuales y aproximados (sin las colisiones del coche consigo
+  mismo); sirven para que se deforme como un coche real y no como un bloque o un papel, no
+  para predecir resultados de EuroNCAP.
 - Datos no publicados por Hyundai se han **estimado** y están marcados como tales en
   `spec.py` y en [docs/DATOS_TECNICOS.md](docs/DATOS_TECNICOS.md) (p. ej. relaciones
   exactas de la M5CF2, Cx, rigideces de muelles, curva de sobrealimentación).

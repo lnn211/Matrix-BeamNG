@@ -406,7 +406,7 @@
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},
         //--- anclajes adicionales (rigidify.py): 1er modo montado 0.0 -> 17.0 Hz ---
         {"beamType":"|NORMAL", "beamPrecompression":1, "breakGroup":"", "deformGroup":""},
-        {"beamSpring":801000, "beamDamp":90, "beamDeform":30000, "beamStrength":60000, "breakGroup":"seat_R"},
+        {"beamSpring":801000, "beamDamp":60, "beamDeform":30000, "beamStrength":60000, "breakGroup":"seat_R"},
         ["sr0", "fl4"],
         {"breakGroup":"", "breakGroupType":0, "deformGroup":"", "deformationTriggerRatio":"", "optional":false, "disableMeshBreaking":false, "disableTriangleBreaking":false},
         {"beamPrecompression":1, "beamType":"|NORMAL", "beamLongBound":1, "beamShortBound":1},

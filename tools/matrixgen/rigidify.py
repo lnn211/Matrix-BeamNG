@@ -10,6 +10,8 @@ a sus modos mas flojos (y, en las piezas de una sola capa, una capa interior de 
 bastidor de un capo real). Las vigas nuevas toman la rigidez y la resistencia tipicas de la
 pieza para deformarse en un choque como el resto de su estructura.
 """
+import os
+import pickle
 import re
 from collections import Counter
 
@@ -24,8 +26,13 @@ RESET_BEAMS = [{"breakGroup": "", "breakGroupType": 0, "deformGroup": "", "defor
                {"beamPrecompression": 1, "beamType": "|NORMAL", "beamLongBound": 1, "beamShortBound": 1}]
 
 # carroceria: objetivo del primer modo elastico libre (Hz) y vigas de refuerzo
-BODY = dict(part="hyundai_matrix_body", f=28.0, radius=1.0, k=1201000, damp=100, deform=60000, strength=180000,
-            max_add=400)
+# los refuerzos solo deben dar rigidez en marcha: ceden (beamDeform) con deform_margin veces la fuerza
+# maxima que les llega con 5 kNm de torsion, nunca por debajo de deform_min, y sin romperse. Son
+# cientos: con 12 kN cada uno, los ~65 que cruzan la zona trasera sumaban 270 kN en un choque (el
+# ensayo de crashtest.py lo detecto); con 4 kN (como los "rigidifier" del tutorial oficial, 5 kN)
+# rigidizan igual en marcha y ceden en un golpe
+BODY = dict(part="hyundai_matrix_body", f=28.0, radius=1.0, k=801000, damp=45, deform_min=4000, deform_margin=4.0,
+            strength="FLT_MAX", max_add=400, stab=1.35)
 # piezas de una sola capa: centro hacia el que se crea la capa interior, separacion de las celdas,
 # profundidad de la capa interior y prefijo de los nodos nuevos
 PANELS = {
@@ -41,7 +48,11 @@ PANEL_RADIUS = 0.75    # longitud maxima de los refuerzos de panel (el capo nece
 # masa de cada nodo interior respecto a la media de los de la piel; la masa total de la pieza se
 # conserva (la piel se aligera en la misma cantidad): el capo, las aletas, etc. pesan lo mismo
 PANEL_INNER_FRAC = 0.5
-STAB_KEEP = 1.25       # nodos de piel que no se aligeran si su w*dt pasaria de este valor
+PANEL_SCALE_MIN = 0.8  # la piel se aligera como mucho un 20 %
+PANEL_DEFORM = 0.5     # los refuerzos de panel ceden con la mitad de fuerza que la piel
+STAB_KEEP = 1.0        # nodos de piel que no se aligeran si su indice de estabilidad pasaria de este valor
+STAB_CLUSTER = 1.40    # indice maximo de los modos locales al anadir una viga (el integrador diverge en 2;
+                       # el grupo local subestima ~10 % el indice de los modos del coche completo)
 PANEL_K = 0.6          # rigidez de los refuerzos de panel respecto a la tipica de la pieza
 # piezas montadas que se refuerzan sin nodos nuevos: prefijo del nombre -> (objetivo en Hz, se
 # pueden anadir anclajes a las piezas vecinas). Los anclajes nuevos copian la rigidez, resistencia y
@@ -51,6 +62,24 @@ INSITU = {"matrix_seat_R": (15.0, True), "matrix_mirror_": (15.0, True), "matrix
           "matrix_door_": (15.0, False)}
 
 _CACHE = {}
+_DISK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".rigidify_cache.pkl")
+
+
+def _load_disk():
+    try:
+        with open(_DISK, "rb") as f:
+            _CACHE.update(pickle.load(f))
+    except (OSError, EOFError, pickle.PickleError, AttributeError, ImportError):
+        pass
+
+
+def save_disk():
+    """Guarda los resultados (tools/.rigidify_cache.pkl, fuera del repositorio)."""
+    try:
+        with open(_DISK, "wb") as f:
+            pickle.dump(_CACHE, f)
+    except OSError:
+        pass
 
 
 def _num(v, default=None):
@@ -161,26 +190,56 @@ def _key(name, ids, pos, beams, extra=()):
             tuple(sorted((a, b) for a, b, _ in beams)), extra)
 
 
-def rigidify_body(part, report):
+def rigidify_body(part, report, kn=None, cn=None, checker=None):
     nodes = part_nodes(part)
     ids = list(nodes)
     pos = {n: d["pos"] for n, d in nodes.items()}
     mass = {n: d["w"] for n, d in nodes.items()}
     beams = [(a, b, k) for a, b, k, r in part_beams(part) if a in pos and b in pos]
-    key = _key(part.name, ids, pos, beams)
+    key = _key(part.name, ids, pos, beams, (BODY["k"], BODY["damp"]))
     if key not in _CACHE:
+        lim = checker.limit if checker is not None else None
+        if checker is not None:
+            checker.limit = BODY["stab"]
         added, f = stiffen.stiffen(ids, pos, mass, beams, BODY["k"], BODY["radius"], BODY["f"], BODY["max_add"],
-                                   mirror=stiffen.mirror_map(pos, ids))
+                                   mirror=stiffen.mirror_map(pos, ids), kn0=kn, cn0=cn, c_new=BODY["damp"],
+                                   checker=checker, tries=400)
+        if checker is not None:
+            checker.limit = lim
         allb = beams + [(a, b, BODY["k"]) for a, b in added]
-        tors0 = stiffen.torsion(ids, pos, beams, ["wh1ll", "wh1rr", "fl6"], "stl", "str")
-        tors1 = stiffen.torsion(ids, pos, allb, ["wh1ll", "wh1rr", "fl6"], "stl", "str")
-        _CACHE[key] = (added, float(f[0]), tors0, tors1)
-    added, f1, tors0, tors1 = _CACHE[key]
-    _append_beams(part, added, {"beamSpring": BODY["k"], "beamDamp": BODY["damp"], "beamDeform": BODY["deform"],
+        fixed = ["wh1ll", "wh1rr", "fl6"]
+        tors0 = stiffen.torsion(ids, pos, beams, fixed, "stl", "str")
+        tors1 = stiffen.torsion(ids, pos, allb, fixed, "stl", "str")
+        # fuerza maxima en un refuerzo con el par de torsion mas alto de la conduccion normal (una
+        # rueda delantera subida a un bordillo con el coche cargado: ~5 kNm); los refuerzos solo
+        # deben rigidizar en marcha y ceder en un choque, asi que su beamDeform se fija con margen
+        # sobre esa fuerza y muy por debajo de la de las vigas principales
+        fmax = stiffen.beam_forces_torsion(ids, pos, allb, fixed, "stl", "str", 5000.0, only=set(map(frozenset, added)))
+        _CACHE[key] = (added, float(f[0]), tors0, tors1, fmax)
+        fresh = True
+    else:
+        fresh = False
+    added, f1, tors0, tors1, fmax = _CACHE[key]
+    deform = int(max(BODY["deform_min"], round(BODY["deform_margin"] * fmax, -3)))
+    _append_beams(part, added, {"beamSpring": BODY["k"], "beamDamp": BODY["damp"], "beamDeform": deform,
                                 "beamStrength": BODY["strength"], "deformLimitExpansion": 1.15},
-                  "--- refuerzos de rigidez (rigidify.py): torsion %.0f -> %.0f Nm/grado, 1er modo libre %.1f Hz ---"
-                  % (tors0, tors1, f1))
+                  "--- refuerzos de rigidez (rigidify.py): torsion %.0f -> %.0f Nm/grado, 1er modo libre %.1f Hz;"
+                  " ceden con %d N (con 5 kNm de torsion trabajan a %.0f N como maximo) ---"
+                  % (tors0, tors1, f1, deform, fmax))
+    _update_kc(kn, cn, added, pos, BODY["k"], BODY["damp"], checker, cached=not fresh)
     report.append(("carroceria", len(added), f1, tors0, tors1))
+
+
+def _update_kc(kn, cn, pairs, pos, k, c, checker=None, cached=True):
+    """Anade las vigas nuevas a la rigidez/amortiguacion por nodo y al comprobador global (si se
+    acaban de calcular, stiffen ya las anadio al comprobador)."""
+    if checker is not None and cached:
+        for a, b in pairs:
+            checker.add(a, b, k, c)
+    if kn is not None:
+        stiffen.node_stiffness([(a, b, k) for a, b in pairs], pos, kn)
+    if cn is not None:
+        stiffen.node_stiffness([(a, b, c) for a, b in pairs], pos, cn)
 
 
 def _attachments(part, nodes, allparts, gpos):
@@ -195,7 +254,7 @@ def _attachments(part, nodes, allparts, gpos):
     return out
 
 
-def rigidify_panel(part, gpos, report, allparts=()):
+def rigidify_panel(part, gpos, report, allparts=(), kn=None, cn=None, checker=None):
     center, spacing, offset, prefix = PANELS[part.name]
     nodes = part_nodes(part)
     skin = list(nodes)
@@ -207,7 +266,9 @@ def rigidify_panel(part, gpos, report, allparts=()):
     typ = _typical(part_beams(part), set(skin))
     ext = sorted({q for a, b, _ in beams for q in (a, b) if q not in nodes})
     sym = abs(center[0]) < 1e-6
-    key = _key(part.name, skin, pos, beams, (center, spacing, offset))
+    kb = typ["k"] * PANEL_K
+    cb = typ["damp"] * PANEL_K
+    key = _key(part.name, skin, pos, beams, (center, spacing, offset, kb, cb))
     if key not in _CACHE:
         layer = stiffen.inner_layer(skin, pos, center, offset, spacing, sym=sym)
         new = []
@@ -234,25 +295,29 @@ def rigidify_panel(part, gpos, report, allparts=()):
                 if pair not in seen:
                     seen.add(pair)
                     base.append((na, nb))
-        kb = typ["k"] * PANEL_K
         work = beams + [(a, b, kb) for a, b in base]
-        # masas: la pieza conserva su masa total; los nodos interiores pesan PANEL_INNER_FRAC de la
-        # media de la piel y la piel se aligera en lo mismo, salvo los nodos que con menos masa se
-        # acercarian al limite de estabilidad (bisagras, cierres, soportes con vigas muy rigidas)
-        # (si no hay bastante masa libre en la piel, la pieza gana unos gramos: antes que inestable)
+        # rigidez y amortiguacion de cada nodo en el coche completo con el bastidor
+        k_loc = {n: np.array(kn[n]) for n in skin if kn is not None and n in kn}
+        c_loc = {n: np.array(cn[n]) for n in skin if cn is not None and n in cn}
+        stiffen.node_stiffness([(a, b, kb) for a, b in base], pos, k_loc)
+        stiffen.node_stiffness([(a, b, cb) for a, b in base], pos, c_loc)
+        idx = lambda n, m: stiffen.node_index(k_loc.get(n), c_loc.get(n), m)
+        # masas: la pieza conserva su masa (los nodos interiores pesan PANEL_INNER_FRAC de la media
+        # de la piel y la piel se aligera lo mismo), salvo los nodos que con menos masa pasarian del
+        # indice de estabilidad admisible (bisagras, cierres, soportes con vigas rigidas); si no hay
+        # masa libre suficiente la pieza gana unos gramos antes que quedar inestable
         w0 = {n: d["w"] for n, d in nodes.items()}
         m_skin = sum(w0.values())
-        kn = stiffen.node_stiffness(work, pos)
-        lam = {n: float(np.linalg.eigvalsh(kn[n])[-1]) for n in ids if n in kn}
-        # masa minima de un nodo interior para que su w*dt (vigas del bastidor) no pase de STAB_KEEP
-        w_min = max([0.25] + [lam[n] * (0.0005 / STAB_KEEP) ** 2 for n, _, _ in new if n in lam])
+        dt = 0.0005
+        need = lambda n: ((float(np.linalg.eigvalsh(k_loc[n])[-1]) * dt * dt
+                           + 2 * float(np.linalg.eigvalsh(c_loc[n])[-1]) * dt) / stiffen.STAB_NODE ** 2)
+        w_min = max([0.25] + [need(n) for n, _, _ in new if n in k_loc])
         w_in = round(max(PANEL_INNER_FRAC * m_skin / len(skin), w_min), 3)
         mounted = set()
-        for _ in range(5):
+        for _ in range(6):
             m_free = sum(w for n, w in w0.items() if n not in mounted)
-            scale = max(0.6, (m_free - w_in * len(new)) / m_free)
-            more = {n for n in skin if n not in mounted and n in lam and
-                    np.sqrt(lam[n] / (w0[n] * scale)) / 2000.0 > STAB_KEEP}
+            scale = max(PANEL_SCALE_MIN, (m_free - w_in * len(new)) / max(m_free, 1e-6))
+            more = {n for n in skin if n not in mounted and n in k_loc and idx(n, w0[n] * scale) > STAB_KEEP}
             if not more:
                 break
             mounted |= more
@@ -260,10 +325,19 @@ def rigidify_panel(part, gpos, report, allparts=()):
         for nid, _, _ in new:
             mass[nid] = w_in
         mirror = stiffen.mirror_map(pos, ids) if sym else None
+        if checker is not None:
+            for nid, p, _ in new:
+                checker.pos[nid] = p
+            checker.mass.update(mass)
+            for a, b in base:
+                checker.add(a, b, kb, cb)
         added, f = stiffen.stiffen(ids, pos, mass, work, kb, PANEL_RADIUS, PANEL_F, max_add=120, fixed=ext,
-                                   mirror=mirror)
+                                   mirror=mirror, kn0=k_loc, cn0=c_loc, c_new=cb, checker=checker)
+        fresh = True
         f0, _ = stiffen.modes(skin, pos, {n: d["w"] for n, d in nodes.items()}, beams, fixed=ext)
         _CACHE[key] = ([(n, p) for n, p, _ in new], base, added, float(f0[0]), float(f[0]), w_in, scale, mounted)
+    else:
+        fresh = False
     new_nodes, base, added, f0, f1, w_in, scale, mounted = _CACHE[key]
     if new_nodes:
         _scale_weights(part, scale, keep=mounted)
@@ -271,10 +345,21 @@ def rigidify_panel(part, gpos, report, allparts=()):
                                         "selfCollision": False, "collision": False},
                       "--- capa interior (bastidor) para dar rigidez fuera del plano (rigidify.py); la piel"
                       " se ha aligerado un %.0f %% para conservar la masa de la pieza ---" % ((1 - scale) * 100))
-    props = {"beamSpring": round(typ["k"] * PANEL_K), "beamDamp": typ["damp"], "beamDeform": typ["deform"],
+    # los refuerzos rigidizan pero ceden pronto en un golpe (como los "rigidifier" del tutorial oficial)
+    props = {"beamSpring": round(kb), "beamDamp": round(cb, 1), "beamDeform": round(typ["deform"] * PANEL_DEFORM),
              "beamStrength": typ["strength"], "deformLimitExpansion": 1.2}
     _append_beams(part, base + added, props,
                   "--- bastidor interior y refuerzos (rigidify.py): 1er modo montado %.1f -> %.1f Hz ---" % (f0, f1))
+    p2 = dict(gpos)
+    for n, p in new_nodes:
+        p2[n] = p
+    if checker is not None and not fresh:
+        for n, p in new_nodes:
+            checker.pos[n] = p
+            checker.mass[n] = w_in
+        for n in nodes:
+            checker.mass[n] = nodes[n]["w"] * (1.0 if n in mounted else scale)
+    _update_kc(kn, cn, base + added, p2, kb, cb, checker, cached=not fresh)
     report.append((part.name, len(base) + len(added), f1, f0, None))
 
 
@@ -294,7 +379,8 @@ def _mounts(part, nodes):
             "strength": strength, "breakGroup": bg}
 
 
-def rigidify_insitu(part, gpos, target, report, allparts=(), kn=None, gmass=None, anchors_ok=False):
+def rigidify_insitu(part, gpos, target, report, allparts=(), kn=None, cn=None, gmass=None, anchors_ok=False,
+                    checker=None):
     nodes = part_nodes(part)
     ids = list(nodes)
     pos = dict(gpos)
@@ -308,15 +394,20 @@ def rigidify_insitu(part, gpos, target, report, allparts=(), kn=None, gmass=None
     typ = _typical(part_beams(part), set(ids))
     mnt = _mounts(part, nodes) if anchors_ok else None
     anchors = ext if mnt else []
-    key = _key(part.name, ids, pos, beams, (target, bool(anchors)))
+    k_new = min(typ["k"], mnt["k"]) if mnt else typ["k"]
+    c_new = min(typ["damp"], mnt["damp"]) if mnt else typ["damp"]
+    key = _key(part.name, ids, pos, beams, (target, bool(anchors), k_new, c_new))
     if key not in _CACHE:
         f0, _ = stiffen.modes(ids, pos, mass, beams, fixed=ext)
         # los anclajes nuevos usan la rigidez de los existentes; las vigas internas, la tipica de la pieza
-        k_new = min(typ["k"], mnt["k"]) if mnt else typ["k"]
         added, f = stiffen.stiffen(ids, pos, mass, beams, k_new, 0.8, target, max_add=60, fixed=ext,
-                                   mirror=stiffen.mirror_map(pos, ids + anchors), anchors=anchors, kn0=kn)
-        _CACHE[key] = (added, float(f0[0]), float(f[0]), k_new)
-    added, f0, f1, k_new = _CACHE[key]
+                                   mirror=stiffen.mirror_map(pos, ids + anchors), anchors=anchors, kn0=kn,
+                                   cn0=cn, c_new=c_new, checker=checker)
+        _CACHE[key] = (added, float(f0[0]), float(f[0]))
+        fresh = True
+    else:
+        fresh = False
+    added, f0, f1 = _CACHE[key]
     if not added:
         report.append((part.name, 0, f1, f0, None))
         return
@@ -324,19 +415,21 @@ def rigidify_insitu(part, gpos, target, report, allparts=(), kn=None, gmass=None
     outer = [(a, b) for a, b in added if not (a in nodes and b in nodes)]
     note = "--- refuerzos de rigidez (rigidify.py): 1er modo montado %.1f -> %.1f Hz ---" % (f0, f1)
     if inner:
-        _append_beams(part, inner, {"beamSpring": k_new, "beamDamp": typ["damp"], "beamDeform": typ["deform"],
+        _append_beams(part, inner, {"beamSpring": k_new, "beamDamp": c_new, "beamDeform": typ["deform"],
                                     "beamStrength": typ["strength"]}, note)
     if outer:
-        _append_beams(part, outer, {"beamSpring": k_new, "beamDamp": mnt["damp"], "beamDeform": mnt["deform"],
+        _append_beams(part, outer, {"beamSpring": k_new, "beamDamp": c_new, "beamDeform": mnt["deform"],
                                     "beamStrength": mnt["strength"], "breakGroup": mnt["breakGroup"]},
                       note.replace("refuerzos de rigidez", "anclajes adicionales"))
-    if kn is not None:
-        stiffen.node_stiffness([(a, b, k_new) for a, b in added], pos, kn)
+    _update_kc(kn, cn, added, pos, k_new, c_new, checker, cached=not fresh)
     report.append((part.name, len(added), f1, f0, None))
 
 
 def apply(files):
     """Aplica la rigidizacion a las piezas de `files` (dict fichero -> lista de Part)."""
+    if not _CACHE:
+        _load_disk()
+    n0 = len(_CACHE)
     report = []
     allparts = [p for parts in files.values() for p in parts]
     gpos, gmass = {}, {}
@@ -344,21 +437,28 @@ def apply(files):
         for nid, d in part_nodes(p).items():
             gpos.setdefault(nid, d["pos"])
             gmass[nid] = min(gmass.get(nid, d["w"]), d["w"])
+    # rigidez y amortiguacion de cada nodo en el coche completo (todas las variantes: conservador)
+    kn, cn = {}, {}
+    allkc = []
+    for q in allparts:
+        rows = part_beams(q, optional=True, support=True)
+        kc = [(a, b, k, _num(r.get("beamDamp"), 0.0) or 0.0) for a, b, k, r in rows]
+        allkc += kc
+        stiffen.node_stiffness([(a, b, k) for a, b, k, c in kc], gpos, kn)
+        stiffen.node_stiffness([(a, b, c) for a, b, k, c in kc], gpos, cn)
+    # comprobador de estabilidad con el coche completo (modos de grupos de nodos vecinos)
+    checker = stiffen.ClusterCheck(dict(gpos), gmass, allkc, limit=STAB_CLUSTER)
     order = [p for p in allparts if p.name == BODY["part"]] + [p for p in allparts if p.name != BODY["part"]]
-    kn = None
     for p in order:
         if p.name == BODY["part"]:
-            rigidify_body(p, report)
-            # rigidez de cada nodo en el coche completo (todas las variantes: conservador)
-            kn = {}
-            for q in allparts:
-                stiffen.node_stiffness([(a, b, k) for a, b, k, r in part_beams(q, optional=True, support=True)],
-                                       gpos, kn)
+            rigidify_body(p, report, kn, cn, checker)
         elif p.name in PANELS:
-            rigidify_panel(p, gpos, report, allparts)
+            rigidify_panel(p, gpos, report, allparts, kn, cn, checker)
         else:
             for prefix, (target, anchors_ok) in INSITU.items():
                 if p.name.startswith(prefix):
-                    rigidify_insitu(p, gpos, target, report, allparts, kn, gmass, anchors_ok)
+                    rigidify_insitu(p, gpos, target, report, allparts, kn, cn, gmass, anchors_ok, checker)
                     break
+    if len(_CACHE) != n0:
+        save_disk()
     return report
