@@ -393,11 +393,11 @@ def spoiler():
     grid = []
     for x in np.linspace(-0.55, 0.55, 9):
         grid.append([np.array([x, 2.80, 1.575]), np.array([x, 2.93, 1.545])])
-    m.add_grid(PAINT, grid, flip=True)
+    m.add_grid(PAINT, grid, flip=False)
     grid2 = [[np.array([x, 2.93, 1.545]), np.array([x, 2.88, 1.515])] for x in np.linspace(-0.55, 0.55, 9)]
-    m.add_grid(BLACK, grid2, flip=True)
-    m.add_quad("matrix_chmsl", np.array([0.12, 2.932, 1.540]), np.array([-0.12, 2.932, 1.540]),
-               np.array([-0.12, 2.925, 1.528]), np.array([0.12, 2.925, 1.528]))
+    m.add_grid(BLACK, grid2, flip=False)
+    m.add_quad("matrix_chmsl", np.array([0.12, 2.925, 1.528]), np.array([-0.12, 2.925, 1.528]),
+               np.array([-0.12, 2.932, 1.540]), np.array([0.12, 2.932, 1.540]))
     return m
 
 
@@ -594,13 +594,13 @@ def plates():
     out = []
     f = Mesh("matrix_plate_F")
     yF = min(front_point(abs(x), z)[1] for x in (0.0, 0.26) for z in (0.445, 0.555)) - 0.006
-    f.add_quad("matrix_plate", np.array([0.26, yF, 0.445]), np.array([-0.26, yF, 0.445]), np.array([-0.26, yF, 0.555]),
-               np.array([0.26, yF, 0.555]), uvs=((1, 0), (0, 0), (0, 1), (1, 1)))
+    f.add_quad("matrix_plate", np.array([-0.26, yF, 0.445]), np.array([0.26, yF, 0.445]), np.array([0.26, yF, 0.555]),
+               np.array([-0.26, yF, 0.555]), uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
     out.append(f)
     r = Mesh("matrix_plate_R")
     yR = max(rear_point(abs(x), z)[1] for x in (0.0, 0.26) for z in (0.80, 0.91)) + 0.006
-    r.add_quad("matrix_plate", np.array([-0.26, yR, 0.80]), np.array([0.26, yR, 0.80]), np.array([0.26, yR, 0.91]),
-               np.array([-0.26, yR, 0.91]), uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
+    r.add_quad("matrix_plate", np.array([0.26, yR, 0.80]), np.array([-0.26, yR, 0.80]), np.array([-0.26, yR, 0.91]),
+               np.array([0.26, yR, 0.91]), uvs=((0, 0), (1, 0), (1, 1), (0, 1)))
     out.append(r)
     return out
 
@@ -640,4 +640,23 @@ def all_meshes():
     extra += mirror_meshes() + moldings() + doorpanels() + wipers() + plates() + foglights()
     for m in extra:
         meshes[m.name] = m
+    for name in [n for n, m in meshes.items() if "matrix_glass" in m.subs]:
+        inner = interior_glass(meshes[name])
+        meshes[inner.name] = inner
     return meshes
+
+
+def interior_glass(mesh, offset=0.004):
+    """Copia del cristal 4 mm hacia dentro, con las caras invertidas y el material matrix_glass_int
+    (reflejos negros): desde el habitaculo el cristal no se ve como un velo blanco."""
+    m = Mesh(mesh.name + "_int")
+    src = mesh.copy("tmp")
+    src.subs = {"matrix_glass_int": src.subs["matrix_glass"]}
+    src.compute_normals()
+    s = src.subs["matrix_glass_int"]
+    d = m.sub("matrix_glass_int")
+    for p, n in zip(s.pos, s.nrm):
+        d.add_vertex(np.asarray(p) - np.asarray(n) * offset)
+    d.uv = list(s.uv)
+    d.tris = [(a, c, b) for a, b, c in s.tris]
+    return m

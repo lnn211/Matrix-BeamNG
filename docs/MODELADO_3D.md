@@ -110,13 +110,27 @@ modelar en Blender respetando lo que se indica abajo; **no hace falta tocar el J
 ## Materiales (`main.materials.json`, formato v1.5)
 
 Sin texturas propias: factores PBR (color base, metálico, rugosidad, opacidad) y
-emisivos en **nits**, como recomienda la documentación de BeamNG.
+emisivos en **nits**, como recomienda la documentación de BeamNG. Reglas de la guía
+oficial de materiales de vehículos que se siguen:
+
+- **Metálico 0 o 1**, sin valores intermedios: metal desnudo (cromo, aluminio, discos,
+  escape) = 1; metal pintado y plásticos (muelles, brazos, pinzas, llantas de acero) = 0;
+  las pinturas y plásticos plateados llevan 1 con rugosidad alta. Los cristales usan 0,75
+  como en los ejemplos oficiales.
+- **Pintura**: `metallicFactor` y `clearCoatFactor` a 1 para que pasen los valores de la
+  pintura elegida (por defecto valen 0 y anularían metalizado y barniz).
+- **Cristales en dos capas**: la exterior (`matrix_glass`, una cara) refleja el entorno; la
+  interior (mallas `<cristal>_int`, material `matrix_glass_int` con `BlackSkyCubemap` y
+  opacidad 0,062) evita que desde el habitáculo el cristal parezca un velo blanco. Al
+  romperse, las dos capas pasan a `matrix_glass_dmg`.
+- Las mallas de una sola capa deben tener las normales hacia fuera (`meshcheck.py` lo
+  comprueba en cada generación); una cara girada se ilumina y refleja al revés.
 
 | Material | Uso |
 |---|---|
 | `matrix_paint` | Chapa: paleta común `/vehicles/common/nullcolormaskR.color.png` → toma la pintura 1 elegida (color, metalizado, barniz) |
 | `matrix_trim_black`, `matrix_trim_grey`, `matrix_grille`, `matrix_rubber`, `matrix_underbody`, `matrix_roofrail`, `matrix_chrome`, `matrix_plate` | Plásticos, gomas, cromados, bajos |
-| `matrix_glass`, `matrix_glass_dmg`, `matrix_headlight_lens`, `matrix_mirrorglass` | Cristales (translúcidos, `PreMulAlpha`) y su versión rota (deformGroup) |
+| `matrix_glass`, `matrix_glass_int`, `matrix_glass_dmg`, `matrix_headlight_lens`, `matrix_mirrorglass` | Cristales (translúcidos, `PreMulAlpha`; cara exterior e interior) y su versión rota (deformGroup) |
 | `matrix_headlight_reflector(_on, _on_intense)`, `matrix_signal_amber(_on)`, `matrix_taillight(_on, _on_intense)`, `matrix_reverse(_on)` | Ópticas apagadas/encendidas (glowMap): 20.000-40.000 nits faros, 700/4500 nits posición/freno, 5000 nits intermitentes y marcha atrás |
 | `matrix_gauges(_on)`, `matrix_gauges_marks`, `matrix_needle`, `matrix_radio_lcd`, `matrix_telltale_green/blue/amber/red`, `matrix_invis` | Instrumentación y testigos |
 | `matrix_interior_dark/grey`, `matrix_fabric_gls/gl`, `matrix_trim_silver`, `matrix_leather`, `matrix_gaiter`, `matrix_carpet`, `matrix_headliner` | Interior (`matrix_fabric` y `matrix_trim_center` se sustituyen según el acabado GL/GLS) |

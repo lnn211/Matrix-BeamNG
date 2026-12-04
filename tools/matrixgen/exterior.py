@@ -18,9 +18,13 @@ def flex(part, rows):
 
 
 def glass_flex(mesh, groups, dgroup, sound=True):
+    """Cristal exterior (refleja el entorno) + capa interior <malla>_int (reflejos negros).
+    Al romperse, las dos capas pasan al material de cristal roto."""
     extra = {"deformSound": "event:>Destruction>Vehicle>Glass>glassbreaksound4", "deformVolume": 0.6} if sound else {}
     return [{"deformGroup": dgroup, "deformMaterialBase": "matrix_glass", "deformMaterialDamaged": "matrix_glass_dmg"},
             [mesh, groups, [], extra] if extra else [mesh, groups, []],
+            {"deformMaterialBase": "matrix_glass_int", "deformMaterialDamaged": "matrix_glass_dmg"},
+            [mesh + "_int", groups, []],
             {"deformGroup": ""}]
 
 

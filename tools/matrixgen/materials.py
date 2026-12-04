@@ -23,8 +23,8 @@ BASE = {
     "matrix_trim_black": ((0.025, 0.025, 0.027, 1), 0.0, 0.62, {"doubleSided": True}),
     "matrix_trim_grey": ((0.10, 0.10, 0.105, 1), 0.0, 0.70, {"doubleSided": True}),
     "matrix_grille": ((0.015, 0.015, 0.017, 1), 0.0, 0.35, {"doubleSided": True}),
-    "matrix_roofrail": ((0.50, 0.51, 0.53, 1), 0.85, 0.32, {}),
-    "matrix_chrome": ((0.92, 0.92, 0.93, 1), 1.0, 0.07, {}),
+    "matrix_roofrail": ((0.48, 0.49, 0.51, 1), 1.0, 0.45, {}),          # aluminio anodizado mate
+    "matrix_chrome": ((0.90, 0.90, 0.91, 1), 1.0, 0.10, {}),
     "matrix_plate": ((0.86, 0.86, 0.84, 1), 0.0, 0.45, {}),
     "matrix_rubber": ((0.025, 0.025, 0.025, 1), 0.0, 0.85, {"doubleSided": True}),
     "matrix_rubber_red": ((0.30, 0.04, 0.03, 1), 0.0, 0.80, {}),
@@ -32,23 +32,25 @@ BASE = {
     # mecanica
     "matrix_alu": ((0.72, 0.72, 0.73, 1), 1.0, 0.38, {}),
     "matrix_metal": ((0.55, 0.55, 0.56, 1), 1.0, 0.45, {}),
-    "matrix_metal_dark": ((0.13, 0.13, 0.14, 1), 0.8, 0.60, {}),
-    "matrix_spring": ((0.04, 0.04, 0.045, 1), 0.4, 0.45, {}),
+    "matrix_metal_dark": ((0.035, 0.035, 0.038, 1), 0.0, 0.55, {}),    # acero pintado de negro
+    "matrix_spring": ((0.025, 0.025, 0.028, 1), 0.0, 0.45, {}),        # muelle pintado
     "matrix_exhaust": ((0.33, 0.31, 0.28, 1), 1.0, 0.62, {}),
     "matrix_brakedisc": ((0.45, 0.45, 0.46, 1), 1.0, 0.50, {}),
-    "matrix_caliper": ((0.22, 0.22, 0.23, 1), 0.6, 0.60, {}),
+    "matrix_caliper": ((0.10, 0.10, 0.105, 1), 0.0, 0.55, {}),         # fundicion pintada
     "matrix_engine_cover": ((0.035, 0.035, 0.04, 1), 0.0, 0.50, {}),
     "matrix_battery_case": ((0.04, 0.04, 0.045, 1), 0.0, 0.60, {}),
     # ruedas
     "matrix_tire": ((0.035, 0.035, 0.035, 1), 0.0, 0.90, {}),
-    "matrix_wheel_steel": ((0.08, 0.08, 0.085, 1), 0.6, 0.50, {}),
-    "matrix_wheel_alloy": ((0.70, 0.70, 0.72, 1), 1.0, 0.22, {"clearCoat": (1.0, 0.05)}),
-    "matrix_hubcap": ((0.62, 0.62, 0.64, 1), 0.35, 0.35, {}),
+    "matrix_wheel_steel": ((0.055, 0.055, 0.06, 1), 0.0, 0.50, {}),    # acero pintado
+    "matrix_wheel_alloy": ((0.62, 0.63, 0.65, 1), 1.0, 0.30, {"clearCoat": (1.0, 0.05)}),
+    "matrix_hubcap": ((0.58, 0.59, 0.61, 1), 1.0, 0.45, {}),           # plastico con pintura plata
     # cristales
     "matrix_glass": ((0.05, 0.075, 0.07, 1), 0.75, 0.0, {"glass": 0.28}),
-    "matrix_glass_dmg": ((0.55, 0.60, 0.60, 1), 0.2, 0.55, {"glass": 0.75}),
-    "matrix_mirrorglass": ((0.92, 0.92, 0.92, 1), 1.0, 0.02, {}),
-    "matrix_headlight_lens": ((0.92, 0.92, 0.92, 1), 0.2, 0.0, {"glass": 0.10}),
+    # cara interior de los cristales: reflejos negros (BlackSkyCubemap), como recomienda la guia oficial
+    "matrix_glass_int": ((0.05, 0.075, 0.07, 1), 0.75, 0.0, {"glass": 0.062, "cubemap": "BlackSkyCubemap"}),
+    "matrix_glass_dmg": ((0.55, 0.60, 0.60, 1), 0.75, 0.55, {"glass": 0.75, "doubleSided": True}),
+    "matrix_mirrorglass": ((0.85, 0.85, 0.85, 1), 1.0, 0.02, {}),
+    "matrix_headlight_lens": ((0.92, 0.92, 0.92, 1), 0.75, 0.0, {"glass": 0.10, "doubleSided": True}),
     # opticas (estado apagado / encendido; emisivo en nits)
     "matrix_headlight_reflector": ((0.80, 0.80, 0.80, 1), 1.0, 0.10, {}),
     "matrix_headlight_reflector_on": ((0.80, 0.80, 0.80, 1), 1.0, 0.10, {"emissive": ((1.0, 0.96, 0.88), 20000)}),
@@ -74,7 +76,7 @@ BASE = {
     # interior
     "matrix_interior_dark": ((0.045, 0.045, 0.05, 1), 0.0, 0.75, {"doubleSided": True}),
     "matrix_interior_grey": ((0.20, 0.20, 0.21, 1), 0.0, 0.80, {"doubleSided": True}),
-    "matrix_trim_silver": ((0.55, 0.56, 0.58, 1), 0.6, 0.35, {"doubleSided": True}),
+    "matrix_trim_silver": ((0.50, 0.51, 0.53, 1), 1.0, 0.50, {"doubleSided": True}),   # plastico pintado plata
     "matrix_fabric_gls": ((0.15, 0.16, 0.20, 1), 0.0, 0.95, {"doubleSided": True}),
     "matrix_fabric_gl": ((0.17, 0.17, 0.17, 1), 0.0, 0.95, {"doubleSided": True}),
     "matrix_leather": ((0.035, 0.035, 0.035, 1), 0.0, 0.55, {}),
@@ -120,14 +122,19 @@ def material(name, spec):
         "materialTag1": "vehicle",
         "version": 1.5,
     }
+    if ex.get("cubemap"):
+        m["cubemap"] = ex["cubemap"]
+        del m["dynamicCubemap"]
     if ex.get("doubleSided"):
         m["doubleSided"] = True
     if "glass" in ex or ex.get("invisible"):
+        # cristal de una cara: la exterior refleja el entorno y la interior (matrix_glass_int) no
         m["translucent"] = True
         m["translucentBlendOp"] = "PreMulAlpha"
         m["translucentRecvShadows"] = True
         m["castShadows"] = False
-        m["doubleSided"] = True
+        if ex.get("invisible"):
+            m["doubleSided"] = True
     return m
 
 

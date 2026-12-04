@@ -11,7 +11,7 @@
     <effect id="matrix_metal_dark-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.1300 0.1300 0.1400 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.0350 0.0350 0.0380 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>
@@ -74,7 +74,7 @@
     <effect id="matrix_spring-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.0400 0.0400 0.0450 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.0250 0.0250 0.0280 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>
@@ -88,35 +88,35 @@
     <effect id="matrix_caliper-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.2200 0.2200 0.2300 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.1000 0.1000 0.1050 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>
     <effect id="matrix_wheel_alloy-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.7000 0.7000 0.7200 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.6200 0.6300 0.6500 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>
     <effect id="matrix_chrome-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.9200 0.9200 0.9300 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.9000 0.9000 0.9100 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>
     <effect id="matrix_wheel_steel-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.0800 0.0800 0.0850 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.0550 0.0550 0.0600 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>
     <effect id="matrix_hubcap-effect">
       <profile_COMMON><technique sid="common"><lambert>
         <emission><color sid="emission">0 0 0 1</color></emission>
-        <diffuse><color sid="diffuse">0.6200 0.6200 0.6400 1</color></diffuse>
+        <diffuse><color sid="diffuse">0.5800 0.5900 0.6100 1</color></diffuse>
         <index_of_refraction><float sid="ior">1.45</float></index_of_refraction>
       </lambert></technique></profile_COMMON>
     </effect>

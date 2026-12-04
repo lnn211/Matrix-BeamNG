@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from matrixgen import vehicle, validate, spec, configs  # noqa: E402
 from matrixgen import bodymesh, mechmesh, intmesh, materials, dae, exterior  # noqa: E402
-from matrixgen import flexcheck, stability  # noqa: E402
+from matrixgen import flexcheck, stability, meshcheck  # noqa: E402
 
 # indices de estabilidad (ver stability.py): >2 diverge seguro; se exige margen
 STAB_ERR, STAB_WARN = 2.0, 1.5
@@ -85,8 +85,10 @@ def write_art(vdir):
     tris = 0
     nmesh = 0
     colors = materials.colors_for_dae()
+    allm = {}
     for fn, mod in DAE_FILES:
         ms = list(mod.all_meshes().values())
+        allm.update({m.name: m for m in ms})
         for m in ms:
             for mat, sm in m.subs.items():
                 if sm.tris:
@@ -95,7 +97,7 @@ def write_art(vdir):
         tris += dae.write_dae(os.path.join(vdir, fn), ms, colors)
     mats, missing = materials.build(used, exterior.glowmap_section())
     materials.write(os.path.join(vdir, "main.materials.json"), mats)
-    return {"meshes": nmesh, "triangles": tris, "materials": len(mats), "missing": missing}
+    return {"meshes": nmesh, "triangles": tris, "materials": len(mats), "missing": missing, "all": allm}
 
 
 def render_all(vdir):
@@ -144,6 +146,7 @@ def main():
                                                                          art["materials"]))
         for m in art["missing"]:
             rep.err("material sin definir: %s" % m)
+        meshcheck.check(art["all"], rep)
     parts = validate.load_parts(VDIR, rep)
     validate.check_materials(parts, VDIR, rep)
     print("Piezas JBeam: %d" % len(parts))
